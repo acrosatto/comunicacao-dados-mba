@@ -52,7 +52,7 @@ Os notebooks da Ana (`analise/ana/01` a `05`) são uma proposta completa, do esc
 | `adults` | "Sozinho" (1 adulto) × outros; **entra** | Sozinho × acompanhado; em teste | igual na forma |
 | `children` | 2 ou mais crianças × nenhuma ou 1; **entra**. "Com criança" (1 ou mais) inverte entre os anos (02, seção 3.5) | `com_crianca` (com × sem), somando crianças e bebês; em teste | diferente |
 | `babies` | "Com bebê" como candidata; **o stepwise deixa de fora**: 84,7% das reservas com bebê fizeram pedido especial, e com o pedido no modelo o bebê não acrescenta | Sai sozinha (quase sempre zero), mas entra somada em `com_crianca` | diferente na forma; nenhuma das duas usa o bebê sozinho |
-| Pedido especial | Fez pedido × nenhum; **entra**, com o score calculado alguns dias depois da reserva. Sem ele, o BIC do modelo final piora 4.367,7 pontos (05, seção 6) | Em teste. O 03 (seção 5) não encontra sinal de que os pedidos se acumulem até a chegada, mas encontra sinal nos dois primeiros dias; se entrar, o score é calculado alguns dias depois | igual na proposta; a decidir (ver Para fechar, item 3) |
+| Pedido especial | Fez pedido × nenhum; **entra**, com o score calculado alguns dias depois da reserva. Sem ele, o BIC do modelo final piora 4.367,7 pontos (05, seção 6) | Em teste. O 03 (seção 5) não encontra sinal de que os pedidos se acumulem até a chegada, mas encontra sinal nos dois primeiros dias; se entrar, o score é calculado alguns dias depois | igual na proposta; a decidir (ver Para fechar, item 9) |
 | `previous_cancellations` | Sai, por suspeita de vazamento: nos blocos, 100% das reservas com cancelamento anterior cancelaram, em 2015 (1.361) e em 2016 (210) (02, seção 3.9) | Já cancelou × nunca cancelou; em teste, com desconfiança se a AUC subir muito por causa dela (01, seção 12) | diferente |
 | `previous_bookings_not_canceled` | "Já veio" × nunca veio; **entra** | "Já veio" × nunca veio; entra | igual |
 | `is_repeated_guest` | Sai: inverte entre os anos (02, seção 3.18) | Sai: repete "já veio" (V de Cramér de 0,76) | igual no resultado |
@@ -83,12 +83,23 @@ Os notebooks da Ana (`analise/ana/01` a `05`) são uma proposta completa, do esc
 
 ## Para fechar com o grupo
 
-1. **Uso do teste:** antes do modelo, só a taxa de 2017 (Ana), ou também a régua e a decomposição da alta (grupo). Em nenhuma das duas o teste decide uma variável.
+Os itens estão em dois grupos, para caber numa reunião curta: primeiro o que muda os números, depois o que só precisa de confirmação.
+
+### Discutir: mudam os números
+
+1. **Linha base:** qual conjunto de notebooks vira o final em `analise/`: os da Ana, com o modelo completo, ou os do grupo, que ainda não têm o modelo. As outras decisões são aplicadas sobre essa linha, e a pasta `analise/ana/` sai.
 2. **Forma e seleção:** cortes pela árvore conferidos por ano e stepwise pelo BIC com as regras dos sinais e do sentido (Ana), ou faixas de negócio e testes com e sem pelo AIC (grupo).
-3. **Momento do score:** as duas propostas aceitam calcular o score alguns dias depois da reserva, com o pedido especial no modelo. Falta o grupo confirmar.
-4. **Segmento e interação:** segmento em 3 níveis e "agência online com até 8 dias" (Ana), ou todos os segmentos com a interação a testar (grupo).
-5. **Faixas e agrupamentos:** antecedência, crianças e temporadas pela árvore (Ana), ou pelas propostas do dicionário (grupo).
-6. **Variáveis que saem na Ana e entram ou ficam em teste no grupo:** temporada e diária (invertem o sinal no modelo), noites (não reduzem o BIC), `customer_type` e `meal` (instáveis entre os anos) e `previous_cancellations` (suspeita de vazamento).
-7. **`company`:** "paga por empresa" entra no modelo da Ana e sai no grupo.
-8. **Limpeza:** `children` vazio, diária negativa e zero noites.
-9. **Ponto de corte e ação:** sem premissa de custo, ligar para as reservas com mais de 30,2% de chance de cancelar (1 em cada 4 reservas), ou definir a premissa de custo. Decidir também se o depósito entra na recomendação.
+3. **Segmento e interação:** segmento em 3 níveis e "agência online com até 8 dias" (Ana), ou todos os segmentos com a interação a testar (grupo).
+4. **Variáveis que saem na Ana e entram ou ficam em teste no grupo:** temporada e diária (invertem o sinal no modelo), noites (não reduzem o BIC), `customer_type` e `meal` (instáveis entre os anos) e `previous_cancellations` (suspeita de vazamento).
+5. **`company`:** "paga por empresa" entra no modelo da Ana e sai no grupo.
+6. **Ponto de corte e ação:** sem premissa de custo, ligar para as reservas com mais de 30,2% de chance de cancelar (1 em cada 4 reservas), ou definir a premissa de custo. Decidir também se o depósito entra na recomendação.
+
+### Só confirmar
+
+7. **Escopo e linhas idênticas:** as duas propostas concordam: só as reservas sem depósito, e as linhas idênticas ficam. O `TODO.md` ainda marca os dois pontos como decisões em aberto.
+8. **Uso do teste:** antes do modelo, só a taxa de 2017 (Ana), ou também a régua e a decomposição da alta (grupo). Em nenhuma das duas o teste decide uma variável.
+9. **Momento do score:** as duas propostas aceitam calcular o score alguns dias depois da reserva, com o pedido especial no modelo. O número de dias não muda o modelo, porque nenhuma variável depende dele. Na apresentação: "o score sai nos primeiros dias depois da reserva". Nas limitações: a base traz só o total final de pedidos especiais, não quando cada um foi feito; se os pedidos vierem perto da chegada, o modelo funciona pior na prática. O piloto A/B mede isso.
+10. **Faixas e agrupamentos:** antecedência, crianças e temporadas pela árvore (Ana), ou pelas propostas do dicionário (grupo).
+11. **Limpeza:** `children` vazio, diária negativa e zero noites.
+12. **Quem fala em cada slide:** preenche o `data-who` das notas.
+13. **Data do congelamento:** manter 01/12 ou passar para 02/12, se a reunião não acontecer a tempo.
