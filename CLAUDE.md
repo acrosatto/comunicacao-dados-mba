@@ -37,7 +37,7 @@ O `projeto.md` é a referência para enunciado, motivos da escolha da base, rote
 5. **Categóricas:** a referência de cada variável é a categoria mais frequente (ou a mais natural para o negócio), e as categorias pequenas são juntadas antes de criar as dummies. Variável derivada que depende de outras linhas (por exemplo, uma mediana de preço) é calculada só com os dados de treino.
 6. **Modelo:** regressão logística (`statsmodels`, `GLM` com família binomial). A saída usada no negócio é a probabilidade de cancelamento de cada reserva. Razões de chances ($e^b$) e métricas ficam no anexo técnico.
 7. **Dicionário atualizado:** ao incluir, tirar ou transformar uma variável, atualize a coluna "Uso proposto" do dicionário no mesmo pull request.
-8. **Congelamento:** os resultados ficam congelados em 01/12. Depois disso, o modelo não muda; só texto e visual.
+8. **Congelamento:** depois que o grupo escolher o modelo final, ele não muda; só texto e visual. A apresentação fica pronta até terça, 08/12.
 9. **Números verificáveis:** todo número de slide, fala ou texto sai de uma saída real de um notebook. Não invente nem estime de cabeça. Enquanto a análise não tiver rodado, use `__`.
 
 ## Como rodar
@@ -63,4 +63,4 @@ Jupyter, pelo Anaconda. Os notebooks ficam em `analise/`, numerados na ordem de 
 ## Apresentação
 
 - Um único arquivo HTML em `apresentacao/`, sem framework, no modelo descrito na seção 5 do `projeto.md` e exemplificado em `apresentacao_html/para_quem_vale_ligar.html`: cada slide num `<section class="slide">`, números num bloco JSON embutido, gráficos em SVG lendo desse bloco e notas com `data-who` e `data-time` em todos os slides.
-- Depois de 01/12, qualquer ajuste de número é feito só no bloco JSON.
+- Depois que o modelo final for escolhido, qualquer ajuste de número é feito só no bloco JSON.

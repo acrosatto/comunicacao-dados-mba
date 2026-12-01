@@ -773,13 +773,23 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
     return atuais, pd.DataFrame(historico).set_index('passo')
 
 
-def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', periodo='arrival_date_year'):
+def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', periodo='arrival_date_year',
+                        alfa=None):
     """Stepwise repetido até todos os sinais valerem nos períodos.
 
-    Roda o `stepwise`; se algum coeficiente do modelo escolhido tem sinais diferentes
-    nos ajustes de cada período (`coeficientes_por_periodo`), sai a variável desse
-    coeficiente (a de menor queda no critério, se houver mais de uma) e o stepwise roda
-    de novo sem ela. Para quando nenhum sinal inverte.
+    Roda o `stepwise`; se algum coeficiente do modelo escolhido inverte entre os
+    períodos (`coeficientes_por_periodo`), sai a variável desse coeficiente (a de menor
+    queda no critério, se houver mais de uma) e o stepwise roda de novo sem ela. Para
+    quando nenhum coeficiente inverte.
+
+    Parâmetros
+    ----------
+    alfa : float ou None
+        None: inverte quem tem sinais diferentes nos períodos, qualquer que seja o
+        p-valor. Um número (por exemplo, 0.05): inverte só quem tem sinais diferentes
+        e p-valor menor que alfa em todos os períodos. Um coeficiente que não se
+        distingue de zero num período não é evidência de inversão; nesse caso, quem
+        decide é o critério do stepwise.
 
     Retorna
     -------
@@ -796,6 +806,9 @@ def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', perio
         finais, historico = stepwise(base, candidatas, y=y, criterio=criterio)
         sinais = coeficientes_por_periodo(base, f"{y} ~ {' + '.join(finais)}", finais, periodo=periodo)
         invertem = sinais[sinais['mesmo_sinal'] == 'não']
+        if alfa is not None:
+            p_periodos = invertem.filter(regex=r'^p_\d')
+            invertem = invertem[(p_periodos < alfa).all(axis=1)]
         if invertem.empty:
             break
         dona = {t: next(v for v in finais if t == v or t.startswith(f'{v}[')) for t in invertem.index}
@@ -807,6 +820,52 @@ def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', perio
                                 **linha.filter(regex=r'^(coef|p)_\d').to_dict()})
         candidatas.remove(sai)
     return finais, historico, pd.DataFrame(rodadas)
+
+
+def validar_por_janelas(base, formulas, janelas, coluna_tempo, referencia, y='is_canceled', fracoes=(0.20, 0.25)):
+    """Validação com origem móvel: ajusta cada fórmula no treino de cada janela e mede
+    na validação, que vem logo depois no tempo.
+
+    Parâmetros
+    ----------
+    base : DataFrame
+        Só o treino do projeto: o teste não entra aqui.
+    formulas : dict {nome: fórmula}
+    janelas : dict {nome: (início do treino, fim do treino, início da validação, fim da validação)}
+        Valores de `coluna_tempo`, com os dois extremos incluídos.
+    coluna_tempo : str
+        Coluna ordenável no tempo (por exemplo, ano*100 + mês).
+    referencia : str
+        Nome da fórmula contra a qual as outras são comparadas.
+    fracoes : frações de reservas contatadas para a parcela de cancelamentos encontrada.
+
+    Retorna
+    -------
+    tamanhos : DataFrame
+        Uma linha por janela: reservas e taxa no treino e na validação.
+    diferencas : DataFrame
+        Uma linha por janela e fórmula: AUC, log-loss e parcela encontrada em cada
+        fração, menos o valor da referência na mesma janela (AUC e parcela: + é melhor;
+        log-loss: − é melhor). A referência aparece com os próprios valores.
+    """
+    from sklearn.metrics import roc_auc_score, log_loss
+    tamanhos, linhas = [], []
+    for janela, (a, b, c, d) in janelas.items():
+        tr = base[base[coluna_tempo].between(a, b)]
+        va = base[base[coluna_tempo].between(c, d)]
+        tamanhos.append({'janela': janela, 'reservas_treino': len(tr), 'taxa_treino': tr[y].mean(),
+                         'reservas_validacao': len(va), 'taxa_validacao': va[y].mean()})
+        for nome, formula in formulas.items():
+            p = ajustar_logistica(formula, tr).predict(va).round(10)
+            linhas.append({'janela': janela, 'modelo': nome, 'AUC': roc_auc_score(va[y], p),
+                           'log_loss': log_loss(va[y], p),
+                           **{f'encontra_{f:.0%}': parcela_capturada(va[y], p, f) for f in fracoes}})
+    valores = pd.DataFrame(linhas).set_index(['janela', 'modelo'])
+    ref = valores.xs(referencia, level='modelo')
+    diferencas = valores - ref.reindex(valores.index.get_level_values('janela')).set_axis(valores.index)
+    diferencas.loc[valores.index.get_level_values('modelo') == referencia] = valores.loc[
+        valores.index.get_level_values('modelo') == referencia]
+    return pd.DataFrame(tamanhos).set_index('janela'), diferencas
 
 
 def razoes_de_chances(modelo, confianca=0.95):
