@@ -205,15 +205,15 @@ Todas as escolhas usam o mesmo treino para escolher e para avaliar. A conferênc
 
 ## Respostas
 
-O congelamento de 01/12 deixou de valer (`CLAUDE.md`, regra 8): o modelo fica fixo quando o grupo escolher o final. Por isso, os ajustes que mudariam o modelo puderam ser testados.
+O modelo não mudou: os ajustes mudaram o argumento e acrescentaram a validação. A revisão seguinte, com as respostas, está em `revisao_validacao.md`.
 
 | # | Ponto | O que foi feito | Onde |
 | --- | --- | --- | --- |
 | — | Ponto comum aos cinco | **Feito.** Validação com origem móvel dentro do treino, em duas janelas: treino de julho de 2015 a fevereiro de 2016 e validação de março a agosto de 2016; treino de julho de 2015 a junho de 2016 e validação de julho a dezembro de 2016. Uma alternativa só substitui o modelo se ganhar nas duas janelas | 05, seção 5 ("Validação com origem móvel") |
-| 1 | Antecedência pela árvore | **Se sustenta, com outro argumento.** A versão arredondada empata fora da amostra (diferenças de até 0,001 na AUC e de até 0,4 ponto nos cancelamentos encontrados). A árvore fica, e o texto deixa de dizer que ela é melhor: as duas preveem igual | 05, seção 5 |
-| 2 | Regra do sentido | **Ajustado.** A leitura do custo da regra não fala mais em "efeitos que contradizem os dados"; diz que a regra é uma escolha de leitura e que tem agência e o canal empatam com o modelo final na validação | 05, seção 5 ("O custo da regra do sentido") |
+| 1 | Antecedência pela árvore | **Se sustenta, com outro argumento.** A versão arredondada empata fora da amostra (diferenças de até 0,001 na AUC e de até 0,4 ponto nos cancelamentos encontrados). A árvore fica, e o texto deixa de dizer que ela é melhor: com 25% das ligações, a arredondada encontra 0,38 e 0,37 ponto a menos, abaixo da margem de 0,5 ponto, e a comparação favorece a árvore | 05, seção 5 |
+| 2 | Regra do sentido | **Ajustado.** A leitura do custo da regra não fala mais em "efeitos que contradizem os dados"; diz que a regra é uma escolha de leitura e que, na validação, tem agência e o canal melhoram um pouco, abaixo da margem de 0,5 ponto: saem pela regra do sentido, não pela validação | 05, seção 5 ("O custo da regra do sentido") |
 | 3 | `previous_cancellations` | **Ajustado.** A saída fica por dois motivos: marca blocos que cancelaram inteiros e muda muito entre os anos fora dos blocos. O vazamento passa a "possível, não provado", e sai a frase sobre "100% em mais de mil casos" (as linhas dos blocos não são casos independentes) | 02, seção 3.9, Resumo, dicionário e Decisões; `comparacao_decisoes.md` |
-| 4a | Temporada | **Regra do sinal trocada pela simétrica** (`stepwise_com_sinais` com `alfa=0.05`, para todas as candidatas). Pela regra nova, a temporada alta fica e melhora o BIC, mas **piora a previsão nas duas janelas** (AUC −0,008 e −0,015; 5,0 e 1,9 pontos a menos de cancelamentos com 20% das ligações). Sai pela validação | 05, seção 5 |
+| 4a | Temporada | **Regra do sinal trocada pela simétrica** (`stepwise_com_sinais` com `alfa=0.05`, para todas as candidatas). Pela regra nova, a temporada alta fica e melhora o BIC, mas **piora a previsão nas duas janelas** (AUC −0,008 e −0,015; 5,0 e 1,9 pontos a menos de cancelamentos com 20% das ligações). Sai pela validação, e perde também na janela para trás (0,78 ponto a menos) | 05, seção 5 |
 | 4b | Diária | **Se sustenta, com outro motivo.** Com a temporada no modelo, a diária nem entra no stepwise; sem a temporada, empata na validação | 05, seção 5 |
 | 5 | Paga por empresa | **Ajustado.** O 02 explica que o vazio quer dizer "não é paga por empresa" (4.050 reservas, 6,0% do treino) e que o campo aparece em reservas canceladas; o 05 traz a ressalva dos blocos (0,69 com as linhas idênticas, 0,88 sem) | 02, seção 3.17; 05, seções 6 e 12; `comparacao_decisoes.md` |
 
