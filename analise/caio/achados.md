@@ -15,7 +15,8 @@ Resumo dos notebooks 04 a 09 desta pasta. A numeração continua a dos notebooks
 ## 1. A alta de 2017 ([04](04_decomposicao_alta_2017.ipynb))
 
 - De janeiro a agosto, o cancelamento vai de 26,2% (2016) para 31,8% (2017): 5,6 pontos.
-- 2,5 pontos vêm do perfil das reservas, e 3,1 não são explicados por ele.
+- **O perfil das reservas explica de 2,5 a 4,3 pontos**, conforme o ano de referência (comportamento de 2016 ou de 2017). O restante, de 3,1 a 1,3, não é explicado por ele.
+- Explicação passo a passo, para abrir no navegador: [decomposicao_passo_a_passo.html](decomposicao_passo_a_passo.html).
 - O pedido especial separa menos: quem fez pedido cancelava 15,5% em 2016 e cancela 26,4% em 2017.
 
 ## 2. Receita em risco ([05](05_receita_em_risco.ipynb) e [07](07_revenda_e_capacidade.ipynb))
