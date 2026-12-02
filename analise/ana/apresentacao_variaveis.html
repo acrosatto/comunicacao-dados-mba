@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baseline e uso do modelo</title>
+<style>
+/* Palco 16:9 fixo (1600x900) escalado para a tela; visual escuro, painéis sólidos. Cores das séries: paleta escura validada (azul, laranja, água). */
+:root {
+  --bg: #0b0b0b; --panel: #191919; --panel2: #222222; --ink: #efefef; --muted: #9c9c9c; --faint: #6e6e73;
+  --grid: #303030; --axis: #474747; --accent: #64d2ff;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --band: rgba(255,255,255,.07);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #000; color: var(--ink); font-family: var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#frame { position: fixed; inset: 0; padding: 0 16px 56px; }
+#fit { position: relative; width: 100%; height: 100%; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--k, .5)); transform-origin: center; border-radius: 18px; overflow: hidden; background: var(--bg); }
+
+.slide { position: absolute; inset: 0; padding: 60px 88px 56px; display: flex; flex-direction: column; gap: 28px; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+.kicker { font: 600 20px/1 var(--font); color: var(--accent); }
+.slide h2 { font: 600 52px/1.08 var(--font); margin: 0; letter-spacing: -.025em; max-width: 1400px; text-wrap: balance; }
+.num { position: absolute; right: 40px; bottom: 24px; font-size: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.foot { position: absolute; left: 88px; bottom: 24px; font-size: 15px; color: var(--faint); max-width: 1250px; }
+.notes { display: none; }
+.body { flex: 1; min-height: 0; position: relative; }
+.row { display: flex; gap: 32px; }
+.grow { flex: 1; min-width: 0; }
+.f { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.f.in { opacity: 1; transform: none; }
+.card { background: var(--panel); border-radius: 22px; padding: 26px 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.card .t { font: 600 26px/1.2 var(--font); letter-spacing: -.01em; margin-bottom: 10px; }
+.card p { margin: 0; font-size: 20px; line-height: 1.45; color: rgba(239,239,239,.85); }
+.card .tag { font: 600 15px var(--font); color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.lead { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0; max-width: 1300px; }
+.lead b { color: var(--ink); font-weight: 600; }
+code, .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .9em; color: #cfd8e3; }
+
+/* capa */
+.cover { justify-content: center; }
+.cover h1 { font: 700 96px/1 var(--font); margin: 0; letter-spacing: -.04em; max-width: 1200px; }
+.cover .tag { font-size: 30px; color: var(--muted); max-width: 1100px; line-height: 1.3; margin: 0; }
+.cover .who { font-size: 20px; color: var(--faint); margin-top: 18px; }
+
+/* tabelas */
+table.t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 19px; font-variant-numeric: tabular-nums; background: var(--panel); border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+table.t th, table.t td { padding: 11px 18px; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: top; line-height: 1.35; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t th { font-size: 15px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+table.t td.n { text-align: right; white-space: nowrap; }
+table.t td .s { color: var(--muted); font-size: 16px; }
+table.t tr.grp td { background: var(--panel2); font-weight: 600; color: var(--accent); font-size: 16px; text-transform: uppercase; letter-spacing: .03em; padding-top: 9px; padding-bottom: 9px; }
+
+/* gráficos */
+svg text { font-family: var(--font); }
+.ax { stroke: var(--axis); stroke-width: 1; }
+.gl { stroke: var(--grid); stroke-width: 1; }
+.axl { fill: var(--muted); font-size: 16px; }
+.lab { fill: var(--ink); font-size: 18px; }
+.val { fill: var(--ink); font-size: 17px; font-weight: 600; }
+.sub { fill: var(--muted); font-size: 15px; }
+.legend { display: flex; gap: 24px; font-size: 17px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -1px; margin-right: 8px; }
+.legend i.dot { border-radius: 50%; }
+.ctitle { font: 600 19px var(--font); color: var(--ink); margin: 0 0 4px; }
+.csub { font-size: 16px; color: var(--muted); margin: 0 0 14px; }
+.tip { position: fixed; pointer-events: none; background: #2a2a2a; color: var(--ink); font: 500 14px/1.35 var(--font); padding: 8px 11px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1); z-index: 20; display: none; max-width: 320px; }
+
+/* passos do caminho */
+.steps { display: grid; gap: 14px; }
+.stp { display: grid; grid-template-columns: 300px 1fr 70px 470px; gap: 22px; align-items: center; }
+.stp .name { font: 600 21px/1.25 var(--font); }
+.stp .name span { display: block; font: 400 16px var(--font); color: var(--muted); margin-top: 3px; }
+.stp .bar { height: 30px; border-radius: 0 6px 6px 0; background: var(--s1); width: 0; transition: width .9s cubic-bezier(.2,.7,.2,1); }
+.f.in .stp .bar, .stp.f.in .bar { width: var(--w); }
+.stp .cnt { font: 700 30px var(--font); font-variant-numeric: tabular-nums; text-align: right; }
+.stp .out { font-size: 17px; color: var(--muted); line-height: 1.35; }
+.stp .out b { color: var(--ink); font-weight: 600; }
+
+.par { display: grid; gap: 6px; font-size: 19px; font-variant-numeric: tabular-nums; }
+.par div { display: grid; grid-template-columns: 1fr auto 70px; gap: 14px; border-bottom: 1px solid var(--grid); padding-bottom: 6px; }
+.par div span:not(:first-child) { text-align: right; }
+#tb_base td, #tb_base th { padding: 7px 14px; }
+#tb_sai { font-size: 17px; }
+#tb_sai td, #tb_sai th { padding: 6px 14px; }
+#tb_sai tr.grp td { padding-top: 5px; padding-bottom: 5px; font-size: 14px; }
+/* controles */
+.ctl { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font: 500 14px var(--font); }
+.ctl button { background: rgba(255,255,255,.08); color: var(--ink); border: 0; border-radius: 999px; padding: 8px 14px; font: 500 14px var(--font); cursor: pointer; }
+.ctl button:hover { background: rgba(255,255,255,.16); }
+.ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ctl .pos { min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; }
+.prog { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); transition: width .3s; z-index: 5; }
+#notesPanel { position: fixed; left: 16px; right: 16px; bottom: 62px; max-height: 44vh; overflow: auto; background: rgba(28,28,30,.96); color: var(--ink); border-radius: 18px; padding: 16px 22px; font-size: 15px; line-height: 1.5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); z-index: 10; }
+#notesPanel h4 { margin: 0 0 4px; font: 600 16px var(--font); }
+#notesPanel .meta { font: 500 13px var(--font); color: var(--accent); margin-bottom: 8px; }
+#notesPanel ul { margin: 0; padding-left: 20px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  body { overflow: visible; background: #000; }
+  #frame { position: static; padding: 0; }
+  #fit { height: auto; }
+  #stage { position: static; transform: none; width: 1600px; height: auto; border-radius: 0; }
+  .slide { position: relative; height: 900px; opacity: 1 !important; visibility: visible !important; break-after: page; }
+  .f { opacity: 1 !important; transform: none !important; }
+  .stp .bar { width: var(--w) !important; }
+  .ctl, .prog, #notesPanel, .tip { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div id="frame"><div id="fit"><div id="stage">
+
+<!-- 1 · CAPA -->
+<section class="slide cover" id="capa" data-steps="0">
+  <span class="kicker">Proposta da Ana · antes do modelo</span>
+  <h1>A baseline: 13 variáveis, e para que o modelo serve</h1>
+  <p class="tag">Como cada variável foi triada antes do modelo, em que forma entra, e qual uso define o que o modelo precisa acertar.</p>
+  <p class="who">Notebooks <code>analise/ana/01</code> a <code>03</code> · treino: chegadas de 2015 e 2016 · 2017 fora de toda escolha</p>
+  <aside class="notes" data-who="Ana" data-time="0:20">
+    <ul>
+      <li>"Vou mostrar duas coisas: como escolhi as variáveis que entram no modelo, a baseline, e para que o modelo vai servir."</li>
+      <li>"Tudo aqui vem dos notebooks 01 a 03 e usa só o treino, 2015 e 2016."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 2 · OS FILTROS -->
+<section class="slide" id="filtros" data-steps="0">
+  <span class="kicker">O método da triagem</span>
+  <h2>Quatro filtros, na ordem: momento do dado, escopo, forma e redundância</h2>
+  <div class="body grid4" style="align-content:start">
+    <div class="card"><div class="tag">1 · Vazamento · 01</div><div class="t">Só o que se sabe quando o score sai</div><p>Cada coluna classificada por "quando se sabe": na reserva, pode mudar até a chegada, só no fim. Score alguns dias depois da reserva, então o pedido especial entra.</p></div>
+    <div class="card"><div class="tag">2 · Escopo e limpeza · 01</div><div class="t">Reservas sem depósito</div><p><span id="v_escopo"></span> reservas, <span id="v_escopo_taxa"></span> de cancelamento. Saem 4 sem <code>children</code>, 180 sem hóspede, a diária negativa e 715 com zero noites. Treino: <span id="v_treino"></span> reservas, <span id="v_treino_taxa"></span>.</p></div>
+    <div class="card"><div class="tag">3 · Forma · 02</div><div class="t">Árvore, conferência por ano, BIC</div><p>Árvore de ganho de informação (mínimo de 0,5% por faixa, para quando o ganho fica abaixo de 0,0005). Cada corte precisa manter a ordem das faixas vizinhas em 2015 e em 2016. Entre as opções estáveis, decide o BIC. Número só se for linear no logito.</p></div>
+    <div class="card"><div class="tag">4 · Redundância · 03</div><div class="t">V de Cramér e GVIF</div><p>GVIF com todas juntas, limite de 2,5. Se passar, sai uma do par mais associado: fica a que dá o menor BIC com as outras no modelo.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px;max-width:1424px"><p><b>2017 não entra em nenhuma escolha.</b> Os dados de 2017 só foram olhados sem a resposta, para conferir qualidade e categorias novas (notebook 04). As categóricas passam pelo mesmo filtro 3: categorias pequenas juntadas, ordem pela taxa, árvore sobre essa ordem e conferência por ano (<code>agrupar_categorias</code>).</p></div>
+  <div class="foot">Fontes: 01, Resumo e seções 5 e 6; 02, seção 3.1 (o método, descrito uma vez); 03, seções 2 e 3; <code>analise/funcoes.py</code>.</div>
+  <span class="num">2</span>
+  <aside class="notes" data-who="Ana" data-time="1:00">
+    <ul>
+      <li>"A triagem tem quatro filtros, aplicados nesta ordem. Os de qualidade e vazamento vêm antes de qualquer conta."</li>
+      <li>"Na forma, a árvore propõe os cortes, os anos confirmam e o BIC escolhe entre as opções que sobram."</li>
+      <li>"Na redundância, uso o GVIF, que funciona para categóricas com vários níveis, com o limite conservador de 2,5."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 3 · O QUE SAI -->
+<section class="slide" id="sai" data-steps="0">
+  <span class="kicker">O que sai antes do modelo</span>
+  <h2>Saem 7 colunas por vazamento ou momento do dado, 5 por instabilidade entre os anos e 1 por redundância</h2>
+  <div class="body">
+    <table class="t" id="tb_sai">
+      <thead><tr><th style="width:36%">Coluna</th><th>Critério e evidência</th><th style="width:12%">Onde</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">Filtro 1 · vazamento</td></tr>
+        <tr><td><code>reservation_status</code>, <code>reservation_status_date</code></td><td>São o próprio desfecho</td><td>01, 5</td></tr>
+        <tr><td><code>assigned_room_type</code>, <code>booking_changes</code>, <code>required_car_parking_spaces</code></td><td>Registrados depois da reserva</td><td>01, 5</td></tr>
+        <tr><td><code>country</code></td><td>Suspeita de preenchimento no check-in</td><td>01, 5</td></tr>
+        <tr><td><code>previous_cancellations</code></td><td>Não se sabe se o valor é o da hora da reserva; nas linhas idênticas, 100% das reservas com cancelamento anterior cancelaram (<span id="v_pc"></span> linhas)</td><td>02, 3.9</td></tr>
+        <tr class="grp"><td colspan="3">Filtro 3 · o corte não vale nos dois anos</td></tr>
+        <tr><td><code>customer_type</code>, <code>reserved_room_type</code></td><td>O único corte da árvore inverte a ordem entre 2015 e 2016</td><td>02, 3.13 e 3.15</td></tr>
+        <tr><td><code>meal</code></td><td>Todos os cortes invertem; sem refeição (SC) cancela 8,6% em 2015 e 37,6% em 2016</td><td>02, 3.14</td></tr>
+        <tr><td><code>days_in_waiting_list</code></td><td>A árvore não faz corte; a espera longa cancela 3,4% em 2015 e 32,8% em 2016</td><td>02, 3.9</td></tr>
+        <tr><td><code>is_repeated_guest</code></td><td>Inverte entre os anos; o cliente que volta fica em "já veio"</td><td>02, 3.18</td></tr>
+        <tr class="grp"><td colspan="3">Filtro 4 · redundância</td></tr>
+        <tr><td><code>distribution_channel</code> (canal)</td><td>Repete tem agência: V de Cramér de 0,71; com o canal, o GVIF de tem agência é 2,67 (slide 5)</td><td>03, 2 e 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">Fora por construção: o ano da chegada separa treino e teste; a semana e o dia do mês ficam fora (o mês representa a época); os códigos de <code>agent</code> e <code>company</code> são anônimos e viram "tem agência" e "paga por empresa".</div>
+  <span class="num">3</span>
+  <aside class="notes" data-who="Ana" data-time="1:00">
+    <ul>
+      <li>"Vazamento: seis colunas que o hotel só conhece depois. <code>previous_cancellations</code> não está provado como vazamento, mas a base guarda o valor final, e nas linhas idênticas ninguém com cancelamento anterior veio."</li>
+      <li>"Instabilidade: o corte que a árvore propõe muda de ordem entre 2015 e 2016. Um padrão que não se repete dentro do treino não deve ir para o modelo."</li>
+      <li>"Redundância: o canal sai no 03, no slide 5."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 4 · AS FAIXAS -->
+<section class="slide" id="faixas" data-steps="1">
+  <span class="kicker">Filtro 3 · exemplo da antecedência</span>
+  <h2>A árvore propõe 6 faixas; os anos derrubam 2 cortes; o BIC escolhe entre as opções estáveis</h2>
+  <div class="body row" style="gap:44px">
+    <div style="width:700px">
+      <p class="ctitle">Taxa de cancelamento nas 6 faixas da árvore, por ano</p>
+      <p class="csub">Os cortes em 315 e em 257 dias invertem a ordem entre os anos e saem</p>
+      <svg id="ch_arvore" width="700" height="430" role="img" aria-label="Taxa de cancelamento por faixa da árvore inteira, 2015 e 2016"></svg>
+      <div class="legend" style="margin-top:6px"><span><i style="background:var(--s1)"></i>2015</span><span><i style="background:var(--s2)"></i>2016</span></div>
+    </div>
+    <div class="grow f" data-s="1">
+      <p class="ctitle">As opções para a antecedência, só com ela no modelo</p>
+      <p class="csub">Treino; BIC menor é melhor</p>
+      <table class="t" id="tb_opcoes"><thead><tr><th>Opção</th><th style="text-align:right">Coef.</th><th style="text-align:right">BIC</th><th>Estável?</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="foot">Fonte: 02, seção 3.1 (árvore, conferência por ano e comparação). A árvore inteira tem o menor BIC, mas dois cortes não valem nos dois anos.</div>
+  <span class="num">4</span>
+  <aside class="notes" data-who="Ana" data-time="1:10">
+    <ul>
+      <li>"A árvore corta pelo ganho de informação. O primeiro corte, em 8 dias, tem ganho de 0,0319; os outros ficam entre 0,0009 e 0,0029."</li>
+      <li>"Acima de 315 dias, 82,6% cancelam em 2015 e 18,8% em 2016: são blocos de grupos e operadoras de 2015. O corte sai; depois, o de 257."</li>
+      <li>[Clique] "Entre as opções estáveis, a árvore conferida tem o menor BIC. Como número, a antecedência fica 2.061,4 pontos atrás: não é linear no logito."</li>
+      <li>"Ressalva: o BIC é medido no mesmo treino que escolheu os cortes."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 5 · REDUNDÂNCIA -->
+<section class="slide" id="gvif" data-steps="0">
+  <span class="kicker">Filtro 4 · redundância</span>
+  <h2>Com as 14 juntas, só tem agência passa do limite; sai o canal, e o maior GVIF cai para 1,91</h2>
+  <div class="body row" style="gap:44px">
+    <div style="width:900px">
+      <p class="ctitle">GVIF equivalente de cada variável, com todas no modelo</p>
+      <p class="csub">GVIF^(1/(2·gl)) ao quadrado, comparável entre variáveis com números de níveis diferentes; linha tracejada: limite de 2,5</p>
+      <svg id="ch_gvif" width="900" height="520" role="img" aria-label="GVIF equivalente por variável, com e sem o canal"></svg>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Com o canal (14 variáveis)</span><span><i class="dot" style="background:var(--s2)"></i>Sem o canal (13)</span></div>
+    </div>
+    <div class="grow" style="display:grid;gap:18px;align-content:start">
+      <div class="card"><div class="tag">O par</div><p>Tem agência × canal: V de Cramér de 0,71. GVIF de 2,67 e 2,44.</p></div>
+      <div class="card"><div class="tag">Qual fica · BIC com as outras 12</div><div id="tb_par" class="par"></div><p style="margin-top:12px">Fica tem agência, que dá o menor BIC.</p></div>
+    </div>
+  </div>
+  <div class="foot">Fonte: 03, seções 2 e 3. Limite de 2,5, mais conservador que os 5 ou 10 usuais.</div>
+  <span class="num">5</span>
+  <aside class="notes" data-who="Ana" data-time="1:00">
+    <ul>
+      <li>"O GVIF mede quanto a variância de um coeficiente cresce pela associação com as outras. Uso o equivalente, que dá para comparar entre variáveis com níveis diferentes."</li>
+      <li>"Com o limite de 2,5, só tem agência passa. Do par mais associado, fica a que dá o menor BIC com todas as outras: tem agência."</li>
+      <li>"Sem o canal, tudo fica abaixo de 1,91."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 6 · A BASELINE -->
+<section class="slide" id="baseline" data-steps="0">
+  <span class="kicker">A baseline</span>
+  <h2>Entram no modelo 13 variáveis, com 17 coeficientes, cada uma numa forma que vale em 2015 e em 2016</h2>
+  <div class="body">
+    <table class="t" id="tb_base" style="font-size:17px"><thead><tr><th style="width:17%">Variável</th><th style="width:27%">Forma (referência em negrito)</th><th style="text-align:right;width:6%">Coef.</th><th style="width:26%">Taxa no treino, por nível</th><th>Ressalva</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="foot">Fontes: 02, seção 4 (dicionário, terceira versão); 03, Resumo. Referência: o nível mais frequente ou o mais natural para o negócio.</div>
+  <span class="num">6</span>
+  <aside class="notes" data-who="Ana" data-time="1:10">
+    <ul>
+      <li>"Esta é a baseline: 13 variáveis, 17 coeficientes, todas em faixas ou sim e não."</li>
+      <li>"Três têm ressalva: o pedido especial depende do momento do score; com bebê pode repetir o pedido especial; a diária em euros envelhece com a inflação."</li>
+      <li>"Quem escolhe entre elas é o modelo, no 05. Isso fica na reserva A."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 7 · O USO -->
+<section class="slide" id="uso" data-steps="1">
+  <span class="kicker">Para que o modelo serve</span>
+  <h2>Ordenar, estimar ou decidir: cada uso cobra uma qualidade diferente do modelo</h2>
+  <div class="body grid3" style="align-content:start">
+    <div class="card" style="box-shadow:inset 0 0 0 2px var(--s1)"><div class="tag">Ordenar · proposta</div><div class="t">Lista de ligação</div><p>As reservas de maior risco primeiro, até a capacidade da equipe.</p><p style="margin-top:12px"><b>Precisa de:</b> discriminação. AUC e curva de ganho: cancelamentos encontrados por fração de reservas ligadas, contra uma regra simples que o hotel já poderia usar.</p></div>
+    <div class="card"><div class="tag">Decidir</div><div class="t">Depósito acima de um corte</div><p>Uma ação por reserva, acima de um limiar de probabilidade.</p><p style="margin-top:12px"><b>Precisa de:</b> um ponto de corte justificado. Matriz de confusão, precisão e recall no corte, e a premissa de custo: ligar para quem viria × deixar passar um cancelamento.</p></div>
+    <div class="card"><div class="tag">Estimar</div><div class="t">Overbooking</div><p>Quantos cancelamentos esperar por data de chegada.</p><p style="margin-top:12px"><b>Precisa de:</b> calibração. A probabilidade média precisa bater com a taxa real, por grupo de risco (Hosmer-Lemeshow), por mês e por ano.</p></div>
+  </div>
+  <div class="card f" data-s="1" style="margin-top:22px"><div class="tag">A proposta e o que ela muda nas escolhas</div><p><b>Uso principal: ordenar</b>, com um corte que define até onde ligar, tirado da própria fila, sem premissa de custo. <b>Decidir</b> com depósito pede a premissa de custo, que o grupo ainda não tem. <b>Estimar</b> fica como próximo passo: o overbooking exige ajustar as probabilidades ao ano e ao mês. Por isso a seleção e a avaliação medem a ordem (cancelamentos encontrados ligando para uma fração das reservas), e a calibração entra como conferência.</p></div>
+  <div class="foot">Fonte: <code>TODO.md</code>, "Ação principal do slide 4" (lista de ligação, depósito acima de um corte ou overbooking); 05, seções 7 a 10.</div>
+  <span class="num">7</span>
+  <aside class="notes" data-who="Ana" data-time="1:10">
+    <ul>
+      <li>"O uso define o que o modelo precisa acertar. Ordenar pede discriminação; estimar pede calibração; decidir pede um corte e o custo de errar."</li>
+      <li>[Clique] "Proponho ordenar: é a ação que o hotel consegue fazer já, e não depende de custo. Depósito e overbooking ficam como próximos passos."</li>
+      <li>"Isso volta para a escolha das variáveis: o critério de desempate é encontrar mais cancelamentos ligando para a mesma fração de reservas."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 8 · DIFERENÇAS -->
+<section class="slide" id="diferencas" data-steps="0">
+  <span class="kicker">Para a discussão</span>
+  <h2>Onde a minha triagem difere da do grupo</h2>
+  <div class="body">
+    <table class="t">
+      <thead><tr><th style="width:18%">Ponto</th><th style="width:40%">Minha proposta</th><th>Grupo (<code>TODO.md</code>, dicionário e notebooks 01 a 03)</th></tr></thead>
+      <tbody>
+        <tr><td>Forma</td><td>Cortes pela árvore, conferidos em 2015 e 2016, BIC entre as opções estáveis</td><td>Faixas de negócio; testes com e sem pelo AIC</td></tr>
+        <tr><td>Antecedência</td><td>0 / 1–8 / 9–25 / mais de 25 dias</td><td>Até 7 / 8–30 / 31–90 / 91–180 / mais de 180 (62,0 pontos de BIC atrás, só com a antecedência)</td></tr>
+        <tr><td>Temporada</td><td>Pela árvore: baixa (jan, mar, nov), média, alta (jul, ago)</td><td>Jul–ago, abr–jun e set–mar (75,0 pontos de BIC atrás; abril a junho não existe em 2015)</td></tr>
+        <tr><td>Saem só na minha</td><td><code>customer_type</code>, <code>meal</code>, <code>previous_cancellations</code></td><td>Entram ou ficam em teste</td></tr>
+        <tr><td>Paga por empresa</td><td>Entra: 11,4% contra 27,8%, ordem mantida nos dois anos</td><td>Sai: coluna quase toda vazia (o vazio quer dizer "não é paga por empresa")</td></tr>
+        <tr><td>Uso</td><td>Ordenar, com corte pela fila; depósito e overbooking depois</td><td>Lista de ligação, com depósito para a faixa de maior risco; overbooking depois</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">Fonte: <code>analise/ana/comparacao_decisoes.md</code>; 02, Decisões para o grupo.</div>
+  <span class="num">8</span>
+  <aside class="notes" data-who="Ana" data-time="0:50">
+    <ul>
+      <li>"Estas são as diferenças que mudam a baseline. Escopo, linhas idênticas e o uso de 2017 as propostas já têm em comum."</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- A · DEPOIS DA BASELINE -->
+<section class="slide" id="a-depois" data-steps="0">
+  <span class="kicker">Reserva A · depois da baseline (05)</span>
+  <h2>O modelo escolhe entre as 13: stepwise pelo BIC, regra do sentido e validação no tempo</h2>
+  <div class="body"><div class="steps" id="steps"></div></div>
+  <div class="foot">Fonte: 05, seções 4 e 5. A seleção final inclui as formas ajustadas na seção 4 (segmento em 3 níveis, temporada alta, agência online até 8 dias) e o canal, que volta como candidata.</div>
+  <span class="num">A</span>
+  <aside class="notes" data-who="Ana" data-time="reserva"><ul><li>Usar se perguntarem o que acontece com a baseline no modelo. O detalhe está no 05, seção 5.</li></ul></aside>
+</section>
+
+<!-- B · LIMITAÇÕES -->
+<section class="slide" id="a-limites" data-steps="0">
+  <span class="kicker">Reserva B · limitações da triagem</span>
+  <h2>O que a triagem não garante</h2>
+  <div class="body grid2" style="align-content:start">
+    <div class="card"><div class="t">Escolha e avaliação no mesmo treino</div><p>Os cortes e o BIC usam 2015 e 2016 inteiros. A conferência por ano é a única checagem independente, e 2015 só tem julho a dezembro.</p></div>
+    <div class="card"><div class="t">A conferência olha a ordem, não o tamanho</div><p>De 9 a 25 dias, a reserva cancela 18,3% em 2015 e 26,8% em 2016: a ordem se mantém, o degrau muda.</p></div>
+    <div class="card"><div class="t">Linhas idênticas</div><p>31.994 linhas idênticas ficam na base: provavelmente vários quartos de uma reserva. Elas pesam mais em 2015 e deixam os intervalos otimistas.</p></div>
+    <div class="card"><div class="t">Momento do pedido especial</div><p>A base guarda o total final de pedidos, não quando cada um foi feito. Se vierem perto da chegada, o pedido especial funciona pior na prática.</p></div>
+  </div>
+  <div class="foot">Fontes: 01, Resumo; 02, seção 3.1; <code>questionamento_variaveis.md</code>.</div>
+  <span class="num">B</span>
+  <aside class="notes" data-who="Ana" data-time="reserva"><ul><li>Usar se perguntarem pelos pontos fracos da triagem.</li></ul></aside>
+</section>
+
+</div></div></div>
+
+<nav class="ctl" aria-label="Controles da apresentação">
+  <button type="button" id="bPrev" aria-label="Anterior">◀</button>
+  <span class="pos" id="pos">1 / 10</span>
+  <button type="button" id="bNext" aria-label="Próximo">▶</button>
+  <button type="button" id="bNotes">Notas (N)</button>
+  <button type="button" id="bFull">Tela cheia (F)</button>
+</nav>
+<div id="notesPanel" hidden></div>
+<div class="tip" id="tip"></div>
+
+<!-- Números da apresentação: todos saem de saídas dos notebooks em analise/ana/ (seção indicada em "fonte"). Ajustes de número só aqui. -->
+<script type="application/json" id="dados">
+{
+  "treino": {"reservas": 67455, "taxa": 0.268, "fonte": "03, seção 1"},
+  "escopo": {"reservas": 104641, "taxa": 0.284, "fonte": "01, Resumo"},
+  "previous_cancellations": {"linhas_identicas_2015": 1361, "linhas_identicas_2016": 210, "fonte": "02, seção 3.9"},
+  "antecedencia": {
+    "fonte": "02, seção 3.1 (conferência por ano e comparação das opções)",
+    "arvore": [
+      {"faixa": "0", "t2015": 0.0677, "t2016": 0.0665},
+      {"faixa": "1–8", "t2015": 0.1128, "t2016": 0.1157},
+      {"faixa": "9–25", "t2015": 0.1834, "t2016": 0.2678},
+      {"faixa": "26–257", "t2015": 0.2720, "t2016": 0.3363},
+      {"faixa": "258–315", "t2015": 0.6177, "t2016": 0.3412},
+      {"faixa": "> 315", "t2015": 0.8255, "t2016": 0.1879}
+    ],
+    "opcoes": [
+      {"nome": "Árvore inteira: 0 / 1–8 / 9–25 / 26–257 / 258–315 / > 315", "coef": 5, "bic": 74887.1, "estavel": "não: 257 e 315 invertem"},
+      {"nome": "Árvore conferida: 0 / 1–8 / 9–25 / > 25", "coef": 3, "bic": 75086.6, "estavel": "sim", "escolhida": true},
+      {"nome": "Arredondada: 0 / 1–7 / 8–30 / > 30", "coef": 3, "bic": 75136.5, "estavel": ""},
+      {"nome": "Proposta inicial: até 7 / 8–30 / 31–90 / 91–180 / > 180", "coef": 4, "bic": 75148.7, "estavel": ""},
+      {"nome": "Logaritmo da antecedência", "coef": 1, "bic": 75405.6, "estavel": ""},
+      {"nome": "Antecedência como número", "coef": 1, "bic": 77148.0, "estavel": ""},
+      {"nome": "Sem a variável", "coef": 0, "bic": 78384.7, "estavel": ""}
+    ]
+  },
+  "gvif": {
+    "fonte": "03, seção 3 (GVIF equivalente, com e sem o canal)",
+    "limite": 2.5,
+    "linhas": [
+      ["tem agência", 2.67, 1.91], ["canal", 2.44, null], ["paga por empresa", 1.76, 1.76], ["diária", 1.42, 1.41],
+      ["segmento", 1.41, 1.23], ["hotel", 1.35, 1.34], ["sozinho", 1.27, 1.27], ["já veio", 1.23, 1.23],
+      ["noites", 1.18, 1.17], ["antecedência", 1.15, 1.14], ["pedido especial", 1.12, 1.12], ["temporada", 1.06, 1.06],
+      ["2 ou mais crianças", 1.02, 1.02], ["com bebê", 1.02, 1.01]
+    ],
+    "par": [["Outras + tem agência", 69275.0, 0.0], ["Outras + canal", 69282.1, 7.2], ["Outras + os dois", 69284.5, 9.5]]
+  },
+  "baseline": {
+    "fonte": "02, seção 4 (dicionário, terceira versão); 03, Resumo",
+    "linhas": [
+      ["Antecedência", "0 / 1–8 / 9–25 / <b>mais de 25</b> dias", 3, "6,7% · 11,5% · 24,2% · <b>32,7%</b>", ""],
+      ["Noites", "1 / <b>2–3</b> / 4 ou mais", 2, "19,6% · <b>27,3%</b> · 30,0%", ""],
+      ["Diária", "até 59 € / <b>mais de 59 €</b>", 1, "18,1% · <b>28,4%</b>", "Faixas em euros envelhecem"],
+      ["Sozinho", "sim / <b>não</b> (1 adulto)", 1, "19,7% · <b>28,5%</b>", ""],
+      ["2 ou mais crianças", "sim / <b>não</b>", 1, "38,2% · <b>26,4%</b>", "\"Com criança\" (1 ou mais) inverte entre os anos"],
+      ["Com bebê", "sim / <b>não</b>", 1, "20,8% · <b>26,8%</b>", "84,7% fizeram pedido especial"],
+      ["Pedido especial", "fez pedido / <b>nenhum</b>", 1, "18,8% · <b>33,0%</b>", "Depende do momento do score"],
+      ["Já veio", "já veio / <b>nunca veio</b>", 1, "6,0% · <b>27,5%</b>", ""],
+      ["Hotel", "<b>urbano</b> / resort", 1, "<b>29,1%</b> · 22,8%", ""],
+      ["Segmento", "<b>agência online e grupos</b> / demais", 1, "<b>34,1% e 31,7%</b> · 11,2% a 17,4%", ""],
+      ["Tem agência", "<b>com agência</b> / sem agência", 1, "<b>28,8%</b> · 14,5%", "Repete parte do segmento; GVIF de 1,91"],
+      ["Paga por empresa", "sim / <b>sem empresa</b>", 1, "11,4% · <b>27,8%</b>", ""],
+      ["Temporada", "baixa (jan, mar, nov) / <b>média</b> / alta (jul, ago)", 2, "22,0% · <b>26,1%</b> · 32,6%", ""]
+    ]
+  },
+  "caminho": {
+    "fonte": "05, seções 1, 4 e 5",
+    "etapas": [
+      {"nome": "Baseline", "detalhe": "triagem, notebooks 01 a 03", "n": 13, "saiu": "Vazamento, instáveis entre os anos e o canal"},
+      {"nome": "Seleção final", "detalhe": "formas ajustadas e o canal de volta", "n": 15, "saiu": "Entram segmento em 3 níveis, temporada alta e agência online até 8 dias; o canal volta"},
+      {"nome": "Stepwise pelo BIC", "detalhe": "com a regra do sinal", "n": 12, "saiu": "<b>Saem</b> diária, noites e com bebê: não reduzem o BIC"},
+      {"nome": "Regra do sentido", "detalhe": "efeito × comparação direta", "n": 10, "saiu": "<b>Saem</b> tem agência e canal"},
+      {"nome": "Validação no tempo", "detalhe": "duas janelas + janela para trás", "n": 9, "saiu": "<b>Sai</b> a temporada alta"}
+    ]
+  }
+}
+</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('dados').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const S = [css('--s1'), css('--s2'), css('--s3')];
+  const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+  const dec = (v, n) => v.toFixed(n).replace('.', ',');
+  const pct = (v, n = 1) => dec(v * 100, n) + '%';
+  const mil = v => Math.round(v).toLocaleString('pt-BR');
+  const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  const tip = document.getElementById('tip');
+  const hover = (node, html) => {
+    node.style.cursor = 'default';
+    node.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+    node.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  };
+  // barra com a ponta de dados arredondada (4px) e a base reta, no sentido do valor
+  function bar(svg, x, y, w, h, fill, horizontal) {
+    const r = Math.min(4, horizontal ? w : h, horizontal ? h / 2 : w / 2);
+    let d;
+    if (horizontal) d = `M${x},${y}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 -${r},${r}h-${w - r}z`;
+    else d = `M${x},${y + h}v-${h - r}a${r},${r} 0 0 1 ${r},-${r}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - r}z`;
+    return el('path', { d, fill }, svg);
+  }
+
+  // textos que vêm do bloco de dados
+  set('v_escopo', mil(D.escopo.reservas)); set('v_escopo_taxa', pct(D.escopo.taxa));
+  set('v_treino', mil(D.treino.reservas)); set('v_treino_taxa', pct(D.treino.taxa));
+  set('v_pc', mil(D.previous_cancellations.linhas_identicas_2015) + ' em 2015 e ' + mil(D.previous_cancellations.linhas_identicas_2016) + ' em 2016');
+
+  // slide 4: barras agrupadas por faixa (2015 e 2016)
+  (function () {
+    const svg = document.getElementById('ch_arvore'), linhas = D.antecedencia.arvore, W = 700, H = 430, m = { l: 56, r: 10, t: 20, b: 50 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, y = v => m.t + ih - v / 0.9 * ih;
+    [0, .2, .4, .6, .8].forEach(v => { el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'gl' : 'ax' }, svg); el('text', { x: m.l - 10, y: y(v) + 5, 'text-anchor': 'end', class: 'axl' }, svg, (v * 100) + '%'); });
+    const gw = iw / linhas.length, bw = Math.min(40, gw / 2 - 8);
+    linhas.forEach((l, i) => {
+      const cx = m.l + gw * i + gw / 2;
+      [l.t2015, l.t2016].forEach((v, k) => {
+        const p = bar(svg, cx - bw - 1 + k * (bw + 2), y(v), bw, y(0) - y(v), S[k], false);
+        hover(p, `<b>${l.faixa} dias · ${2015 + k}</b><br>${pct(v)} cancelam`);
+      });
+      el('text', { x: cx, y: H - m.b + 26, 'text-anchor': 'middle', class: 'lab' }, svg, l.faixa);
+      if (l.faixa === '> 315' || l.faixa === '258–315') el('text', { x: cx, y: H - m.b + 46, 'text-anchor': 'middle', class: 'sub' }, svg, l.faixa === '> 315' ? 'sai 1º' : 'sai 2º');
+    });
+  })();
+  (function () {
+    const tb = document.querySelector('#tb_opcoes tbody');
+    D.antecedencia.opcoes.forEach(o => {
+      const tr = document.createElement('tr');
+      if (o.escolhida) tr.style.boxShadow = 'inset 4px 0 0 ' + S[0];
+      tr.innerHTML = `<td>${o.escolhida ? '<b>' + o.nome + '</b>' : o.nome}</td><td class="n">${o.coef}</td><td class="n">${dec(o.bic, 1).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</td><td>${o.estavel}</td>`;
+      tb.appendChild(tr);
+    });
+  })();
+
+  // slide 5: GVIF equivalente, com e sem o canal
+  (function () {
+    const svg = document.getElementById('ch_gvif'), G = D.gvif, W = 900, m = { l: 190, r: 60 }, rowH = 34, iw = W - m.l - m.r, max = 3;
+    const x = v => m.l + v / max * iw, H = G.linhas.length * rowH;
+    [0, 1, 2, 3].forEach(v => { el('line', { x1: x(v), x2: x(v), y1: 0, y2: H, class: v ? 'gl' : 'ax' }, svg); el('text', { x: x(v), y: H + 22, 'text-anchor': 'middle', class: 'axl' }, svg, String(v)); });
+    G.linhas.forEach(([n, com, sem], i) => {
+      const yy = i * rowH + 7, h = rowH - 14;
+      el('text', { x: m.l - 14, y: yy + h / 2 + 6, 'text-anchor': 'end', class: 'lab' }, svg, n);
+      const p = bar(svg, m.l, yy, x(com) - m.l, h, S[0], true);
+      hover(p, `<b>${n}</b><br>com o canal: ${dec(com, 2)}` + (sem === null ? '<br>sai' : `<br>sem o canal: ${dec(sem, 2)}`));
+      el('text', { x: x(com) + 8, y: yy + h / 2 + 6, class: 'val' }, svg, dec(com, 2));
+      if (sem !== null && sem !== com) el('circle', { cx: x(sem), cy: yy + h / 2, r: 6, fill: S[1], stroke: css('--bg'), 'stroke-width': 2 }, svg);
+    });
+    el('line', { x1: x(G.limite), x2: x(G.limite), y1: -4, y2: H, stroke: css('--ink'), 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, svg);
+    const tb = document.getElementById('tb_par');
+    G.par.forEach(([n, b, d]) => { const r = document.createElement('div'); r.innerHTML = `<span>${n}</span><span>${dec(b, 1).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</span><span>${d ? '+' + dec(d, 1) : 'menor'}</span>`; tb.appendChild(r); });
+  })();
+
+  // slide 6: tabela da baseline
+  (function () {
+    const tb = document.querySelector('#tb_base tbody');
+    D.baseline.linhas.forEach(([n, f, c, t, r]) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${n}</td><td>${f}</td><td class="n">${c}</td><td>${t}</td><td><span class="s">${r}</span></td>`; tb.appendChild(tr); });
+  })();
+
+  // reserva A: as etapas do 05
+  (function () {
+    const box = document.getElementById('steps'); const max = Math.max(...D.caminho.etapas.map(e => e.n));
+    D.caminho.etapas.forEach((e, i) => {
+      const r = document.createElement('div'); r.className = 'stp f'; r.dataset.s = 0;
+      r.innerHTML = `<div class="name">${e.nome}<span>${e.detalhe}</span></div><div><div class="bar" style="--w:${e.n / max * 100}%;transition-delay:${i * 120}ms"></div></div><div class="cnt">${e.n}</div><div class="out">${e.saiu}</div>`;
+      box.appendChild(r);
+    });
+  })();
+
+  // navegação
+  const slides = [...document.querySelectorAll('.slide')];
+  const state = { cur: 0, step: 0 };
+  const panel = document.getElementById('notesPanel');
+  const maxStep = s => +(s.dataset.steps || 0);
+  function render() {
+    const s = slides[state.cur];
+    slides.forEach((x, i) => { x.classList.toggle('active', i === state.cur); x.setAttribute('aria-hidden', i !== state.cur); });
+    s.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('in', +e.dataset.s <= state.step));
+    document.getElementById('pos').textContent = (state.cur + 1) + ' / ' + slides.length;
+    document.getElementById('prog').style.width = ((state.cur + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#s' + (state.cur + 1)); } catch (e) {}
+    if (!panel.hidden) fillNotes();
+  }
+  function next() { const s = slides[state.cur]; if (state.step < maxStep(s)) state.step++; else if (state.cur < slides.length - 1) { state.cur++; state.step = 0; } render(); }
+  function prev() { if (state.step > 0) state.step--; else if (state.cur > 0) { state.cur--; state.step = maxStep(slides[state.cur]); } render(); }
+  function go(i) { state.cur = Math.max(0, Math.min(slides.length - 1, i)); state.step = 0; render(); }
+  function fillNotes() {
+    const s = slides[state.cur], n = s.querySelector('.notes'), t = (s.querySelector('h2, h1') || {}).textContent || '';
+    panel.innerHTML = '<h4>' + (state.cur + 1) + '. ' + t + '</h4><div class="meta">' + (n ? n.dataset.who + ' · ' + n.dataset.time : '') + ' · passo ' + state.step + ' de ' + maxStep(s) + '</div>' + (n ? n.innerHTML : '');
+  }
+  function toggleNotes() { panel.hidden = !panel.hidden; if (!panel.hidden) fillNotes(); }
+  function full() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); } catch (e) {} }
+  document.getElementById('bNext').addEventListener('click', next);
+  document.getElementById('bPrev').addEventListener('click', prev);
+  document.getElementById('bNotes').addEventListener('click', toggleNotes);
+  document.getElementById('bFull').addEventListener('click', full);
+  document.getElementById('stage').addEventListener('click', next);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'f' || e.key === 'F') full();
+  });
+  function fit() { const f = document.getElementById('fit'); const k = Math.min(f.clientWidth / 1600, f.clientHeight / 900); document.getElementById('stage').style.setProperty('--k', k); }
+  addEventListener('resize', fit); addEventListener('load', fit); fit(); requestAnimationFrame(fit);
+  const m = /^#s(\d+)$/.exec(location.hash); if (m) state.cur = Math.max(0, Math.min(slides.length - 1, +m[1] - 1));
+  render();
+})();
+</script>
+</body>
+</html>
