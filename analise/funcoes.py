@@ -1603,3 +1603,164 @@ def desenhar_arvore(base, variavel, n_faixas, unidade, titulo, ultima='mais de',
     ax.set_title(titulo)
     plt.show()
     return sorted(int(np.floor(c)) for c in t.threshold if c != -2)
+
+
+# -----------------------------------------------------------------------------
+# Prioridade das ligações: perda possível, chance de sobrar vaga e listas
+# -----------------------------------------------------------------------------
+# Método da perda possível e da chance de sobrar vaga: analise/caio/05_receita_em_risco
+# (seções 1 e 3) e analise/caio/09_risco_e_ocupacao. Aqui, as listas contam reservas
+# únicas (grupos de linhas idênticas) e são medidas em janelas dentro do treino.
+
+def noites_por_reserva(hotel):
+    """Uma linha por reserva (linha da base) e noite de estadia.
+
+    Parâmetros
+    ----------
+    hotel : DataFrame
+        A base original (todas as reservas, com e sem depósito), com o índice original.
+
+    Retorna
+    -------
+    DataFrame com linha (o índice da reserva na base), hotel, noite, is_canceled,
+    sem_deposito e adr. Reservas com zero noites não geram linhas.
+    """
+    chegada = pd.to_datetime(hotel['arrival_date_year'].astype(str) + '-' + hotel['arrival_date_month'] + '-'
+                             + hotel['arrival_date_day_of_month'].astype(str), format='%Y-%B-%d')
+    n_noites = (hotel['stays_in_weekend_nights'] + hotel['stays_in_week_nights']).astype(int)
+    linha = hotel.index.repeat(n_noites)
+    ordem = pd.Series(linha).groupby(linha).cumcount().to_numpy()
+    return pd.DataFrame({
+        'linha': linha,
+        'hotel': hotel.loc[linha, 'hotel'].to_numpy(),
+        'noite': chegada.loc[linha].to_numpy() + pd.to_timedelta(ordem, unit='D'),
+        'is_canceled': hotel.loc[linha, 'is_canceled'].to_numpy(),
+        'sem_deposito': (hotel.loc[linha, 'deposit_type'] == 'No Deposit').to_numpy(),
+        'adr': hotel.loc[linha, 'adr'].to_numpy(),
+    })
+
+
+def ocupacao_por_noite(noites):
+    """Quartos ocupados em cada hotel e noite: reservas não canceladas, com e sem depósito."""
+    return noites[noites['is_canceled'] == 0].groupby(['hotel', 'noite']).size().rename('ocupados')
+
+
+def capacidade(noites, inicio, fim):
+    """Capacidade estimada de cada hotel: a maior ocupação numa noite entre inicio e fim.
+
+    A base não informa a capacidade. A estimativa usa só as noites do período dado, para
+    não olhar o período em que as listas são medidas. Julho de 2015 deve ficar fora: faltam
+    os hóspedes que chegaram antes do início da base.
+    """
+    oc = ocupacao_por_noite(noites)
+    no_periodo = oc[oc.index.get_level_values('noite').to_series().between(inicio, fim).to_numpy()]
+    return no_periodo.groupby(level='hotel').max()
+
+
+def perda_possivel(noites, cap, inicio, fim):
+    """Perda possível de cada reserva cancelada sem depósito, pelo rateio por noite.
+
+    Em cada hotel e noite entre inicio e fim: vagos = capacidade − ocupados (mínimo zero) e
+    k = canceladas sem depósito que cobriam a noite. Se todas tivessem vindo, só caberiam
+    `vagos`; cada cancelada leva a fração f = mínimo(k, vagos) ÷ k da sua diária. A perda da
+    reserva é a soma de diária × f nas suas noites do período.
+
+    Retorna
+    -------
+    Series indexada pela linha da reserva na base: a perda possível (zero para quem não
+    cancelou, para as reservas com depósito e para as noites fora do período).
+    """
+    no_periodo = noites['noite'].between(inicio, fim)
+    oc = ocupacao_por_noite(noites[no_periodo])
+    canc = noites[no_periodo & noites['sem_deposito'] & (noites['is_canceled'] == 1)]
+    chave = pd.MultiIndex.from_frame(canc[['hotel', 'noite']])
+    k = canc.groupby(['hotel', 'noite']).size()
+    vagos = (k.index.get_level_values('hotel').map(cap).to_numpy() - oc.reindex(k.index, fill_value=0).to_numpy()).clip(min=0)
+    f = pd.Series(np.minimum(k.to_numpy(), vagos) / k.to_numpy(), index=k.index)
+    perda = pd.Series(canc['adr'].to_numpy() * f.reindex(chave).to_numpy(), index=canc['linha'].to_numpy())
+    return perda.groupby(level=0).sum()
+
+
+def chance_de_vaga(reservas, perda, valor):
+    """Chance de sobrar vaga por hotel e mês de chegada: perda possível ÷ valor das canceladas.
+
+    A divisão é por somas (e não a média das frações), para que valor cancelado × s devolva a
+    perda possível do grupo. Só entram as canceladas.
+
+    Parâmetros
+    ----------
+    reservas : DataFrame
+        As reservas do treino da janela, com hotel, arrival_date_month e is_canceled.
+    perda, valor : Series
+        Perda possível e valor (diária × noites) de cada reserva, com o mesmo índice.
+
+    Retorna
+    -------
+    DataFrame indexado por hotel e mês: canceladas, perda, valor e s.
+    """
+    c = reservas[reservas['is_canceled'] == 1]
+    t = pd.DataFrame({'hotel': c['hotel'], 'mes': c['arrival_date_month'],
+                      'perda': perda.reindex(c.index).fillna(0), 'valor': valor.reindex(c.index)})
+    g = t.groupby(['hotel', 'mes']).agg(canceladas=('perda', 'size'), perda=('perda', 'sum'), valor=('valor', 'sum'))
+    g['s'] = g['perda'] / g['valor']
+    return g
+
+
+def grupo_de_reserva(hotel):
+    """Número do grupo de linhas idênticas de cada linha da base (a mesma reserva, com vários quartos).
+
+    A base não tem número de reserva. Linhas iguais em todas as colunas originais são tratadas
+    como quartos de uma mesma reserva, como no notebook 01 (seção 4.2). Usar a base como lida
+    do CSV, antes de qualquer coluna nova.
+    """
+    return hotel.groupby(list(hotel.columns), dropna=False, sort=False).ngroup()
+
+
+def pesos_da_lista(semana, pontuacao, fracao):
+    """Quanto de cada unidade entra na lista: em cada semana, a fração das unidades de maior pontuação.
+
+    Em cada semana entram ceil(fracao × unidades da semana). Unidades com a mesma pontuação
+    empatam: se o corte cai num grupo empatado, cada uma entra com a parte proporcional (peso
+    entre 0 e 1), o que equivale a sortear quem entra. Sem isso, o resultado dependeria da ordem
+    das linhas.
+
+    Retorna
+    -------
+    array de pesos (1 = na lista, 0 = fora), na ordem das entradas.
+    """
+    d = pd.DataFrame({'semana': np.asarray(semana), 's': np.asarray(pontuacao, dtype=float)})
+    if d['s'].isna().any():
+        raise ValueError('pontuação vazia em alguma unidade')
+    vagas = np.ceil(fracao * d.groupby('semana').size())
+    g = d.groupby(['semana', 's']).size().rename('n').reset_index().sort_values(['semana', 's'], ascending=[True, False])
+    g['antes'] = g.groupby('semana')['n'].cumsum() - g['n']
+    g['peso'] = (g['semana'].map(vagas) - g['antes']).clip(lower=0) / g['n']
+    g['peso'] = g['peso'].clip(upper=1)
+    return d.merge(g[['semana', 's', 'peso']], on=['semana', 's'], how='left')['peso'].to_numpy()
+
+
+def medir_listas(unidades, criterios, fracao, medidas, semana='semana'):
+    """Parte de cada medida que as listas alcançam, para cada critério de ordenação.
+
+    Parâmetros
+    ----------
+    unidades : DataFrame
+        Uma linha por unidade contatada (reserva única ou linha da base), com a coluna da
+        semana em que entrou e as colunas das medidas (por exemplo, perda, cancelou, quartos).
+    criterios : dict {nome: pontuação}
+        Pontuação de cada unidade, no índice de `unidades`; maior = contatada antes.
+    fracao : float
+        Fração das unidades de cada semana que entra na lista.
+    medidas : list de str
+
+    Retorna
+    -------
+    DataFrame: uma linha por critério, com a parte de cada medida alcançada e o número de
+    unidades na lista (contatos).
+    """
+    linhas = {}
+    for nome, pont in criterios.items():
+        w = pesos_da_lista(unidades[semana], pont.reindex(unidades.index), fracao)
+        linhas[nome] = {**{m: float((w * unidades[m]).sum() / unidades[m].sum()) for m in medidas},
+                        'contatos': float(w.sum())}
+    return pd.DataFrame(linhas).T.rename_axis('criterio')
