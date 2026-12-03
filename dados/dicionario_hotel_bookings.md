@@ -65,6 +65,44 @@ O modelo usa só as reservas **sem depósito** (`deposit_type = No Deposit`): 10
 
 **Resumo:** das 31 variáveis explicativas, 7 entram, 7 vão para teste (as duas de noites viram uma só), 6 saem por vazamento ou suspeita, 1 define o escopo e 10 saem por serem fracas, redundantes ou sem uso.
 
+## Segmento e canal: como ler e o que pode ser agrupado
+
+As duas colunas classificam **as mesmas reservas** por critérios diferentes. São duas visões, e não partes de um total: **nunca some uma com a outra**.
+
+- `market_segment`: de que mercado vem a reserva.
+- `distribution_channel`: por qual canal ela chegou ao hotel.
+
+**Siglas:** TA (*travel agent*) é agência de viagem; TO (*tour operator*) é operadora de turismo, que monta e vende pacotes; GDS (*global distribution system*) é o sistema eletrônico que liga agências e hotéis.
+
+| Valor | Coluna | Nome na apresentação | O que contém |
+| --- | --- | --- | --- |
+| `Online TA` | `market_segment` | agência online | só agências online |
+| `Offline TA/TO` | `market_segment` | agência ou operadora tradicional | agências e operadoras juntas; a base não permite separar |
+| `Groups` | `market_segment` | grupos | a regra do hotel para classificar não é conhecida; não é o mesmo que `customer_type = Group` |
+| `TA/TO` | `distribution_channel` | (não usar) | agências e operadoras, online e tradicionais, e também grupos |
+
+**Os totais batem?** Entre as reservas sem depósito, não. O canal `TA/TO` tem 84.159 reservas, e os segmentos `Online TA` e `Offline TA/TO` somam 75.612:
+
+| Segmento | Reservas | No canal `TA/TO` | Em outros canais |
+| --- | --- | --- | --- |
+| `Online TA` | 56.403 | 56.088 | 315 |
+| `Offline TA/TO` | 19.209 | 18.941 | 268 |
+| **Soma dos dois** | **75.612** | **75.029** | **583** |
+| `Groups` | 10.509 | 8.546 | 1.963 |
+| Demais segmentos | 18.520 | 584 | 17.936 |
+| **Total** | **104.641** | **84.159** | **20.482** |
+
+A diferença vem quase toda de `Groups`: 8.546 reservas de grupos chegam pelo canal `TA/TO`.
+
+**O que pode ser agrupado** (sem depósito)
+
+| Agrupamento | Pode? | Por quê |
+| --- | --- | --- |
+| `Online TA` + `Offline TA/TO` | só para descrever o volume; no modelo, não | cancelam 36,6% e 17,2%: a média esconde a diferença |
+| `Offline TA/TO` + `Groups` | só para descrever o volume; no modelo, não sem teste | cancelam 17,2% e 28,3% |
+| `Complementary` + `Aviation` + `Undefined` | sim, em "Outros" | são 982 reservas |
+| `market_segment` + `distribution_channel` no mesmo modelo | não | V de Cramér de 0,70: fica o segmento |
+
 ## Variáveis derivadas avaliadas
 
 Criadas a partir de colunas conhecidas na hora da reserva. As evidências estão no notebook [03_relacoes_entre_variaveis.ipynb](../analise/03_relacoes_entre_variaveis.ipynb).
