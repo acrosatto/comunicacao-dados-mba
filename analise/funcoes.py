@@ -1882,3 +1882,36 @@ def vaga_real_por_reserva(noites, cap, inicio, fim):
     k = np.maximum(k.reindex(chave, fill_value=0).to_numpy(), 1)
     vagos = (n['hotel'].map(cap).to_numpy() - ocupacao_por_noite(n).reindex(chave, fill_value=0).to_numpy()).clip(min=0)
     return pd.Series(np.minimum(k, vagos) / k, index=n['linha'].to_numpy()).groupby(level=0).mean()
+
+
+def reamostrar_semanas(unidades, criterios, referencia, fracao, medida='perda', n=2000, semente=0,
+                       confianca=0.95, semana='semana'):
+    """Intervalo, por reamostragem das semanas, da diferença de cada critério para a referência.
+
+    A lista de cada semana é montada como em `medir_listas` e não muda: o que se sorteia são as
+    semanas da validação, com reposição, n vezes. Em cada sorteio, a parte da medida alcançada
+    por um critério é a soma do que ele alcança nas semanas sorteadas ÷ a soma do total delas.
+    Os mesmos sorteios valem para todos os critérios (comparação pareada). O intervalo vai dos
+    percentis (1 − confianca)/2 e (1 + confianca)/2 das diferenças.
+
+    Retorna
+    -------
+    DataFrame: uma linha por critério (sem a referência), com a diferença observada e os limites
+    do intervalo, em pontos percentuais da medida.
+    """
+    sem = unidades[semana]
+    total = unidades.groupby(sem)[medida].sum()
+    alcancado = pd.DataFrame({
+        nome: pd.Series(pesos_da_lista(sem, pont.reindex(unidades.index), fracao) * unidades[medida].to_numpy(),
+                        index=unidades.index).groupby(sem).sum()
+        for nome, pont in criterios.items()}).reindex(total.index)
+    rng = np.random.default_rng(semente)
+    sorteio = rng.integers(0, len(total), size=(n, len(total)))
+    vezes = np.stack([np.bincount(s, minlength=len(total)) for s in sorteio])    # n × semanas
+    parte = (vezes @ alcancado.to_numpy()) / (vezes @ total.to_numpy())[:, None]  # n × critérios
+    dif = (parte - parte[:, [alcancado.columns.get_loc(referencia)]]) * 100
+    observada = (alcancado.sum() / total.sum() - alcancado[referencia].sum() / total.sum()) * 100
+    a = (1 - confianca) / 2
+    t = pd.DataFrame({'diferenca': observada, 'de': np.quantile(dif, a, axis=0),
+                      'ate': np.quantile(dif, 1 - a, axis=0)}, index=alcancado.columns)
+    return t.drop(index=referencia).rename_axis('criterio')
