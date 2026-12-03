@@ -1,6 +1,6 @@
 # TODO
 
-Tarefas do projeto até a apresentação (terça, 08/12). Marque `[x]` ao concluir, no mesmo pull request da tarefa. Decisões em aberto viram *issues*; quando forem fechadas, atualize esta lista, o dicionário de dados e o `CLAUDE.md`.
+Tarefas do projeto até a apresentação (terça, 08/12). Marque `[x]` ao concluir, no mesmo commit da tarefa. Decisões em aberto viram *issues*; quando forem fechadas, atualize esta lista, o dicionário de dados e o `CLAUDE.md`.
 
 ## 1. Decisões do grupo (antes do modelo)
 

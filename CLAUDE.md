@@ -36,7 +36,7 @@ O `projeto.md` é a referência para enunciado, motivos da escolha da base, rote
 4. **Numéricas:** só entram como número se forem lineares no logito (gráfico do logito por decis). Se não forem, viram faixas. `lead_time` entra em faixas.
 5. **Categóricas:** a referência de cada variável é a categoria mais frequente (ou a mais natural para o negócio), e as categorias pequenas são juntadas antes de criar as dummies. Variável derivada que depende de outras linhas (por exemplo, uma mediana de preço) é calculada só com os dados de treino.
 6. **Modelo:** regressão logística (`statsmodels`, `GLM` com família binomial). A saída usada no negócio é a probabilidade de cancelamento de cada reserva. Razões de chances ($e^b$) e métricas ficam no anexo técnico.
-7. **Dicionário atualizado:** ao incluir, tirar ou transformar uma variável, atualize a coluna "Uso proposto" do dicionário no mesmo pull request.
+7. **Dicionário atualizado:** ao incluir, tirar ou transformar uma variável, atualize a coluna "Uso proposto" do dicionário no mesmo commit.
 8. **Congelamento:** depois que o grupo escolher o modelo final, ele não muda; só texto e visual. A apresentação fica pronta até terça, 08/12.
 9. **Números verificáveis:** todo número de slide, fala ou texto sai de uma saída real de um notebook. Não invente nem estime de cabeça. Enquanto a análise não tiver rodado, use `__`.
 
@@ -46,11 +46,13 @@ Jupyter, pelo Anaconda. Os notebooks ficam em `analise/`, numerados na ordem de 
 
 ## Como colaborar
 
-- Os três trabalham em todas as etapas, e cada pull request é revisado pelos outros dois (`projeto.md`, seção 3).
-- Trabalhe numa branch própria e abra um pull request. Não faça commit direto na `main` nem merge sem as duas aprovações.
-- Commits e pull requests em português, dizendo o que mudou.
+- Os três trabalham em todas as etapas, cada um na sua pasta (`analise/<nome>/`), direto na `main`.
+- Antes de começar, `git pull`; depois do commit, `git pull` de novo e `git push`.
+- Arquivos de todos (`CLAUDE.md`, `projeto.md`, `TODO.md` e o dicionário de dados) só mudam depois de combinar com o grupo.
+- No fim, o grupo escolhe o que fica e apaga o resto.
+- Commits em português, dizendo o que mudou.
 - Dúvidas e decisões em aberto viram *issues*.
-- Ao concluir uma tarefa do `TODO.md`, marque `[x]` no mesmo pull request.
+- Ao concluir uma tarefa do `TODO.md`, marque `[x]` no mesmo commit.
 
 ## Como escrever
 

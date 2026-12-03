@@ -87,7 +87,7 @@ Projeto criado e apresentado por Ana, Caio e Paulo
 
 ### Modelo de trabalho: os três em todas as etapas
 - Ana, Caio e Paulo trabalham juntos em todas as etapas: análise, slides, fala e ensaio.
-- Cada mudança entra por um *pull request*, revisado pelos outros dois antes do merge.
+- Todos trabalham direto na `main`, cada um na sua pasta (`analise/<nome>/`). Arquivos de todos (`CLAUDE.md`, `projeto.md`, `TODO.md` e o dicionário de dados) só mudam depois de combinar com o grupo. No fim, o grupo escolhe o que fica e apaga o resto.
 - Todos conhecem tudo (notebooks, slides, roteiro), para que qualquer um consiga responder perguntas na apresentação.
 
 | Etapa | O que os revisores validam |
@@ -97,7 +97,7 @@ Projeto criado e apresentado por Ana, Caio e Paulo
 | 3. Ensaio | Clareza para o público não técnico, tempo (até 8 minutos), transições e respostas para perguntas prováveis |
 
 ### Cuidados
-- Revisão é sobre decisões, não só sobre "achei bom": cada revisor registra no *pull request* o que aprovou ou o que precisa mudar.
+- Revisão é sobre decisões, não só sobre "achei bom": o que o grupo aprova ou pede para mudar fica registrado numa *issue*.
 - Decisões em aberto (por exemplo, o escopo só com reservas sem depósito) viram *issues* e são fechadas pelo grupo.
 - Quem fala em cada slide fica registrado no `data-who` das notas. Confirmar com o professor se todos precisam falar.
 
@@ -132,7 +132,7 @@ Todas as etapas são feitas pelos três.
 - Público porque cada turma escolhe a própria base (sem risco de cópia), o GitHub Pages fica grátis e o projeto serve de portfólio.
 - A base é pública e pode ser redistribuída com citação da fonte.
 - O histórico registra quem mudou o quê e permite voltar atrás.
-- As revisões são registradas no próprio GitHub (*issues* ou *pull requests*), o que atende à regra de "cada revisor registra o que aprovou ou o que precisa mudar".
+- As revisões são registradas no próprio GitHub, em *issues*, o que atende à regra de registrar o que foi aprovado ou o que precisa mudar.
 - Cada integrante precisa de uma conta no GitHub. Quem não usa git pode revisar e comentar direto pelo site.
 
 Estrutura de pastas:

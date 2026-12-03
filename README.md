@@ -24,11 +24,11 @@ MBA em Ciência de Dados · **Ana, Caio e Paulo** · Entrega: **terça, 08/12**
 
 ## Como colaboramos
 
-Os três trabalham em todas as etapas, e cada mudança é revisada pelos outros dois (detalhes em [projeto.md](projeto.md#3-equipe)).
+Os três trabalham em todas as etapas, direto na `main`, cada um na sua pasta (detalhes em [projeto.md](projeto.md#3-equipe)).
 
-1. Quem faz a mudança trabalha numa *branch* própria e abre um *pull request*.
-2. Os outros dois comentam no *pull request* o que aprovam e o que precisa mudar. Quem não usa git pode revisar direto pelo site do GitHub.
-3. Com as duas aprovações, o *pull request* é incorporado.
+1. Antes de começar, `git pull`; depois do commit, `git pull` de novo e `git push`.
+2. Arquivos de todos (`CLAUDE.md`, `projeto.md`, `TODO.md` e o dicionário de dados) só mudam depois de combinar com o grupo.
+3. O que o grupo aprova ou pede para mudar fica registrado numa *issue*. Quem não usa git pode comentar direto pelo site do GitHub.
 
 Dúvidas e decisões em aberto ficam registradas em *issues*.
 
