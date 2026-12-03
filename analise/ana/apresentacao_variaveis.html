@@ -385,7 +385,7 @@ svg text { font-family: var(--font); }
     </div>
     <div class="grow why" id="why_empresa"></div>
   </div>
-  <div class="foot">Fontes: 02, seções 3.17 e 4; 01, seção 5.1 (vaga de garagem); 05, seção 11 (sem as linhas idênticas).</div>
+  <div class="foot">Fontes: 02, seções 3.17 e 4; 01, seção 5.1 (vaga de garagem); 05, seção 9 (sem as linhas idênticas).</div>
   <span class="num">10</span>
   <aside class="notes" data-who="Ana" data-time="1:00">
     <ul>
@@ -421,7 +421,7 @@ svg text { font-family: var(--font); }
   <div class="body">
     <table class="t" id="tb_resumo"><thead><tr><th>Variável</th><th>Coluna da base</th><th>Níveis (referência em negrito)</th><th>Taxa no treino, por nível</th></tr></thead><tbody></tbody></table>
   </div>
-  <div class="foot">Fontes: 02, seção 4; 05, seções 5 e 12. A referência é o nível mais comum de cada variável.</div>
+  <div class="foot">Fontes: 02, seção 4; 05, seções 5 e 10. A referência é o nível mais comum de cada variável.</div>
   <span class="num">12</span>
   <aside class="notes" data-who="Ana" data-time="0:40">
     <ul>
@@ -439,7 +439,7 @@ svg text { font-family: var(--font); }
     <div class="box prob"><span class="step">O problema</span><div class="d">Em quais reservas ligar para confirmar ou pedir depósito, <b>sem gastar a equipe com quem vai vir de qualquer jeito</b>. A equipe é limitada: o hotel precisa saber quem ligar primeiro.</div></div>
     <div class="grid3" id="grid_uso"></div>
   </div>
-  <div class="foot">Fonte: 05, seção 13. O modelo diz quem tem mais risco, não o efeito da ligação: medir isso pede um piloto A/B.</div>
+  <div class="foot">Fonte: 05, seção 11. O modelo diz quem tem mais risco, não o efeito da ligação: medir isso pede um piloto A/B.</div>
   <span class="num">13</span>
   <aside class="notes" data-who="Ana" data-time="1:00">
     <ul>
@@ -601,7 +601,7 @@ svg text { font-family: var(--font); }
     "ref": "\"não\": todas as reservas que não são da agência online com até 8 dias"
   },
   "empresa": {
-    "fonte": "02, seções 3.17 e 4; 01, seção 5.1; 05, seção 11",
+    "fonte": "02, seções 3.17 e 4; 01, seção 5.1; 05, seção 9",
     "niveis": [
       {"rot": "paga por empresa", "n": 4050, "pct": 0.0600, "taxa": 0.1143, "t2015": 0.1059, "t2016": 0.1177},
       {"rot": "sem empresa", "n": 63405, "pct": 0.9400, "taxa": 0.2775, "t2015": 0.2563, "t2016": 0.2852, "ref": true}
@@ -628,7 +628,7 @@ svg text { font-family: var(--font); }
     ]
   },
   "resumo": {
-    "fonte": "02, seção 4; 05, seções 5 e 12",
+    "fonte": "02, seção 4; 05, seções 5 e 10",
     "linhas": [
       {"v": "Antecedência", "c": "lead_time", "niveis": ["0", "1–8", "9–25", "mais de 25 dias"], "taxas": [0.0669, 0.1149, 0.2424, 0.3272], "ref": 3},
       {"v": "Pedido especial", "c": "total_of_special_requests", "niveis": ["fez pedido", "nenhum"], "taxas": [0.1877, 0.3298], "ref": 1},
@@ -642,7 +642,7 @@ svg text { font-family: var(--font); }
     ]
   },
   "uso": {
-    "fonte": "05, seção 13",
+    "fonte": "05, seção 11",
     "opcoes": [
       {"tag": "Ordenar · proposta", "t": "Lista de ligação", "d": "Quem ligar primeiro, até onde a equipe alcança.", "need": "separar quem cancela de quem vem: as reservas de maior risco no começo da fila.", "pick": true},
       {"tag": "Decidir · próximo passo", "t": "Depósito acima de um corte", "d": "Uma ação para cada reserva acima de um limiar de risco.", "need": "um ponto de corte e o custo de errar: ligar para quem viria × deixar passar um cancelamento."},

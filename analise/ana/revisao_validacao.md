@@ -1,5 +1,7 @@
 # Revisão da regra do sinal simétrica e da validação com origem móvel
 
+> **Numeração do `05_modelo`:** este texto usa a numeração anterior a 03/12/2026. Desde então, a avaliação em 2017 (antiga seção 8) e a alta de 2017 (antiga 9) estão no `07_avaliacao_final` (seções 2 e 3; a parte de 2017 do ponto de corte e da sensibilidade, nas seções 4 e 5). No `05_modelo`, a antiga seção 10 (ponto de corte) é a 8, a 11 (sensibilidade) é a 9, a 12 (dicionário) é a 10 e a 13 (conclusão) é a 11.
+
 Revisão das mudanças dos dois últimos commits em `analise/` (regra do sinal com `alfa`, `validar_por_janelas`, novos argumentos para `previous_cancellations` e paga por empresa), antes da reunião do grupo.
 
 **Situação das conferências (03/12):** cada item de "O que faltaria verificar" diz o que aconteceu com ele: feito, feito por outro caminho, decidido não fazer, a fazer ou opcional. Só os itens feitos estão marcados.

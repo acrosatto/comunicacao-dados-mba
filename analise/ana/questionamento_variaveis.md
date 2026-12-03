@@ -1,5 +1,7 @@
 # Questionamento da seleção de variáveis
 
+> **Numeração do `05_modelo`:** este texto usa a numeração anterior a 03/12/2026. Desde então, a avaliação em 2017 (antiga seção 8) e a alta de 2017 (antiga 9) estão no `07_avaliacao_final` (seções 2 e 3; a parte de 2017 do ponto de corte e da sensibilidade, nas seções 4 e 5). No `05_modelo`, a antiga seção 10 (ponto de corte) é a 8, a 11 (sensibilidade) é a 9, a 12 (dicionário) é a 10 e a 13 (conclusão) é a 11.
+
 Revisão crítica de cinco escolhas da proposta dos notebooks `01` a `05` (pasta `analise/ana/`), antes da reunião do grupo. Cada ponto traz a crítica, a evidência que os notebooks já mostram, o que faltaria verificar e um veredito: **se sustenta**, **ajustar** ou **trocar**.
 
 **Situação das conferências (03/12):** cada item de "O que faltaria verificar" diz o que aconteceu com ele: feito, feito por outro caminho, decidido não fazer, a fazer ou opcional. Só os itens feitos estão marcados.
