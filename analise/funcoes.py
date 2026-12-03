@@ -1864,3 +1864,21 @@ def conferir_vaga_por_semana(canceladas, formulas, n_grupos=5, semana='semana', 
         linhas[nome] = {'erro_medio': media((prevista - real).abs()),
                         'correlacao': cov / np.sqrt(media((prevista - media(prevista)) ** 2) * media((real - media(real)) ** 2))}
     return pd.DataFrame(linhas).T.rename_axis('forma')
+
+
+def vaga_real_por_reserva(noites, cap, inicio, fim):
+    """Vaga real de cada reserva (linha da base): a média, nas suas noites entre inicio e fim, da fração de vaga da noite.
+
+    A fração de vaga de uma noite é a do rateio da perda possível: mínimo(k, vagos) ÷ k, com k
+    as canceladas sem depósito que cobriam a noite e vagos = capacidade − ocupados (mínimo zero),
+    pela ocupação final. Nas noites sem nenhuma cancelada, k conta como 1 (a fração de uma
+    cancelada a mais). Ela não depende de a própria reserva ter cancelado, só de como as noites
+    terminaram, e só se conhece depois: serve de teto, nunca de critério. Para uma cancelada com
+    todas as noites no período, é igual a perda possível ÷ valor.
+    """
+    n = noites[noites['noite'].between(inicio, fim)]
+    chave = pd.MultiIndex.from_frame(n[['hotel', 'noite']])
+    k = n[n['sem_deposito'] & (n['is_canceled'] == 1)].groupby(['hotel', 'noite']).size()
+    k = np.maximum(k.reindex(chave, fill_value=0).to_numpy(), 1)
+    vagos = (n['hotel'].map(cap).to_numpy() - ocupacao_por_noite(n).reindex(chave, fill_value=0).to_numpy()).clip(min=0)
+    return pd.Series(np.minimum(k, vagos) / k, index=n['linha'].to_numpy()).groupby(level=0).mean()
