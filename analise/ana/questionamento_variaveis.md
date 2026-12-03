@@ -2,6 +2,8 @@
 
 Revisão crítica de cinco escolhas da proposta dos notebooks `01` a `05` (pasta `analise/ana/`), antes da reunião do grupo. Cada ponto traz a crítica, a evidência que os notebooks já mostram, o que faltaria verificar e um veredito: **se sustenta**, **ajustar** ou **trocar**.
 
+**Situação das conferências (03/12):** cada item de "O que faltaria verificar" diz o que aconteceu com ele: feito, feito por outro caminho, decidido não fazer, a fazer ou opcional. Só os itens feitos estão marcados.
+
 - Os números saem das saídas dos notebooks, com a seção. `__` marca o que ainda não foi calculado.
 - Nenhuma verificação proposta usa o teste (2017). Todas cabem no treino (2015 e 2016).
 - **Congelamento:** os resultados ficam congelados em 01/12 (`CLAUDE.md`, regra 8). Um "ajustar" que muda o modelo só cabe se o grupo mudar a data (`comparacao_decisoes.md`, item 13). Os ajustes de texto cabem a qualquer momento.
@@ -40,9 +42,9 @@ Revisão crítica de cinco escolhas da proposta dos notebooks `01` a `05` (pasta
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] **Previsão fora da amostra dentro do treino:** escolher os cortes só em 2016 e medir a deviance em 2015, e o contrário, para a árvore, a arredondada e as faixas de negócio (__). Se a árvore continuar à frente, o argumento do BIC fica de pé.
-- [ ] **A troca dentro do modelo final, e não sozinha:** antecedência arredondada com "agência online até 7 dias", contra o modelo final. ΔBIC (__) e parcela de cancelamentos encontrada com 20% das ligações no treino (__).
-- [ ] Se a diferença do item anterior for pequena, a versão arredondada se explica melhor para a Diretoria. Pelo congelamento, entra só como sensibilidade.
+- [x] **Previsão fora da amostra dentro do treino:** escolher os cortes só em 2016 e medir a deviance em 2015, e o contrário, para a árvore, a arredondada e as faixas de negócio (__). Se a árvore continuar à frente, o argumento do BIC fica de pé. **Situação:** feito por outro caminho: nas janelas de validação (05, seção 5), a antecedência arredondada empata com a árvore; os cortes não foram escolhidos de novo em cada janela.
+- [x] **A troca dentro do modelo final, e não sozinha:** antecedência arredondada com "agência online até 7 dias", contra o modelo final. ΔBIC (__) e parcela de cancelamentos encontrada com 20% das ligações no treino (__). **Situação:** feito por outro caminho: na validação, a arredondada entra no modelo final com "agência online até 7 dias" e empata; o ΔBIC não foi calculado.
+- [x] Se a diferença do item anterior for pequena, a versão arredondada se explica melhor para a Diretoria. Pelo congelamento, entra só como sensibilidade. **Situação:** feito: a árvore fica, porque a arredondada empata na validação.
 
 ### Veredito: se sustenta
 
@@ -75,9 +77,9 @@ Os cortes valem nos dois anos, e o risco de sobreajuste está na posição exata
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] Taxa com e sem agência **dentro de paga por empresa** e dentro de segmento × paga por empresa, em cada ano (__). Se sem agência cancelar mais em algum estrato com volume, o sinal ajustado tem base direta, e a palavra "contradiz" cai de vez.
-- [ ] Coeficiente de paga por empresa no modelo final com e sem tem agência (__ e −0,37), para mostrar a troca de peso no mesmo modelo.
-- [ ] Ganho de previsão fora da amostra dentro do treino (2016 → 2015 e o contrário), com e sem tem agência (__). Se o ganho for pequeno, a saída custa pouco também em previsão.
+- [ ] Taxa com e sem agência **dentro de paga por empresa** e dentro de segmento × paga por empresa, em cada ano (__). Se sem agência cancelar mais em algum estrato com volume, o sinal ajustado tem base direta, e a palavra "contradiz" cai de vez. **Situação:** não feito; opcional: tem agência sai pela regra do sentido.
+- [ ] Coeficiente de paga por empresa no modelo final com e sem tem agência (__ e −0,37), para mostrar a troca de peso no mesmo modelo. **Situação:** parcial: −0,63 no modelo com tem agência, canal e temporada (05, seção 5, "Sentido de cada efeito") e −0,37 no modelo final; não há um modelo que difira só por tem agência.
+- [x] Ganho de previsão fora da amostra dentro do treino (2016 → 2015 e o contrário), com e sem tem agência (__). Se o ganho for pequeno, a saída custa pouco também em previsão. **Situação:** feito por outro caminho: nas janelas de validação, tem agência empata (+0,03 e −0,11 ponto com 25% das ligações; 05, seção 5).
 
 ### Veredito: ajustar
 
@@ -111,10 +113,10 @@ A decisão de tirar tem agência e o canal pode ficar; a justificativa muda.
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] Quantos blocos distintos formam as 1.361 linhas de 2015 e as 210 de 2016 (__).
-- [ ] Se blocos quase idênticos (iguais em tudo menos `previous_cancellations`) têm contagens diferentes entre os quartos (__). Contagens que crescem dentro de um bloco apoiam a explicação "o sistema conta os quartos do próprio bloco".
-- [ ] "Já cancelou" no modelo final, só nas reservas sem linha idêntica: coeficiente em 2015 e em 2016 e ΔBIC (__).
-- [ ] Quando o valor é gravado: só o sistema do hotel responde. Fica como limitação.
+- [x] Quantos blocos distintos formam as 1.361 linhas de 2015 e as 210 de 2016 (__). **Situação:** feito: 176 grupos em 2015 e 32 em 2016, todos cancelados (05, seção 11, "Cancelamentos anteriores: quantos blocos").
+- [ ] Se blocos quase idênticos (iguais em tudo menos `previous_cancellations`) têm contagens diferentes entre os quartos (__). Contagens que crescem dentro de um bloco apoiam a explicação "o sistema conta os quartos do próprio bloco". **Situação:** não feito; opcional.
+- [ ] "Já cancelou" no modelo final, só nas reservas sem linha idêntica: coeficiente em 2015 e em 2016 e ΔBIC (__). **Situação:** não feito; opcional: a saída já está decidida pelo momento do dado.
+- [x] Quando o valor é gravado: só o sistema do hotel responde. Fica como limitação. **Situação:** feito: registrado como limitação (02, seção 3.9).
 
 ### Veredito: ajustar (o argumento; a saída fica)
 
@@ -155,10 +157,10 @@ Leitura útil para a Diretoria, que está nos dados: julho e agosto cancelam mai
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] A conferência do sinal **só com julho a dezembro nos dois anos**, para a temporada alta e para a diária (__). É a comparação com os mesmos meses.
-- [ ] ΔBIC da temporada alta no modelo final (__) e a calibração por mês no treino, com e sem ela (__).
-- [ ] O sinal da diária por ano com a temporada no modelo (__).
-- [ ] Uma regra simétrica: a variável sai só se os sinais forem opostos e os dois p-valores forem menores que 0,05; senão, decide o BIC. Por essa regra, a diária sai, e a temporada fica se reduzir o BIC (__).
+- [x] A conferência do sinal **só com julho a dezembro nos dois anos**, para a temporada alta e para a diária (__). É a comparação com os mesmos meses. **Situação:** feito por outro caminho: a janela para trás (05, seção 5) mede a temporada aprendida em 2016 em julho a dezembro de 2015; ela perde 0,78 ponto.
+- [ ] ΔBIC da temporada alta no modelo final (__) e a calibração por mês no treino, com e sem ela (__). **Situação:** parcial: a temporada alta reduz o BIC em 125,2 na seleção (05, seção 5, "Passos"); a calibração por mês não foi feita.
+- [x] O sinal da diária por ano com a temporada no modelo (__). **Situação:** feito por outro caminho: no stepwise sem a temporada, a diária entra e inverte entre os anos (05, seção 5).
+- [x] Uma regra simétrica: a variável sai só se os sinais forem opostos e os dois p-valores forem menores que 0,05; senão, decide o BIC. Por essa regra, a diária sai, e a temporada fica se reduzir o BIC (__). **Situação:** feito: adotada no 05, seção 5 (`stepwise_com_sinais` com `alfa=0.05`).
 
 ### Veredito
 
@@ -191,9 +193,9 @@ Leitura útil para a Diretoria, que está nos dados: julho e agosto cancelam mai
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] Intervalo de 95% da razão de chances sem as linhas idênticas (__). Se cruzar o 1, o efeito vem dos blocos de empresas.
-- [ ] Quantas empresas puxam o efeito: a taxa nas maiores empresas do treino (__). Se poucas empresas fazem quase todo o efeito, a variável mede essas empresas, e não "empresa paga".
-- [ ] Se o campo é preenchido na reserva ou depois: só o sistema do hotel responde. Fica como limitação.
+- [x] Intervalo de 95% da razão de chances sem as linhas idênticas (__). Se cruzar o 1, o efeito vem dos blocos de empresas. **Situação:** feito por outro caminho, com o critério da seleção: sem as linhas idênticas, tirar paga por empresa melhora o BIC em 7,1 pontos, e o coeficiente é 0,0073 em 2015 (p-valor 0,952) e −0,1254 em 2016 (p-valor 0,126) (05, seção 11). O efeito vem dos blocos de quartos de empresas.
+- [ ] Quantas empresas puxam o efeito: a taxa nas maiores empresas do treino (__). Se poucas empresas fazem quase todo o efeito, a variável mede essas empresas, e não "empresa paga". **Situação:** não feito; opcional.
+- [x] Se o campo é preenchido na reserva ou depois: só o sistema do hotel responde. Fica como limitação. **Situação:** feito: registrado como limitação (02, seção 3.17).
 
 ### Veredito: se sustenta
 

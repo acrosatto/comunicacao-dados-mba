@@ -2,6 +2,8 @@
 
 Revisão das mudanças dos dois últimos commits em `analise/` (regra do sinal com `alfa`, `validar_por_janelas`, novos argumentos para `previous_cancellations` e paga por empresa), antes da reunião do grupo.
 
+**Situação das conferências (03/12):** cada item de "O que faltaria verificar" diz o que aconteceu com ele: feito, feito por outro caminho, decidido não fazer, a fazer ou opcional. Só os itens feitos estão marcados.
+
 - **Regras:** 2017 não decide nada; toda conferência proposta usa só o treino (2015 e 2016).
 - **Números:** saem das saídas dos notebooks, com a seção. Contas feitas sobre essas saídas (somas e diferenças) dizem de qual tabela saem. O que ainda não foi calculado aparece como `__`.
 
@@ -52,8 +54,8 @@ As ressalvas são de interpretação:
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] A temporada alta com o ajuste por ano só de julho a dezembro nos dois anos (mesmo contraste): coeficiente de 2016 = `__`, p = `__`.
-- [ ] As variáveis que saíram no 02 por inverter, reavaliadas com a regra simétrica no modelo: quantas passariam = `__`. Se o grupo não quiser reabrir a triagem, basta trocar "para todas as candidatas" por "para as 13 candidatas do 05".
+- [x] A temporada alta com o ajuste por ano só de julho a dezembro nos dois anos (mesmo contraste): coeficiente de 2016 = `__`, p = `__`. **Situação:** feito por outro caminho: a janela para trás (ponto 3) substitui esta conta.
+- [ ] As variáveis que saíram no 02 por inverter, reavaliadas com a regra simétrica no modelo: quantas passariam = `__`. Se o grupo não quiser reabrir a triagem, basta trocar "para todas as candidatas" por "para as 13 candidatas do 05". **Situação:** decidido não fazer: o 05 (seção 5) diz que a regra vale para as candidatas do 05, e não para as que saíram na triagem do 02.
 
 ### Veredito: se sustenta
 
@@ -81,7 +83,7 @@ O código está certo. No texto, vale dizer que a regra simétrica só barra inv
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] Nada no código. Opcional: recalcular os cortes da antecedência só com o treino de cada janela e repetir a comparação com a arredondada: diferença na log-loss = `__`.
+- [ ] Nada no código. Opcional: recalcular os cortes da antecedência só com o treino de cada janela e repetir a comparação com a arredondada: diferença na log-loss = `__`. **Situação:** não feito; opcional.
 
 ### Veredito: se sustenta (código); ajustar (texto da limitação)
 
@@ -111,9 +113,9 @@ Sugestão de texto: "Os coeficientes são reestimados em cada janela, mas as fai
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] **Janela para trás:** ajustar em 2016 (ano inteiro, com um verão) e validar em julho a dezembro de 2015. É o único teste dentro do treino em que a temporada aprende um verão e é medida em outro. Diferença na log-loss com a temporada = `__`. Se empatar, confirma que o efeito de 2016 não serve para 2015, e vice-versa.
-- [ ] **Calibração por mês da referência na validação:** a referência (sem temporada) erra julho e agosto de 2016 para baixo? Diferença entre previsto e real em julho–agosto de 2016 na janela 2 = `__` pontos. Se não errar, não há efeito de verão a capturar em 2016.
-- [ ] A mesma validação sem as linhas idênticas: diferença da temporada na log-loss = `__`.
+- [x] **Janela para trás:** ajustar em 2016 (ano inteiro, com um verão) e validar em julho a dezembro de 2015. É o único teste dentro do treino em que a temporada aprende um verão e é medida em outro. Diferença na log-loss com a temporada = `__`. Se empatar, confirma que o efeito de 2016 não serve para 2015, e vice-versa. **Situação:** feito: a temporada perde 0,78 ponto com 25% das ligações, e a log-loss confirma (+0,0013; 05, seção 5).
+- [ ] **Calibração por mês da referência na validação:** a referência (sem temporada) erra julho e agosto de 2016 para baixo? Diferença entre previsto e real em julho–agosto de 2016 na janela 2 = `__` pontos. Se não errar, não há efeito de verão a capturar em 2016. **Situação:** não feito; opcional: a temporada já saiu pela validação.
+- [ ] A mesma validação sem as linhas idênticas: diferença da temporada na log-loss = `__`. **Situação:** não feito; opcional.
 
 ### Veredito: ajustar o argumento; a saída da temporada se sustenta
 
@@ -159,9 +161,9 @@ Fonte: 05, seção 5, "Validação com origem móvel". Na AUC e na parcela, + é
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] **Medida principal:** escolher uma, com motivo de negócio. A log-loss mede as probabilidades, que são a saída do modelo; a parcela com 25% mede a ação, já que o corte de 30,2% liga para cerca de 1 em cada 4 reservas.
-- [ ] **Margem pelo ruído:** bootstrap pareado na validação, sorteando grupos de linhas idênticas (não linhas soltas), para o intervalo da diferença de cada alternativa. Intervalo de tem agência na log-loss, janela 2 = [`__`; `__`]. Regra: substitui só se o intervalo excluir o zero nas duas janelas.
-- [ ] Ou uma **margem prática**, escrita antes de olhar de novo. Por exemplo, "pelo menos 0,5 ponto a mais de cancelamentos encontrados com 25% das ligações nas duas janelas" (o valor da margem é escolha do grupo; o exemplo não sai de nenhuma saída).
+- [x] **Medida principal:** escolher uma, com motivo de negócio. A log-loss mede as probabilidades, que são a saída do modelo; a parcela com 25% mede a ação, já que o corte de 30,2% liga para cerca de 1 em cada 4 reservas. **Situação:** feito: a parcela com 25% das ligações é a medida principal; a log-loss só confirma o sentido.
+- [ ] **Margem pelo ruído:** bootstrap pareado na validação, sorteando grupos de linhas idênticas (não linhas soltas), para o intervalo da diferença de cada alternativa. Intervalo de tem agência na log-loss, janela 2 = [`__`; `__`]. Regra: substitui só se o intervalo excluir o zero nas duas janelas. **Situação:** decidido não fazer: nenhuma margem razoável muda a decisão.
+- [x] Ou uma **margem prática**, escrita antes de olhar de novo. Por exemplo, "pelo menos 0,5 ponto a mais de cancelamentos encontrados com 25% das ligações nas duas janelas" (o valor da margem é escolha do grupo; o exemplo não sai de nenhuma saída). **Situação:** feito: margem de 0,5 ponto, escrita antes das duas conferências.
 
 ### Veredito: ajustar
 
@@ -193,7 +195,7 @@ O notebook registra a troca da regra ("Esta regra mudou depois da revisão das e
 
 ### O que faltaria verificar
 
-- [ ] Nada a calcular. É texto e acordo do grupo.
+- [x] Nada a calcular. É texto e acordo do grupo. **Situação:** feito.
 
 ### Veredito: ajustar
 
@@ -219,7 +221,7 @@ O notebook registra a troca da regra ("Esta regra mudou depois da revisão das e
 
 ### O que faltaria verificar (só no treino)
 
-- [ ] **O stepwise sem a temporada.** O modelo final é a seleção menos a temporada, sem rodar o stepwise de novo. A seção 6 mostra que cada uma das 9 variáveis ainda reduz o BIC ("O que cada variável acrescenta"), mas não mostra se a diária ou as noites entrariam sem a temporada. `stepwise_com_sinais` sem `temporada_alta`, `tem_agencia` e `canal`, com `alfa=0.05`: variáveis escolhidas = `__`; se a diária entrar, coeficientes por ano = `__` / `__`, com p = `__` / `__`. Essa saída sustenta (ou derruba) a frase da linha `adr`.
+- [x] **O stepwise sem a temporada.** O modelo final é a seleção menos a temporada, sem rodar o stepwise de novo. A seção 6 mostra que cada uma das 9 variáveis ainda reduz o BIC ("O que cada variável acrescenta"), mas não mostra se a diária ou as noites entrariam sem a temporada. `stepwise_com_sinais` sem `temporada_alta`, `tem_agencia` e `canal`, com `alfa=0.05`: variáveis escolhidas = `__`; se a diária entrar, coeficientes por ano = `__` / `__`, com p = `__` / `__`. Essa saída sustenta (ou derruba) a frase da linha `adr`. **Situação:** feito: o stepwise escolhe as mesmas 9 variáveis; a diária entra e sai pela regra do sinal (+0,27 e −0,27, p-valor abaixo de 0,0001 nos dois anos).
 
 ### Veredito: ajustar
 
@@ -251,8 +253,8 @@ São trocas de texto. Nenhuma muda o modelo.
 
 **O que faltaria verificar (só no treino).**
 
-- [ ] Número de grupos de linhas idênticas com cancelamento anterior, por ano: `__` em 2015 e `__` em 2016.
-- [ ] Já cancelou × nunca cancelou só nas reservas sem linha idêntica, no modelo final, por ano: coeficientes `__` / `__`, p `__` / `__`. É a conferência que o próprio 02 sugere ao grupo.
+- [x] Número de grupos de linhas idênticas com cancelamento anterior, por ano: `__` em 2015 e `__` em 2016. **Situação:** feito: 176 em 2015 e 32 em 2016 (05, seção 11).
+- [ ] Já cancelou × nunca cancelou só nas reservas sem linha idêntica, no modelo final, por ano: coeficientes `__` / `__`, p `__` / `__`. É a conferência que o próprio 02 sugere ao grupo. **Situação:** não feito; opcional.
 
 **Veredito: ajustar o argumento; a saída fica.** Motivos sugeridos, nesta ordem: (1) não se sabe se o valor da base é o da hora da reserva (regra 1 do `CLAUDE.md`); (2) nas linhas idênticas, nenhuma reserva com cancelamento anterior veio, o que é compatível com a contagem nascer junto com o cancelamento do próprio bloco. Tirar "o bloco cancela inteiro" e o argumento da instabilidade, ou dizer que a instabilidade, sozinha, não tiraria a variável.
 
@@ -277,7 +279,7 @@ São trocas de texto. Nenhuma muda o modelo.
 
 **O que faltaria verificar (só no treino).**
 
-- [ ] Paga por empresa no modelo final sem as linhas idênticas, por ano: coeficientes `__` / `__`, p `__` / `__`. Se seguir abaixo de zero nos dois anos, o efeito não depende só dos blocos.
+- [x] Paga por empresa no modelo final sem as linhas idênticas, por ano: coeficientes `__` / `__`, p `__` / `__`. Se seguir abaixo de zero nos dois anos, o efeito não depende só dos blocos. **Situação:** feito: 0,0073 em 2015 (p-valor 0,952) e −0,1254 em 2016 (p-valor 0,126); sem as linhas idênticas, tirar a variável melhora o BIC em 7,1 pontos (05, seção 11).
 
 **Veredito: se sustenta.** Acrescentar a linha sobre a diferença de tratamento em relação a `previous_cancellations`.
 
@@ -307,10 +309,10 @@ Depois dos pontos 1 a 7, o 05 (seção 5) passou a ter a medida principal, a mar
 
 ### O que faltaria fazer
 
-- [ ] Uma frase sobre a log-loss. Por exemplo: "só confirma o sentido da medida principal; não decide sozinha nem tem margem própria".
-- [ ] Acrescentar à regra 1: "se alguma das 9 variáveis sair, paramos e revemos".
-- [ ] Acrescentar à regra 2: "nenhum resultado muda o modelo; a conta mede se o efeito do verão é estável". E decidir se ela vale o tempo antes de terça.
-- [ ] Calcular numa célula os cancelamentos de cada validação e o que 0,5 ponto representa: `__` e `__` cancelamentos.
+- [x] Uma frase sobre a log-loss. Por exemplo: "só confirma o sentido da medida principal; não decide sozinha nem tem margem própria". **Situação:** feito (05, seção 5).
+- [x] Acrescentar à regra 1: "se alguma das 9 variáveis sair, paramos e revemos". **Situação:** feito (05, seção 5).
+- [x] Acrescentar à regra 2: "nenhum resultado muda o modelo; a conta mede se o efeito do verão é estável". E decidir se ela vale o tempo antes de terça. **Situação:** feito (05, seção 5).
+- [x] Calcular numa célula os cancelamentos de cada validação e o que 0,5 ponto representa: `__` e `__` cancelamentos. **Situação:** feito: 7.255 e 7.924 cancelamentos; 0,5 ponto são 36,3 e 39,6 (05, seção 5).
 
 ### Veredito: ajustar
 
@@ -349,8 +351,8 @@ Faltam duas ressalvas no texto:
 
 ### O que faltaria fazer
 
-- [ ] Uma frase no texto da validação: "as validações compartilham julho e agosto de 2016; as duas janelas não são confirmações independentes".
-- [ ] Uma frase sobre a janela 1: "o treino da janela 1 é quase todo de 2015 (18.145 das 23.522 reservas); ela mede se o padrão de 2015 vale em 2016". O 18.145 precisa sair de uma célula.
+- [x] Uma frase no texto da validação: "as validações compartilham julho e agosto de 2016; as duas janelas não são confirmações independentes". **Situação:** feito (05, seção 5).
+- [x] Uma frase sobre a janela 1: "o treino da janela 1 é quase todo de 2015 (18.145 das 23.522 reservas); ela mede se o padrão de 2015 vale em 2016". O 18.145 precisa sair de uma célula. **Situação:** feito: 18.145 das 23.522 reservas, de uma célula (05, seção 5).
 
 ### Veredito: se sustenta
 
