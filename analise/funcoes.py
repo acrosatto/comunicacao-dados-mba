@@ -1706,14 +1706,24 @@ def chance_de_vaga(reservas, perda, valor):
     return g
 
 
-def grupo_de_reserva(hotel):
-    """Número do grupo de linhas idênticas de cada linha da base (a mesma reserva, com vários quartos).
+# Colunas que não definem a reserva: as que só se conhecem depois dela e o país, que pode
+# ter sido preenchido no check-in (suspeita, no dicionário de dados).
+COLUNAS_FORA_DA_RESERVA = ['is_canceled', 'reservation_status', 'reservation_status_date', 'assigned_room_type',
+                           'booking_changes', 'required_car_parking_spaces', 'country']
 
-    A base não tem número de reserva. Linhas iguais em todas as colunas originais são tratadas
-    como quartos de uma mesma reserva, como no notebook 01 (seção 4.2). Usar a base como lida
-    do CSV, antes de qualquer coluna nova.
+
+def grupo_de_reserva(hotel):
+    """Número da reserva de cada linha da base (a mesma reserva, com vários quartos).
+
+    A base não tem número de reserva. Linhas iguais em todas as colunas conhecidas na hora da
+    reserva são tratadas como quartos de uma mesma reserva. Ficam fora (COLUNAS_FORA_DA_RESERVA)
+    as colunas que só se conhecem depois, entre elas o desfecho, e o país, que pode ter sido
+    preenchido no check-in. A lista é feita na hora da reserva, e os quartos de uma reserva
+    podem ter desfechos diferentes (um quarto cancelado e os outros mantidos). Usar a base como
+    lida do CSV, antes de qualquer coluna nova.
     """
-    return hotel.groupby(list(hotel.columns), dropna=False, sort=False).ngroup()
+    colunas = [c for c in hotel.columns if c not in COLUNAS_FORA_DA_RESERVA]
+    return hotel.groupby(colunas, dropna=False, sort=False).ngroup()
 
 
 def pesos_da_lista(semana, pontuacao, fracao):
