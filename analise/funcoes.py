@@ -1774,3 +1774,93 @@ def medir_listas(unidades, criterios, fracao, medidas, semana='semana'):
         linhas[nome] = {**{m: float((w * unidades[m]).sum() / unidades[m].sum()) for m in medidas},
                         'contatos': float(w.sum())}
     return pd.DataFrame(linhas).T.rename_axis('criterio')
+
+
+def carteira_por_noite(hotel, noites):
+    """Quartos já reservados para cada noite na data em que a reserva entra (a carteira).
+
+    Para cada linha de `noites` (um quarto numa noite), conta os outros quartos da mesma
+    noite e hotel que já estavam reservados no dia em que essa reserva foi feita: entraram
+    antes desse dia (data da reserva = chegada − antecedência) e não tinham sido cancelados
+    antes dele. Entram as reservas com e sem depósito, como na ocupação. A data de
+    cancelamento (reservation_status_date das canceladas) só diz quais cancelamentos já
+    tinham acontecido naquele dia; no-shows contam até a chegada. Os quartos da própria
+    reserva, feitos no mesmo dia, não contam.
+
+    Parâmetros
+    ----------
+    hotel : DataFrame
+        A base original, com o índice original.
+    noites : DataFrame
+        Saída de noites_por_reserva(hotel).
+
+    Retorna
+    -------
+    Series no índice de `noites`: quartos na carteira.
+    """
+    chegada = pd.to_datetime(hotel['arrival_date_year'].astype(str) + '-' + hotel['arrival_date_month'] + '-'
+                             + hotel['arrival_date_day_of_month'].astype(str), format='%Y-%B-%d')
+    feita = (chegada - pd.to_timedelta(hotel['lead_time'], unit='D')).loc[noites['linha']].to_numpy()
+    saida = (pd.to_datetime(hotel['reservation_status_date'])
+             .where(hotel['reservation_status'] == 'Canceled', pd.Timestamp('2100-01-01'))).loc[noites['linha']].to_numpy()
+    carteira = np.zeros(len(noites), dtype=int)
+    for idx in noites.groupby(['hotel', 'noite']).indices.values():
+        f = feita[idx]
+        carteira[idx] = np.searchsorted(np.sort(f), f, 'left') - np.searchsorted(np.sort(saida[idx]), f, 'left')
+    return pd.Series(carteira, index=noites.index, name='carteira')
+
+
+def carteira_por_reserva(noites, carteira, cap):
+    """Carteira de cada reserva (linha da base): a média, nas noites da estadia, de quartos na carteira ÷ capacidade.
+
+    Pode passar de 1: a carteira inclui reservas que ainda vão cancelar.
+    """
+    parte = carteira / noites['hotel'].map(cap)
+    return parte.groupby(noites['linha']).mean()
+
+
+def ajustar_vaga(canceladas, formula):
+    """Chance de sobrar vaga por uma logística da fração real de vaga (perda ÷ valor) das canceladas.
+
+    A resposta é uma fração (entre 0 e 1), e cada reserva pesa pelo seu valor, para que a soma
+    de valor × vaga prevista reproduza a perda possível do treino. Com 'f ~ hotel * mes', a
+    previsão é a tabela da chance de vaga por hotel e mês (chance_de_vaga).
+
+    Parâmetros
+    ----------
+    canceladas : DataFrame
+        Só reservas canceladas com valor > 0, com a coluna f (perda ÷ valor), a coluna valor
+        e as colunas da fórmula.
+    formula : str
+    """
+    import statsmodels.api as sm
+    import statsmodels.formula.api as smf
+    return smf.glm(formula, data=canceladas, family=sm.families.Binomial(), var_weights=canceladas['valor']).fit()
+
+
+def conferir_vaga_por_semana(canceladas, formulas, n_grupos=5, semana='semana', semente=0):
+    """Quanto cada forma da chance de vaga acompanha a vaga real fora da amostra, dentro do treino.
+
+    As semanas são divididas em n_grupos ao acaso. Cada forma é ajustada sem um grupo e prevê as
+    reservas dele; no fim, toda reserva tem uma previsão feita sem a sua semana. As medidas são
+    ponderadas pelo valor: o erro absoluto médio e a correlação entre a vaga prevista e a real.
+
+    Retorna
+    -------
+    DataFrame: uma linha por forma, com erro_medio e correlacao.
+    """
+    semanas = canceladas[semana].unique()
+    grupo_da_semana = pd.Series(np.random.default_rng(semente).permutation(len(semanas)) % n_grupos, index=semanas)
+    grupo = canceladas[semana].map(grupo_da_semana)
+    w, real = canceladas['valor'], canceladas['f']
+    linhas = {}
+    for nome, formula in formulas.items():
+        prevista = pd.Series(np.nan, index=canceladas.index)
+        for g in range(n_grupos):
+            fora = grupo == g
+            prevista[fora] = ajustar_vaga(canceladas[~fora], formula).predict(canceladas[fora])
+        media = lambda x: np.average(x, weights=w)
+        cov = media((prevista - media(prevista)) * (real - media(real)))
+        linhas[nome] = {'erro_medio': media((prevista - real).abs()),
+                        'correlacao': cov / np.sqrt(media((prevista - media(prevista)) ** 2) * media((real - media(real)) ** 2))}
+    return pd.DataFrame(linhas).T.rename_axis('forma')
