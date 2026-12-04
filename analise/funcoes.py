@@ -686,13 +686,18 @@ def usar_tabelas_simples(casas=4):
 # -----------------------------------------------------------------------------
 # Escolha das faixas
 # -----------------------------------------------------------------------------
-def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled'):
-    """Compara opções de faixas para uma variável numérica pelo AIC.
+def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled', validacao=None, grupo='reserva'):
+    """Compara opções de faixas para uma variável numérica pelo AIC ou, com `validacao`,
+    pela log-loss na validação.
 
     Cada opção vira uma regressão logística só com aquela variável, em faixas. O AIC
     mede o ajuste e pune cada coeficiente a mais: quanto menor, melhor. Uma diferença
     de AIC abaixo de uns 2 pontos não distingue duas opções. O BIC pune cada coeficiente
     com mais força (cresce com o tamanho da base) e favorece opções mais simples.
+
+    Com `validacao`, cada opção é ajustada em `base` (o treino) e medida na validação,
+    pela regra de `tabela_validacao` (log-loss, empate por 2 erros padrão, fica a mais
+    simples); o BIC no treino aparece só como referência.
 
     Parâmetros
     ----------
@@ -706,15 +711,40 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled'):
         ('is_canceled ~ lead_time') ou o modelo sem nenhuma variável ('is_canceled ~ 1').
     y : str
         Coluna 0/1 do evento.
+    validacao : DataFrame, opcional
+        A amostra de validação, com as mesmas colunas usadas nas opções e nas fórmulas.
+    grupo : str
+        Coluna com o número da reserva, para o erro padrão (só com `validacao`).
 
     Retorna
     -------
-    DataFrame ordenado pelo AIC, com o número de faixas, n_coeficientes, AIC e BIC (e a diferença de cada um
-    para a melhor opção),
-    menor_faixa (parcela da base na menor faixa) e a taxa de cada faixa, em ordem.
+    Sem `validacao`: DataFrame ordenado pelo AIC, com o número de faixas, n_coeficientes, AIC e BIC (e a
+    diferença de cada um para a melhor opção), menor_faixa (parcela da base na menor faixa) e a taxa de
+    cada faixa, em ordem.
+    Com `validacao`: a tabela de `tabela_validacao` (ordenada pela log-loss na validação), mais o BIC no
+    treino, o número de faixas, menor_faixa e a taxa de cada faixa no treino.
     """
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
+
+    if validacao is not None:
+        treino_, valida_ = base.copy(), validacao.copy()
+        todas = dict(formulas or {})
+        faixas, menor, taxas = {}, {}, {}
+        for i, (nome, limites) in enumerate(opcoes.items()):
+            coluna = f'_faixa{i}'
+            treino_[coluna] = pd.cut(base[variavel], limites).astype(str)
+            valida_[coluna] = pd.cut(validacao[variavel], limites).astype(str)
+            todas[nome] = f'{y} ~ C({coluna})'
+            grupos = base.groupby(pd.cut(base[variavel], limites), observed=True)[y]
+            faixas[nome] = len(limites) - 1
+            menor[nome] = grupos.size().min() / len(base)
+            taxas[nome] = ' / '.join(f'{t:.1%}'.replace('.', ',') for t in grupos.mean())
+        tabela = comparar_na_validacao(treino_, valida_, todas, y=y, grupo=grupo)
+        tabela.insert(0, 'faixas', pd.Series(faixas))
+        tabela['menor_faixa'] = pd.Series(menor)
+        tabela['taxa_por_faixa'] = pd.Series(taxas).reindex(tabela.index).fillna('')
+        return tabela.rename_axis('opcao')
 
     def ajustar(formula, dados):
         modelo = smf.glm(formula, data=dados, family=sm.families.Binomial()).fit()
@@ -740,6 +770,222 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled'):
 
 
 # -----------------------------------------------------------------------------
+# Escolha na validação
+# -----------------------------------------------------------------------------
+# Regra única para escolher entre opções (faixas, variáveis, modelos): cada opção é
+# ajustada no treino e medida na validação pela log-loss. A melhor é a de menor
+# log-loss. Uma opção empata com a melhor quando a diferença entre as duas é de até
+# LIMITE_EMPATE erros padrão (com a reserva como unidade); entre as que empatam, fica a
+# mais simples (menos coeficientes). É a regra de 1 erro padrão, usada para escolher o
+# tamanho de árvores de decisão (Breiman e outros, 1984).
+LIMITE_EMPATE = 1
+
+# Nomes das medidas nas tabelas de escolha: o sufixo diz que foram medidas na validação.
+NOMES_VALIDACAO = {'log_loss': 'log_loss_validacao', 'brier': 'brier_validacao', 'AUC': 'AUC_validacao',
+                   'acuracia': 'acuracia_validacao'}
+
+
+def perda_log(y, prob):
+    """Log-loss de cada linha: −[y·ln(p) + (1 − y)·ln(1 − p)]. A média é a log-loss do
+    modelo, a mesma medida que a regressão logística minimiza no ajuste."""
+    p = np.clip(np.asarray(prob, dtype=float), 1e-15, 1 - 1e-15)
+    y = np.asarray(y, dtype=float)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def metricas_validacao(y, prob):
+    """Medidas de uma probabilidade prevista contra o y observado.
+
+    - log_loss: qualidade da probabilidade (quanto menor, melhor); é a régua da escolha;
+    - brier: erro quadrático médio da probabilidade (quanto menor, melhor);
+    - AUC: chance de uma reserva que cancela ficar à frente de uma que não cancela (0,5 = ao acaso);
+    - acuracia: parcela de acertos dizendo "cancela" quando a probabilidade passa de 50%.
+    """
+    from sklearn.metrics import roc_auc_score
+    y = np.asarray(y, dtype=float)
+    p = np.asarray(prob, dtype=float)
+    return pd.Series({'log_loss': perda_log(y, p).mean(),
+                      'brier': np.mean((p - y) ** 2),
+                      'AUC': roc_auc_score(y, p),
+                      'acuracia': np.mean((p > 0.5) == (y == 1))})
+
+
+def diferenca_pareada(y, prob_a, prob_b, grupo):
+    """Diferença de log-loss entre duas previsões nas mesmas linhas (a − b) e o seu erro padrão.
+
+    A diferença é a média, linha a linha, de perda_log(a) − perda_log(b): negativa quando
+    `a` é melhor. Comparar nas mesmas linhas tira a variação que as duas previsões têm em
+    comum, e o erro padrão fica bem menor que o de cada log-loss sozinha. Os quartos de uma
+    mesma reserva têm desfechos parecidos, então o erro padrão trata a reserva (`grupo`)
+    como unidade: soma os desvios dentro de cada reserva antes de elevar ao quadrado.
+
+    Retorna
+    -------
+    (diferenca, erro_padrao)
+    """
+    d = perda_log(y, prob_a) - perda_log(y, prob_b)
+    media = d.mean()
+    soma = pd.Series(d - media).groupby(np.asarray(grupo)).sum()
+    g = len(soma)
+    erro_padrao = np.sqrt((soma ** 2).sum() * g / (g - 1)) / len(d)
+    return float(media), float(erro_padrao)
+
+
+def tabela_validacao(y, probs, n_coeficientes, grupo, limite=LIMITE_EMPATE):
+    """Aplica a regra de escolha a várias previsões da mesma validação.
+
+    Parâmetros
+    ----------
+    y : array
+        O y da validação.
+    probs : dict {nome: probabilidades na validação}
+    n_coeficientes : dict {nome: número de coeficientes, sem o intercepto}
+    grupo : array
+        Número da reserva de cada linha da validação.
+    limite : float
+        Quantos erros padrão separam um empate de uma diferença.
+
+    Retorna
+    -------
+    DataFrame ordenado pela log-loss, uma linha por opção: n_coeficientes, log_loss_validacao,
+    dif_log_loss (diferença para a melhor), ep (erro padrão dessa diferença), situacao
+    (melhor, empata ou perde), escolha ('sim' na opção escolhida: a mais simples entre a
+    melhor e as que empatam com ela), brier_validacao, AUC_validacao e acuracia_validacao.
+    Todas as colunas, menos n_coeficientes, são medidas na validação.
+    """
+    tabela = pd.DataFrame({nome: metricas_validacao(y, p) for nome, p in probs.items()}).T
+    tabela.insert(0, 'n_coeficientes', pd.Series(n_coeficientes).astype(int))
+    melhor = tabela['log_loss'].idxmin()
+    pares = {nome: diferenca_pareada(y, probs[nome], probs[melhor], grupo) for nome in tabela.index}
+    tabela.insert(2, 'dif_log_loss', [pares[n][0] for n in tabela.index])
+    tabela.insert(3, 'ep', [pares[n][1] for n in tabela.index])
+    tabela.insert(4, 'situacao', ['melhor' if n == melhor else
+                                  ('empata' if pares[n][0] <= limite * pares[n][1] else 'perde')
+                                  for n in tabela.index])
+    ficam = tabela[tabela['situacao'] != 'perde'].sort_values(['n_coeficientes', 'log_loss'], kind='stable')
+    tabela.insert(5, 'escolha', np.where(tabela.index == ficam.index[0], 'sim', ''))
+    return tabela.sort_values('log_loss', kind='stable').rename(columns=NOMES_VALIDACAO)
+
+
+def comparar_na_validacao(treino, validacao, formulas, y='is_canceled', grupo='reserva'):
+    """Ajusta cada fórmula no treino, mede na validação e aplica a regra de escolha.
+
+    Parâmetros
+    ----------
+    treino, validacao : DataFrame
+        As duas amostras, com as colunas das fórmulas; a validação com a coluna `grupo`.
+    formulas : dict {nome: fórmula}
+        Inclua 'is_canceled ~ 1' para ter o modelo burro (a taxa média do treino para todos).
+    y : str
+    grupo : str
+        Coluna com o número da reserva.
+
+    Retorna
+    -------
+    A tabela de `tabela_validacao`, mais o BIC no treino e a diferença dele para o menor
+    (só como referência: a escolha é feita na validação).
+    """
+    probs, n_coef, bic = {}, {}, {}
+    for nome, formula in formulas.items():
+        modelo = ajustar_logistica(formula, treino)
+        probs[nome] = np.asarray(modelo.predict(validacao), dtype=float)
+        n_coef[nome] = int(modelo.df_model)
+        bic[nome] = modelo.bic_projeto
+    tabela = tabela_validacao(validacao[y], probs, n_coef, validacao[grupo])
+    tabela['BIC_treino'] = pd.Series(bic)
+    tabela['dif_BIC_treino'] = tabela['BIC_treino'] - tabela['BIC_treino'].min()
+    return tabela
+
+
+def curva_por_faixas(treino, validacao, variavel, passos, y='is_canceled', grupo='reserva'):
+    """Treino × validação para cada número de faixas do caminho da árvore.
+
+    A árvore (cortes_por_ganho, rodada com ganho_minimo=0 para mostrar o caminho inteiro)
+    acrescenta um corte por vez. Para 1 faixa (sem corte: o modelo burro, a taxa média do
+    treino para todos), 2 faixas, 3 faixas..., a probabilidade de cada faixa é a taxa dela
+    no treino, que é exatamente o que a regressão logística com as faixas como dummies
+    estima. A curva mede essa probabilidade no treino e na validação, e a regra de
+    `tabela_validacao` escolhe o número de faixas.
+
+    Parâmetros
+    ----------
+    treino, validacao : DataFrame
+    variavel : str
+        Coluna numérica de valores inteiros.
+    passos : DataFrame
+        Saída de cortes_por_ganho no treino.
+    y, grupo : str
+
+    Retorna
+    -------
+    DataFrame com uma linha por número de faixas (o índice), na ordem: os cortes, a log-loss
+    no treino e as colunas de `tabela_validacao`.
+    """
+    cortes_por_n = {1: []}
+    for n, linha in passos.iterrows():
+        cortes_por_n[int(n)] = [int(c) for c in str(linha['cortes']).split(', ')]
+    probs, n_coef, perda_treino = {}, {}, {}
+    for n, cortes in cortes_por_n.items():
+        limites = [-np.inf] + cortes + [np.inf]
+        faixa_tr = pd.cut(treino[variavel], limites)
+        taxa = treino.groupby(faixa_tr, observed=True)[y].mean()
+        p_tr = faixa_tr.map(taxa).astype(float)
+        probs[n] = pd.cut(validacao[variavel], limites).map(taxa).astype(float).to_numpy()
+        n_coef[n] = n - 1
+        perda_treino[n] = perda_log(treino[y], p_tr).mean()
+    tabela = tabela_validacao(validacao[y], probs, n_coef, validacao[grupo]).sort_index()
+    tabela.insert(0, 'cortes', pd.Series({n: ', '.join(map(str, c)) for n, c in cortes_por_n.items()}))
+    tabela.insert(1, 'log_loss_treino', pd.Series(perda_treino))
+    return tabela.drop(columns='n_coeficientes').rename_axis('faixas')
+
+
+def passos_ate(passos, n_faixas):
+    """Os passos de cortes_por_ganho com 'aceito' = 'sim' só até `n_faixas` (o número
+    escolhido na validação), no formato que conferir_cortes_por_periodo espera."""
+    return passos.assign(aceito=np.where(passos.index <= n_faixas, 'sim', 'não'))
+
+
+def grafico_curva_faixas(curva, titulo='', subtitulo=''):
+    """Dois painéis com o número de faixas no eixo x.
+
+    Esquerda: log-loss no treino e na validação (quanto menor, melhor), com uma linha
+    pontilhada no número escolhido. Direita: acurácia na validação, com a linha do
+    modelo burro (1 faixa: todos recebem a taxa média, e ninguém passa de 50%).
+    """
+    from matplotlib.ticker import MaxNLocator
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8))
+    x = curva.index
+    escolhido = curva.index[curva['escolha'] == 'sim'][0]
+    ax1.plot(x, curva['log_loss_treino'], color=CORES['secundaria'], linewidth=2, marker='o', markersize=5,
+             label='treino')
+    ax1.plot(x, curva['log_loss_validacao'], color=CORES['principal'], linewidth=2, marker='o', markersize=5,
+             label='validação')
+    ax1.axvline(escolhido, color=CORES['referencia'], linestyle=':', linewidth=1.5)
+    ax1.annotate(f'escolhido: {escolhido} faixas', xy=(escolhido, 1), xycoords=('data', 'axes fraction'),
+                 xytext=(6, -4), textcoords='offset points', va='top', fontsize=9, color='#666666')
+    ax1.set_title('Log-loss (quanto menor, melhor)')
+    ax1.set_ylabel('log-loss')
+    ax1.legend(frameon=False, loc='upper right')
+    burro = curva.loc[1, 'acuracia_validacao']
+    ax2.axhline(burro, color=CORES['referencia'], linestyle='--', linewidth=1)
+    ax2.annotate('modelo burro (a média para todos)', xy=(x.max(), burro), xytext=(0, -6),
+                 textcoords='offset points', ha='right', va='top', fontsize=9, color='#666666')
+    ax2.margins(y=0.15)
+    ax2.plot(x, curva['acuracia_validacao'], color=CORES['principal'], linewidth=2, marker='o', markersize=5)
+    ax2.set_title('Acurácia na validação (corte em 50%)')
+    ax2.set_ylabel('acurácia')
+    ax2.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
+    for ax in (ax1, ax2):
+        ax.set_xlabel('número de faixas')
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    fig.suptitle(titulo, fontsize=12, y=0.99)
+    if subtitulo:
+        fig.text(0.5, 0.925, subtitulo, ha='center', fontsize=10, color='#666666')
+    fig.subplots_adjust(top=0.80, wspace=0.28)
+    return fig
+
+
+# -----------------------------------------------------------------------------
 # Variáveis em conjunto
 # -----------------------------------------------------------------------------
 def ajustar_logistica(formula, base):
@@ -752,8 +998,15 @@ def ajustar_logistica(formula, base):
     return modelo
 
 
-def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
+def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, grupo='reserva',
+             limite=LIMITE_EMPATE):
     """Seleção stepwise (nos dois sentidos) de variáveis para a regressão logística.
+
+    Com `validacao`, o critério passa a ser a log-loss na validação, com a regra de
+    empate de `tabela_validacao`: cada modelo é ajustado em `base` (o treino) e medido na
+    validação; uma variável entra só se a log-loss cair mais que `limite` erros padrão
+    (diferença pareada, com a reserva como unidade); uma variável sai se tirá-la não piorar
+    a log-loss em mais que `limite` erros padrão (empate: fica o modelo mais simples).
 
     Começa sem nenhuma variável. A cada passo:
     1. tenta pôr cada candidata que está fora e fica com a que mais reduz o critério;
@@ -772,6 +1025,13 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
     y : str
     criterio : 'bic' ou 'aic'
         BIC no padrão do projeto (−2·log-verossimilhança + (coeficientes + 1)·ln n).
+        Ignorado quando há `validacao`.
+    validacao : DataFrame, opcional
+        A amostra de validação, com as colunas das candidatas, o y e a coluna `grupo`.
+    grupo : str
+        Coluna com o número da reserva (só com `validacao`).
+    limite : float
+        Erros padrão da regra de empate (só com `validacao`).
 
     Retorna
     -------
@@ -779,21 +1039,39 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
         Variáveis do modelo escolhido, na ordem em que entraram.
     historico : DataFrame
         Um passo por linha: a ação (entra ou sai), a variável, o critério depois do
-        passo e quanto ele caiu.
+        passo e quanto ele caiu (com `validacao`, também o erro padrão dessa queda).
     """
+    usa_validacao = validacao is not None
+    if usa_validacao:
+        criterio = 'log_loss_validacao'
+        y_val, grupo_val = validacao[y], validacao[grupo]
+    previsoes = {}
+
+    def prever(variaveis):
+        chave = frozenset(variaveis)
+        if chave not in previsoes:
+            formula = f"{y} ~ {' + '.join(variaveis) if variaveis else '1'}"
+            previsoes[chave] = np.asarray(ajustar_logistica(formula, base).predict(validacao), dtype=float)
+        return previsoes[chave]
+
     def valor(variaveis):
+        if usa_validacao:
+            return perda_log(y_val, prever(variaveis)).mean()
         formula = f"{y} ~ {' + '.join(variaveis) if variaveis else '1'}"
         m = ajustar_logistica(formula, base)
         return m.bic_projeto if criterio == 'bic' else m.aic
 
+    def erro_padrao(novas, velhas):
+        return diferenca_pareada(y_val, prever(novas), prever(velhas), grupo_val)[1] if usa_validacao else np.nan
+
     atuais = []
     atual = valor(atuais)
     visitados = {frozenset()}
-    historico = [{'passo': 0, 'acao': 'início', 'variavel': '', criterio: atual, 'queda': np.nan}]
+    historico = [{'passo': 0, 'acao': 'início', 'variavel': '', criterio: atual, 'queda': np.nan, 'ep': np.nan}]
 
-    def registrar(acao, variavel, novo):
+    def registrar(acao, variavel, novo, ep):
         historico.append({'passo': len(historico), 'acao': acao, 'variavel': variavel,
-                          criterio: novo, 'queda': atual - novo})
+                          criterio: novo, 'queda': atual - novo, 'ep': ep})
 
     while True:
         opcoes = {v: valor(atuais + [v]) for v in candidatas
@@ -801,9 +1079,10 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
         if not opcoes:
             break
         v, novo = min(opcoes.items(), key=lambda par: par[1])
-        if novo >= atual:
+        ep = erro_padrao(atuais + [v], atuais)
+        if (atual - novo <= limite * ep) if usa_validacao else (novo >= atual):
             break
-        registrar('entra', v, novo)
+        registrar('entra', v, novo, ep)
         atuais, atual = atuais + [v], novo
         visitados.add(frozenset(atuais))
         while len(atuais) > 1:
@@ -812,25 +1091,30 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic'):
             if not saidas:
                 break
             v, novo = min(saidas.items(), key=lambda par: par[1])
-            if novo >= atual:
+            sem_v = [a for a in atuais if a != v]
+            ep = erro_padrao(sem_v, atuais)
+            if (novo - atual > limite * ep) if usa_validacao else (novo >= atual):
                 break
-            registrar('sai', v, novo)
-            atuais, atual = [a for a in atuais if a != v], novo
+            registrar('sai', v, novo, ep)
+            atuais, atual = sem_v, novo
             visitados.add(frozenset(atuais))
-    return atuais, pd.DataFrame(historico).set_index('passo')
+    historico = pd.DataFrame(historico).set_index('passo')
+    return atuais, (historico if usa_validacao else historico.drop(columns='ep'))
 
 
 def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', periodo='arrival_date_year',
-                        alfa=None):
+                        alfa=None, validacao=None, grupo='reserva'):
     """Stepwise repetido até todos os sinais valerem nos períodos.
 
     Roda o `stepwise`; se algum coeficiente do modelo escolhido inverte entre os
-    períodos (`coeficientes_por_periodo`), sai a variável desse coeficiente (a de menor
-    queda no critério, se houver mais de uma) e o stepwise roda de novo sem ela. Para
-    quando nenhum coeficiente inverte.
+    períodos (`coeficientes_por_periodo`, sempre em `base`, o treino), sai a variável
+    desse coeficiente (a de menor queda no critério, se houver mais de uma) e o stepwise
+    roda de novo sem ela. Para quando nenhum coeficiente inverte.
 
     Parâmetros
     ----------
+    validacao, grupo
+        Como no `stepwise`: com `validacao`, o critério é a log-loss na validação.
     alfa : float ou None
         None: inverte quem tem sinais diferentes nos períodos, qualquer que seja o
         p-valor. Um número (por exemplo, 0.05): inverte só quem tem sinais diferentes
@@ -850,7 +1134,7 @@ def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', perio
     candidatas = list(candidatas)
     rodadas = []
     while True:
-        finais, historico = stepwise(base, candidatas, y=y, criterio=criterio)
+        finais, historico = stepwise(base, candidatas, y=y, criterio=criterio, validacao=validacao, grupo=grupo)
         sinais = coeficientes_por_periodo(base, f"{y} ~ {' + '.join(finais)}", finais, periodo=periodo)
         invertem = sinais[sinais['mesmo_sinal'] == 'não']
         if alfa is not None:
@@ -1460,7 +1744,7 @@ def conferir_cortes_por_periodo(base, variavel, passos, periodo='arrival_date_ye
 
 
 def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.005, ganho_minimo=0.0005,
-                       y='is_canceled'):
+                       y='is_canceled', validacao=None, grupo_reserva='reserva'):
     """Agrupa as categorias de uma variável com a árvore de decisão e a conferência por período.
 
     É o método das numéricas aplicado a uma categórica:
@@ -1468,6 +1752,11 @@ def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.00
     2. as categorias são ordenadas pela taxa de y, e cada uma recebe a sua posição nessa ordem;
     3. a árvore de decisão (cortes_por_ganho) procura onde cortar essa ordem;
     4. a conferência por período (conferir_cortes_por_periodo) tira os cortes que invertem.
+
+    Com `validacao`, o passo 3 muda: a árvore mostra o caminho inteiro (sem ganho mínimo),
+    e o número de grupos sai da log-loss na validação (curva_por_faixas). As categorias
+    pequenas, a ordem e as taxas vêm só de `base` (o treino); na validação, uma categoria
+    que no treino ficou em "outras" (ou que não aparece no treino) vai para "outras".
 
     Parâmetros
     ----------
@@ -1477,16 +1766,21 @@ def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.00
         Coluna categórica.
     periodo, min_faixa, ganho_minimo, y
         Como em cortes_por_ganho e conferir_cortes_por_periodo.
+    validacao : DataFrame, opcional
+    grupo_reserva : str
+        Coluna com o número da reserva na validação (só com `validacao`).
 
     Retorna
     -------
     grupo : Series
-        O grupo de cada linha (os nomes das categorias do grupo, separados por vírgula).
+        O grupo de cada linha de `base` (os nomes das categorias do grupo, separados por vírgula).
     tabela : DataFrame
         Uma linha por categoria, na ordem da taxa: reservas, parcela da base, taxa, taxa em
         cada período e o grupo final.
     saidas : list
         Uma frase por corte que a árvore aceitou e que saiu na conferência.
+    curva : DataFrame (só com `validacao`)
+        A saída de curva_por_faixas: treino × validação por número de grupos.
     """
     import re
     contagem = base[coluna].value_counts()
@@ -1495,8 +1789,23 @@ def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.00
     ordem = list(base.groupby(categoria)[y].mean().sort_values().index)
     posicao = categoria.map({c: i for i, c in enumerate(ordem)})
     dados = base.assign(_posicao=posicao)
-    passos = cortes_por_ganho(dados, '_posicao', min_faixa=min_faixa, ganho_minimo=ganho_minimo, y=y)
-    cortes, _, saidas_numeros = conferir_cortes_por_periodo(dados, '_posicao', passos, periodo=periodo, y=y)
+    curva = None
+    if validacao is None:
+        passos = cortes_por_ganho(dados, '_posicao', min_faixa=min_faixa, ganho_minimo=ganho_minimo, y=y)
+    else:
+        conhecidas = set(ordem) - {'outras'}
+        cat_val = validacao[coluna].astype(str).where(validacao[coluna].astype(str).isin(conhecidas), 'outras')
+        if 'outras' not in ordem and (cat_val == 'outras').any():
+            raise ValueError(f'A validação tem categorias de {coluna} que não existem no treino: '
+                             f'{sorted(validacao.loc[cat_val == "outras", coluna].astype(str).unique())}')
+        valida = validacao.assign(_posicao=cat_val.map({c: i for i, c in enumerate(ordem)}))
+        caminho = cortes_por_ganho(dados, '_posicao', min_faixa=min_faixa, ganho_minimo=0, y=y)
+        curva = curva_por_faixas(dados, valida, '_posicao', caminho, y=y, grupo=grupo_reserva)
+        passos = passos_ate(caminho, curva.index[curva['escolha'] == 'sim'][0])
+    if passos.empty or (passos['aceito'] == 'sim').sum() == 0:
+        cortes, saidas_numeros = [], []
+    else:
+        cortes, _, saidas_numeros = conferir_cortes_por_periodo(dados, '_posicao', passos, periodo=periodo, y=y)
 
     def entre(c):
         return f'entre {ordem[c]} e {ordem[c + 1]}'
@@ -1521,7 +1830,11 @@ def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.00
         tabela[f'taxa_{p}'] = por_periodo[p]
     tabela['grupo'] = [nome_grupo[c] for c in ordem]
     if not aceitos:
-        saidas = ['A árvore não aceitou nenhum corte.'] + saidas
+        frase = ('Na validação, nenhum corte ganha de um grupo só (o modelo burro).' if curva is not None
+                 else 'A árvore não aceitou nenhum corte.')
+        saidas = [frase] + saidas
+    if curva is not None:
+        return grupo, tabela.rename_axis(coluna), saidas, curva
     return grupo, tabela.rename_axis(coluna), saidas
 
 
