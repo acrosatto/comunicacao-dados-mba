@@ -507,14 +507,15 @@ def separar_amostras(hotel, base, fracao=0.30, semente=0, ano_teste=2017):
 # -----------------------------------------------------------------------------
 # Variáveis do modelo
 # -----------------------------------------------------------------------------
-# Situação de cada variável ao fim do 02_variaveis (seção 3): "entra" ou "candidata"
-# (a candidata depende do teste com as outras variáveis no modelo).
+# Situação de cada variável ao fim da triagem do 02_variaveis (seção 3). Todas as desta
+# lista seguem para o 03 (multicolinearidade) e o 05 (stepwise); as que saem na triagem
+# não estão aqui. "Com ressalva": há algo que o 03 ou o 05 ainda conferem (dicionário v3).
 SITUACAO_VARIAVEIS = {
-    'antecedencia': 'entra', 'noites': 'entra', 'diaria': 'candidata',
-    'sozinho': 'entra', 'duas_criancas': 'entra', 'com_bebe': 'candidata',
-    'pedido_especial': 'candidata', 'ja_veio': 'entra', 'hotel': 'entra',
-    'segmento': 'entra', 'canal': 'candidata', 'tem_agencia': 'candidata',
-    'paga_empresa': 'entra', 'temporada': 'entra',
+    'antecedencia': 'segue', 'noites': 'segue', 'diaria': 'segue, com ressalva',
+    'sozinho': 'segue', 'duas_criancas': 'segue', 'com_bebe': 'segue, com ressalva',
+    'pedido_especial': 'segue, com ressalva', 'ja_veio': 'segue', 'hotel': 'segue',
+    'segmento': 'segue', 'canal': 'segue, com ressalva', 'tem_agencia': 'segue, com ressalva',
+    'paga_empresa': 'segue, com ressalva', 'temporada': 'segue',
 }
 
 # Nome de cada variável nos gráficos e nas tabelas para leitura.
@@ -905,7 +906,10 @@ def curva_por_faixas(treino, validacao, variavel, passos, y='is_canceled', grupo
     treino para todos), 2 faixas, 3 faixas..., a probabilidade de cada faixa é a taxa dela
     no treino, que é exatamente o que a regressão logística com as faixas como dummies
     estima. A curva mede essa probabilidade no treino e na validação, e a regra de
-    `tabela_validacao` escolhe o número de faixas.
+    `tabela_validacao` escolhe o número de faixas entre as opções com pelo menos um corte.
+    A linha de 1 faixa fica só como referência (situacao = 'referência'), com a diferença
+    e o erro padrão em relação à melhor: aqui se escolhe a forma da variável, e se ela
+    acrescenta ao modelo é decidido com as outras variáveis juntas (stepwise).
 
     Parâmetros
     ----------
@@ -933,7 +937,16 @@ def curva_por_faixas(treino, validacao, variavel, passos, y='is_canceled', grupo
         probs[n] = pd.cut(validacao[variavel], limites).map(taxa).astype(float).to_numpy()
         n_coef[n] = n - 1
         perda_treino[n] = perda_log(treino[y], p_tr).mean()
-    tabela = tabela_validacao(validacao[y], probs, n_coef, validacao[grupo]).sort_index()
+    # a regra escolhe entre as opções com pelo menos um corte; 1 faixa entra só como referência
+    com_corte = [n for n in probs if n > 1]
+    tabela = tabela_validacao(validacao[y], {n: probs[n] for n in com_corte},
+                              {n: n_coef[n] for n in com_corte}, validacao[grupo])
+    melhor = tabela.index[tabela['situacao'] == 'melhor'][0]
+    dif, ep = diferenca_pareada(validacao[y], probs[1], probs[melhor], validacao[grupo])
+    referencia = pd.DataFrame({'n_coeficientes': 0, 'dif_log_loss': dif, 'ep': ep, 'situacao': 'referência',
+                               'escolha': '', **metricas_validacao(validacao[y], probs[1]).rename(NOMES_VALIDACAO)},
+                              index=[1])
+    tabela = pd.concat([referencia, tabela])[tabela.columns].sort_index()
     tabela.insert(0, 'cortes', pd.Series({n: ', '.join(map(str, c)) for n, c in cortes_por_n.items()}))
     tabela.insert(1, 'log_loss_treino', pd.Series(perda_treino))
     return tabela.drop(columns='n_coeficientes').rename_axis('faixas')
