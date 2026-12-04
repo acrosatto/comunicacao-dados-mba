@@ -958,8 +958,8 @@ def passos_ate(passos, n_faixas):
     return passos.assign(aceito=np.where(passos.index <= n_faixas, 'sim', 'não'))
 
 
-def grafico_curva_faixas(curva, titulo='', subtitulo=''):
-    """Dois painéis com o número de faixas no eixo x.
+def grafico_curva_faixas(curva, titulo='', subtitulo='', rotulo='faixas'):
+    """Dois painéis com o número de faixas (ou de grupos, com rotulo='grupos') no eixo x.
 
     Esquerda: log-loss no treino e na validação (quanto menor, melhor), com uma linha
     pontilhada no número escolhido. Direita: acurácia na validação, com a linha do
@@ -974,7 +974,7 @@ def grafico_curva_faixas(curva, titulo='', subtitulo=''):
     ax1.plot(x, curva['log_loss_validacao'], color=CORES['principal'], linewidth=2, marker='o', markersize=5,
              label='validação')
     ax1.axvline(escolhido, color=CORES['referencia'], linestyle=':', linewidth=1.5,
-                label=f"escolhido: {escolhido} {'faixa' if escolhido == 1 else 'faixas'}")
+                label=f"escolhido: {escolhido} {rotulo[:-1] if escolhido == 1 else rotulo}")
     ax1.set_title('Log-loss (quanto menor, melhor)')
     ax1.set_ylabel('log-loss')
     # a legenda vai para onde cobre menos as linhas, com fundo branco
@@ -989,7 +989,7 @@ def grafico_curva_faixas(curva, titulo='', subtitulo=''):
     ax2.set_ylabel('acurácia')
     ax2.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
     for ax in (ax1, ax2):
-        ax.set_xlabel('número de faixas')
+        ax.set_xlabel(f'número de {rotulo}')
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     fig.suptitle(titulo, fontsize=12, y=0.99)
     if subtitulo:
@@ -1843,8 +1843,7 @@ def agrupar_categorias(base, coluna, periodo='arrival_date_year', min_faixa=0.00
         tabela[f'taxa_{p}'] = por_periodo[p]
     tabela['grupo'] = [nome_grupo[c] for c in ordem]
     if not aceitos:
-        frase = ('Na validação, nenhum corte ganha de um grupo só (o modelo burro).' if curva is not None
-                 else 'A árvore não aceitou nenhum corte.')
+        frase = 'A árvore não aceitou nenhum corte.'
         saidas = [frase] + saidas
     if curva is not None:
         return grupo, tabela.rename_axis(coluna), saidas, curva
