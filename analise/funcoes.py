@@ -515,7 +515,7 @@ SITUACAO_VARIAVEIS = {
     'sozinho': 'segue', 'duas_criancas': 'segue', 'com_bebe': 'segue, com ressalva',
     'pedido_especial': 'segue, com ressalva', 'ja_veio': 'segue', 'hotel': 'segue',
     'segmento': 'segue', 'canal': 'segue, com ressalva', 'tem_agencia': 'segue, com ressalva',
-    'paga_empresa': 'segue, com ressalva', 'temporada': 'segue',
+    'paga_empresa': 'segue, com ressalva', 'temporada': 'segue', 'tipo_cliente': 'segue, com ressalva',
 }
 
 # Nome de cada variável nos gráficos e nas tabelas para leitura.
@@ -524,7 +524,7 @@ NOMES_VARIAVEIS = {
     'sozinho': 'sozinho', 'duas_criancas': '2 ou mais crianças', 'com_bebe': 'com bebê',
     'pedido_especial': 'pedido especial', 'ja_veio': 'já veio', 'hotel': 'hotel',
     'segmento': 'segmento', 'canal': 'canal', 'tem_agencia': 'tem agência',
-    'paga_empresa': 'paga por empresa', 'temporada': 'temporada',
+    'paga_empresa': 'paga por empresa', 'temporada': 'temporada', 'tipo_cliente': 'cliente de grupo',
     'temporada_alta': 'temporada (alta × resto)', 'segmento3': 'segmento (3 níveis)',
     'online_ate8': 'agência online até 8 dias',
 }
@@ -558,17 +558,16 @@ def montar_variaveis(base):
         return niveis(np.where(condicao, 'sim', 'não'), ['não', 'sim'])
 
     # pd.cut: cada faixa inclui o limite da direita; o -1 serve para incluir o 0
-    antecedencia = pd.cut(base['lead_time'], [-1, 0, 8, 25, np.inf], labels=['0', '1–8', '9–25', 'mais de 25'])
-    noites = pd.cut(base['noites'], [0, 1, 3, np.inf], labels=['1', '2–3', '4 ou mais'])
-    diaria = pd.cut(base['adr'].round(), [-1, 59, np.inf], labels=['até 59', 'mais de 59'])   # diária arredondada para o euro
+    antecedencia = pd.cut(base['lead_time'], [-1, 8, 25, np.inf], labels=['0–8', '9–25', 'mais de 25'])
+    noites = pd.cut(base['noites'], [0, 1, np.inf], labels=['1', '2 ou mais'])
+    diaria = pd.cut(base['adr'].round(), [-1, 60, np.inf], labels=['até 60', 'mais de 60'])   # diária arredondada para o euro
     mes = base['arrival_date_month']
-    temporada = np.select([mes.isin(['January', 'March', 'November']), mes.isin(['July', 'August'])],
-                          ['baixa', 'alta'], 'média')
+    temporada = np.where(mes.isin(['July', 'August']), 'alta', 'resto do ano')
 
     variaveis = pd.DataFrame({
-        'antecedencia': antecedencia.cat.reorder_categories(['mais de 25', '0', '1–8', '9–25']),
-        'noites': noites.cat.reorder_categories(['2–3', '1', '4 ou mais']),
-        'diaria': diaria.cat.reorder_categories(['mais de 59', 'até 59']),
+        'antecedencia': antecedencia.cat.reorder_categories(['mais de 25', '0–8', '9–25']),
+        'noites': noites.cat.reorder_categories(['2 ou mais', '1']),
+        'diaria': diaria.cat.reorder_categories(['mais de 60', 'até 60']),
         'sozinho': sim_nao(base['adults'] == 1),
         'duas_criancas': sim_nao(base['children'] >= 2),
         'com_bebe': sim_nao(base['babies'] > 0),
@@ -585,7 +584,9 @@ def montar_variaveis(base):
                               ['com agência', 'sem agência']),
         'paga_empresa': niveis(np.where(base['company'].notna(), 'paga por empresa', 'sem empresa'),
                                ['sem empresa', 'paga por empresa']),
-        'temporada': niveis(temporada, ['média', 'baixa', 'alta']),
+        'temporada': niveis(temporada, ['resto do ano', 'alta']),
+        'tipo_cliente': niveis(np.where(base['customer_type'] == 'Group', 'cliente de grupo', 'demais'),
+                               ['demais', 'cliente de grupo']),
         # formas testadas no 05_modelo, seção 4
         'temporada_alta': niveis(np.where(mes.isin(['July', 'August']), 'alta', 'resto do ano'),
                                  ['resto do ano', 'alta']),
