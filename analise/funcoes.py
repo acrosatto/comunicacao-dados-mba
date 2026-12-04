@@ -696,8 +696,8 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled', vali
     com mais força (cresce com o tamanho da base) e favorece opções mais simples.
 
     Com `validacao`, cada opção é ajustada em `base` (o treino) e medida na validação,
-    pela regra de `tabela_validacao` (log-loss, empate por 2 erros padrão, fica a mais
-    simples); o BIC no treino aparece só como referência.
+    pela regra de `tabela_validacao` (log-loss, empate por LIMITE_EMPATE erros padrão, fica a
+    mais simples); o BIC no treino aparece só como referência.
 
     Parâmetros
     ----------
@@ -960,12 +960,12 @@ def grafico_curva_faixas(curva, titulo='', subtitulo=''):
              label='treino')
     ax1.plot(x, curva['log_loss_validacao'], color=CORES['principal'], linewidth=2, marker='o', markersize=5,
              label='validação')
-    ax1.axvline(escolhido, color=CORES['referencia'], linestyle=':', linewidth=1.5)
-    ax1.annotate(f'escolhido: {escolhido} faixas', xy=(escolhido, 1), xycoords=('data', 'axes fraction'),
-                 xytext=(6, -4), textcoords='offset points', va='top', fontsize=9, color='#666666')
+    ax1.axvline(escolhido, color=CORES['referencia'], linestyle=':', linewidth=1.5,
+                label=f"escolhido: {escolhido} {'faixa' if escolhido == 1 else 'faixas'}")
     ax1.set_title('Log-loss (quanto menor, melhor)')
     ax1.set_ylabel('log-loss')
-    ax1.legend(frameon=False, loc='upper right')
+    # a legenda vai para onde cobre menos as linhas, com fundo branco
+    ax1.legend(loc='best', frameon=True, facecolor='white', edgecolor='none', framealpha=0.9)
     burro = curva.loc[1, 'acuracia_validacao']
     ax2.axhline(burro, color=CORES['referencia'], linestyle='--', linewidth=1)
     ax2.annotate('modelo burro (a média para todos)', xy=(x.max(), burro), xytext=(0, -6),
