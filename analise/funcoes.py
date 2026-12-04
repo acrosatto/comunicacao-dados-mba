@@ -458,6 +458,53 @@ def preparar_base(hotel):
 
 
 # -----------------------------------------------------------------------------
+# Treino, validação e teste
+# -----------------------------------------------------------------------------
+def separar_amostras(hotel, base, fracao=0.30, semente=0, ano_teste=2017):
+    """Separa a base em treino, validação e teste.
+
+    O teste são as chegadas de `ano_teste` (2017), como na regra do projeto. As chegadas
+    anteriores (2015 e 2016) se dividem por sorteio: `fracao` das reservas vai para a
+    validação, e o resto fica no treino. O sorteio é feito:
+    - por reserva inteira (grupo_de_reserva): os quartos de uma mesma reserva ficam do
+      mesmo lado, para a validação não ter cópias de linhas do treino;
+    - dentro de cada hotel × ano × mês de chegada: os dois lados ficam com o mesmo
+      calendário e a mesma mistura de hotéis.
+
+    Parâmetros
+    ----------
+    hotel : DataFrame
+        A base original, como lida do CSV (antes de qualquer coluna nova).
+    base : DataFrame
+        A base do modelo (saída de preparar_base), com o mesmo índice de `hotel`.
+    fracao : float
+        Parcela das reservas de cada hotel × ano × mês que vai para a validação.
+    semente : int
+        Semente do sorteio: a mesma semente dá sempre a mesma separação.
+    ano_teste : int
+        Ano de chegada do teste.
+
+    Retorna
+    -------
+    Series alinhada a `base`, com 'treino', 'validação' ou 'teste' em cada linha.
+    """
+    grupo = grupo_de_reserva(hotel).loc[base.index]
+    amostra = pd.Series('teste', index=base.index, name='amostra')
+    antes = base['arrival_date_year'] < ano_teste
+    amostra[antes] = 'treino'
+    estratos = base.loc[antes, ['hotel', 'arrival_date_year', 'arrival_date_month']].assign(_grupo=grupo[antes])
+    reservas = estratos.drop_duplicates('_grupo').sort_values(['hotel', 'arrival_date_year', 'arrival_date_month',
+                                                               '_grupo'])
+    gerador = np.random.default_rng(semente)
+    sorteadas = []
+    for _, r in reservas.groupby(['hotel', 'arrival_date_year', 'arrival_date_month'], sort=True)['_grupo']:
+        n = int(round(fracao * len(r)))
+        sorteadas.extend(gerador.choice(r.to_numpy(), size=n, replace=False))
+    amostra[antes & grupo.isin(sorteadas)] = 'validação'
+    return amostra
+
+
+# -----------------------------------------------------------------------------
 # Variáveis do modelo
 # -----------------------------------------------------------------------------
 # Situação de cada variável ao fim do 02_variaveis (seção 3): "entra" ou "candidata"
