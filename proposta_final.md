@@ -4,7 +4,7 @@ Este branch mostra como o repositório ficaria na entrega: o que fica, o que sai
 
 Cada mudança tem um status:
 
-- **decidido:** já está num notebook, indicado na fonte;
+- **decidido:** já está num notebook, indicado na fonte, ou foi combinado em 05/12 (a regressão da Ana, a nota na ligação de confirmação, a validação por sorteio e a abertura com 2,7 milhões);
 - **proposto:** sugestão para o grupo aprovar;
 - **a decidir:** entra na pauta da reunião (seção 6).
 
@@ -15,11 +15,12 @@ Cada mudança tem um status:
 | **Fica** | `CLAUDE.md`, `README.md`, `projeto.md`, `requirements.txt`, `dados/` (base e dicionário), `apresentacao/`, `apresentacao_html/` | Mudanças de texto na seção 2 |
 | **Fica** | `analise/funcoes.py` | Os notebooks da Ana importam dele |
 | **Fica** | `analise/ana/01` a `07` | A cadeia do modelo, das listas e de 2017 |
+| **Fica** | `analise/caio/11_parcelas_por_reserva` | O que mais muda a probabilidade (slide 2), a partir do modelo final da Ana |
 | **Fica** | `analise/caio/12_safras_de_reserva` e `13_reservas_nao_reembolsaveis` | O tamanho do problema (slide 1), o City em 2015 e o escopo (anexo) |
 | **Fica até a apresentação final ir para `apresentacao/`** | `analise/caio/rascunho_apresentacao.html` | O rascunho atual dos slides |
 | **Sai** | `TODO.md` | Os itens abertos foram resolvidos nos notebooks ou vão para a reunião (seção 2.5) |
 | **Sai** | `analise/ana/achados.md` e `analise/caio/achados.md` | Viram um só `achados.md` final, escrito depois da reunião, com as decisões tomadas (a decidir: quem escreve) |
-| **Sai** | `analise/caio/04` a `11`, os dois HTML antigos, as duas figuras do 12 e `analise/caio/apoio/` | Explorações anteriores ou superadas. A regressão do 10 foi substituída pela da Ana |
+| **Sai** | `analise/caio/04`, `06` a `08` e `10`, os dois HTML antigos, as duas figuras do 12 e `analise/caio/apoio/` | Explorações anteriores ou superadas. A regressão do 10 foi substituída pela da Ana |
 | **Sai depois da reunião** | `proposta_final.md` | As decisões passam para os arquivos do grupo e para o `achados.md` final |
 | **Sai** | `analise/01` a `03` do grupo | Refeitos pelos notebooks 01 a 03 da Ana. Com a pasta única (seção 5), os números colidiriam. **A decidir** |
 | **Sai** | `analise/caio/05_receita_em_risco` e `09_risco_e_ocupacao` | O `ana/06` cita os dois como origem do método da perda possível. Saem junto com essas duas citações (seção 2.6). **A decidir** |
@@ -32,7 +33,7 @@ Cada mudança tem um status:
 | --- | --- | --- | --- | --- |
 | Onde está cada coisa | `TODO.md`; só `analise/01` a `03` e `apresentacao/` | A estrutura final (seção 5), com `funcoes.py` e o `achados.md` | Seção 1 desta proposta | proposto |
 | Regra 2, escopo | "Ainda precisa ser validado pelo grupo" | Escopo: só `No Deposit`. As reservas não reembolsáveis ficam fora porque cancelam 99,4% e parecem blocos de agências | `ana/01`; `caio/13` | decidido |
-| Regra 3, validação | "Não use divisão aleatória" | Treino e validação sorteados por reserva inteira, dentro de cada hotel × ano × mês de 2015 e 2016; teste temporal, com as chegadas de 2017, usado uma vez | `ana/02`, seção 1 | decidido; falta o grupo aprovar o novo texto da regra |
+| Regra 3, validação | "Não use divisão aleatória" | Treino e validação sorteados por reserva inteira, dentro de cada hotel × ano × mês de 2015 e 2016; teste temporal, com as chegadas de 2017, usado uma vez | `ana/02`, seção 1 | decidido em 05/12; falta o grupo aprovar o novo texto da regra |
 | Regra 4, numéricas | "`lead_time` entra em faixas" | Os cortes saem de uma árvore de decisão no treino, e o número de faixas, da log-loss na validação; cada corte vale em 2015 e em 2016 | `ana/02`, seção 3.1 | decidido |
 | Regra 6, modelo | GLM binomial | Igual, com a escolha das variáveis pelo AIC no treino (stepwise) e o sentido de cada efeito igual ao da comparação direta | `ana/05`, seção 4 | decidido |
 | Como colaborar | "Cada um na sua pasta"; "marque `[x]` no TODO" | A estrutura final; sem o TODO | Seções 1 e 5 | proposto |
@@ -50,11 +51,11 @@ Cada mudança tem um status:
 
 | Onde | Hoje diz | Passa a dizer | Fonte | Status |
 | --- | --- | --- | --- | --- |
-| Roteiro, slide 1 | "Taxa de cancelamento e impacto em receita" | A perda possível: quartos que ficaram vazios. O número de abertura é 2,7 milhões de euros (dois anos) ou 481 mil (2017) | `caio/12`; `ana/07`, seção 5 | **a decidir** |
-| Roteiro, slide 2 | "Informações disponíveis **no momento da reserva**"; exemplo de uma reserva com mais de 180 dias | A nota = probabilidade × valor, calculada na ligação de confirmação; as reservas reais A e B de 2017 | `ana/07`, seção 7 | **a decidir** (momento da nota) |
-| Roteiro, slide 3 | "Principais fatores, curva de ganho, regra simples" | Com as mesmas ligações, a lista pela nota contra a dos mais arriscados, a régua e o valor sozinho | `ana/07`, seção 5 | decidido |
+| Roteiro, slide 1 | "Taxa de cancelamento e impacto em receita" | A receita perdida: quartos que ficaram vazios. Abre com 2,7 milhões de euros (dois anos) e o peso da baixa temporada | `caio/12` | decidido em 05/12 |
+| Roteiro, slide 2 | "Informações disponíveis **no momento da reserva**"; exemplo de uma reserva com mais de 180 dias | O que mais muda a probabilidade: origem da reserva, pedido especial e antecedência. A probabilidade é calculada na ligação de confirmação | `caio/11`; `ana/05` | decidido em 05/12 (momento da nota); **a decidir** (reserva de referência) |
+| Roteiro, slide 3 | "Principais fatores, curva de ganho, regra simples" | A nota = probabilidade × valor (as reservas reais A e B de 2017). Com as mesmas ligações, a lista pela nota contra a só pela probabilidade e o acaso | `ana/07`, seções 5 e 7 | decidido |
 | Roteiro, slide 4 | "Score no momento da reserva; depósito ou ligação para alto risco; piloto A/B de 3 meses" | Ligar toda semana pela nota; um piloto com um grupo sem ligação; a vaga como próximo passo | `ana/06`, seção 7; `ana/07`, seção 7 | **a decidir** (a vaga) |
-| Roteiro, anexo | "Divisão temporal, matriz de confusão, justificativa do limiar (custo)" | Treino, validação e teste; AUC; o corte de 29,9% só como referência, sem custo; razões de chances; notas técnicas da base | `ana/05`, seções 5 e 7; `ana/07` | proposto |
+| Roteiro, anexo | "Divisão temporal, matriz de confusão, justificativa do limiar (custo)" | Treino, validação e teste; AUC; o corte de 29,9% só como referência, sem custo; razões de chances; notas técnicas da base | `ana/05`, seções 5 e 7; `ana/07` | proposto; **a decidir** o número de anexos (seção 4) |
 | Estrutura de pastas | A árvore com `analise/` numerada | A árvore final (seção 5) | — | proposto |
 | Equipe | "Cada um na sua pasta (`analise/<nome>/`)… No fim, o grupo escolhe o que fica e apaga o resto" | A estrutura final, já escolhida | — | proposto |
 
@@ -96,11 +97,11 @@ A coluna **"Uso proposto"** passa a se chamar **"No modelo"** e segue a versão 
 | Escopo | Só `No Deposit` (`ana/01`; `caio/13`) |
 | Duplicadas | Mantidas como quartos de uma reserva, com a sensibilidade sem elas (`ana/05`, seção 8; `ana/07`, seção 6) |
 | Variáveis em teste | Seleção pelo AIC (`ana/05`, seção 4) |
-| Momento do score | Alguns dias depois da reserva (`ana/05`). **A decidir** se fica assim |
+| Momento do score | Na ligação de confirmação, alguns dias depois da reserva (`ana/05`). Decidido em 05/12 |
 | Faixas de antecedência | 0–8 / 9–25 / mais de 25 (`ana/02`, seção 3.1) |
 | Limpeza | `ana/01` |
 | Ação principal do slide 4 | A lista de ligação pela nota (`ana/06`, seção 7) |
-| Premissa de custo | O custo máximo de uma ligação, com uma fração ilustrativa (`ana/07`, seção 5). **A decidir** se fica nos slides |
+| Premissa de custo | Sem custo: a receita perdida alcançada por ligação (`ana/07`, seção 5). **A decidir** o que vai para os slides (seção 4) |
 | Quem fala em cada slide | **A decidir** na reunião |
 
 ### 2.6 Notebooks
@@ -122,15 +123,17 @@ As contas desta seção foram feitas fora dos notebooks. Por isso, não trazem n
 
 ## 4. A apresentação
 
-O rascunho do `caio/rascunho_apresentacao.html` segue os 4 slides do `ana/07`, seção 7, com mudanças que ainda precisam de decisão:
+O `caio/rascunho_apresentacao.html` parte dos 4 slides do `ana/07`, seção 7, com estas diferenças:
 
 | Ponto | `ana/07`, seção 7 | Rascunho do Caio | Status |
 | --- | --- | --- | --- |
-| Número de abertura | 481 mil € (2017) | 2,7 milhões € (dois anos) e a baixa temporada | **a decidir** |
-| Ligações por semana | Cerca de 62 | Sem esse número: a capacidade da equipe é desconhecida | **a decidir** |
-| Custo máximo por ligação | 7,60 € no slide 4 | Sem esse número: a fração de 10% é ilustrativa | **a decidir** |
-| A vaga | Próximo capítulo, no slide 4 | Indício, no slide 3 | **a decidir** |
-| Anexos | 2 | 3 (o projeto prevê 1 ou 2) | **a decidir** |
+| Número de abertura | 481 mil € (2017) | 2,7 milhões € (dois anos) e a baixa temporada | decidido em 05/12: 2,7 milhões |
+| Slide 2 | As reservas A e B | O que mais muda a probabilidade, a partir de uma reserva com o perfil médio (`caio/11`). A e B passam para o slide 3 | proposto; **a decidir** se a referência é a reserva média ou a mais comum |
+| Ligações por semana | Cerca de 62 | Sem esse número: a capacidade da equipe é desconhecida. Aparecem as 2.226 ligações do ano, com 10% das reservas de cada semana | **a decidir** |
+| Custo por ligação | Até 7,60 € no slide 4 | Sem custo: 169 mil € alcançados com 2.226 ligações, 76 € por ligação | **a decidir** |
+| A vaga | Próximo capítulo, no slide 4 | Próximo passo, no slide 4, e um anexo com o ganho de 2017 | proposto |
+| Anexos | 2 | 4: ficha técnica, retorno e vaga, matrizes de calor, notas da base (o projeto prevê 1 ou 2) | **a decidir** |
+| Vocabulário | Perda possível | Receita perdida; probabilidade para o que o modelo estima; taxa de cancelamento para o que aconteceu | proposto |
 
 ## 5. Reorganização, depois de 08/12
 
@@ -145,8 +148,9 @@ O rascunho do `caio/rascunho_apresentacao.html` segue os 4 slides do `ana/07`, s
 | `05_variaveis_em_conjunto` | `ana/03_variaveis_em_conjunto` | Multicolinearidade |
 | `06_qualidade_teste` | `ana/04_qualidade_teste` | O teste (2017) é comparável? |
 | `07_modelo` | `ana/05_modelo` | O modelo |
-| `08_prioridade` | `ana/06_prioridade` | A lista pela nota e a vaga |
-| `09_avaliacao_final` | `ana/07_avaliacao_final` | 2017 e a história dos slides |
+| `08_parcelas_por_reserva` | `caio/11_parcelas_por_reserva` | O que mais muda a probabilidade de cada reserva |
+| `09_prioridade` | `ana/06_prioridade` | A lista pela nota e a vaga |
+| `10_avaliacao_final` | `ana/07_avaliacao_final` | 2017 e a história dos slides |
 
 **Passos:**
 
@@ -158,15 +162,15 @@ O rascunho do `caio/rascunho_apresentacao.html` segue os 4 slides do `ana/07`, s
 
 ## 6. Pauta da reunião
 
-1. **A regressão:** a da Ana, como o Caio propõe. Falta a posição do Paulo.
-2. **O critério do slide 4:** risco × valor ou risco × valor × vaga pela ocupação já reservada, sem o mês.
+Já decidido em 05/12, fora da pauta: a regressão da Ana, a nota na ligação de confirmação, a validação por sorteio e a abertura com 2,7 milhões.
+
+1. **O critério do slide 4:** risco × valor ou risco × valor × vaga pela ocupação já reservada, sem o mês.
    - **Risco × valor (a proposta):** foi escolhido antes de 2017 e ficou muito à frente da lista dos mais arriscados nos três períodos (`ana/06`, seção 5; `ana/07`, seção 5). A vaga entra no slide 4 como próximo passo.
    - **Com a vaga:** é a forma mais forte da vaga (nunca perde e ganha 6,55 pontos em 2017, `ana/07`, seção 5), mas seria escolhida depois de ver 2017. O piloto passaria a ser o único teste.
-3. **A regra 3 do `CLAUDE.md`:** aprovar o texto novo, que descreve a validação sorteada já feita (`ana/02`, seção 1).
-4. **O número de abertura:** 2,7 milhões ou 481 mil euros.
-5. **O momento da nota:** na ligação de confirmação, alguns dias depois da reserva.
-6. **Os números do rascunho:** as ligações por semana, o custo máximo por ligação e o número de anexos (seção 4).
-7. **A composição:** saem os notebooks 01 a 03 do grupo e os `caio/05` e `09`?
-8. **A reorganização** depois de 08/12, com pasta única.
-9. **O `achados.md` final:** quem escreve.
-10. **Quem fala em cada slide.**
+2. **A regra 3 do `CLAUDE.md`:** aprovar o texto novo, que descreve a validação sorteada já feita (`ana/02`, seção 1).
+3. **A referência do slide 2:** a reserva com o perfil médio ou a reserva mais comum.
+4. **Os números do rascunho:** as ligações, o retorno por ligação e o número de anexos (seção 4).
+5. **A composição:** saem os notebooks 01 a 03 do grupo e os `caio/05` e `09`?
+6. **A reorganização** depois de 08/12, com pasta única.
+7. **O `achados.md` final:** quem escreve.
+8. **Quem fala em cada slide.**
