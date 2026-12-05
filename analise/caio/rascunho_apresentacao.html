@@ -35,6 +35,12 @@ ul.limpa b { color: var(--ink); }
 .reserva .v { font-size: 20px; color: var(--texto); margin-top: 2px; }
 .reserva .v b { font-size: 26px; color: var(--ink); }
 .reserva.forte .v b.nota { color: var(--destaque); }
+.passos3 { display: flex; gap: 28px; margin-top: 40px; }
+.passos3 > div { flex: 1; border-top: 4px solid var(--claro); padding-top: 12px; font-size: 18px; line-height: 1.45; color: var(--texto); }
+.passos3 > div b { display: block; font-size: 21px; color: var(--ink); margin-bottom: 8px; }
+.passos3 > div.forte { border-color: var(--destaque); }
+.passos3 .n { font-size: 34px; font-weight: 700; color: var(--claro); line-height: 1; margin-bottom: 10px; }
+.passos3 .forte .n { color: var(--destaque); }
 .notas2 { columns: 2; column-gap: 44px; font-size: 15.5px; line-height: 1.42; color: var(--texto); margin-top: 22px; }
 .notas2 div { break-inside: avoid; margin-bottom: 13px; }
 .notas2 b { color: var(--ink); }
@@ -68,81 +74,62 @@ aside.notes { display: none; }
       <svg id="g-temporada" viewBox="0 0 800 330" width="100%"></svg>
     </div>
   </div>
-  <div class="passo" data-passo="1" style="font-size:22px;color:var(--texto);border-left:4px solid var(--destaque);padding:6px 0 6px 18px;margin-top:6px">Foco: reservas cujo cancelamento <b class="chave">deixaria o quarto vazio</b>.</div>
-  <div class="fonte">Reservas sem depósito (o hóspede cancela sem custo), chegadas de set/2015 a ago/2017, sem o City Hotel de set–dez/2015 (registros provavelmente incompletos; ver notas técnicas). Quarto vazio estimado pela capacidade e pela ocupação de cada noite: é um valor mínimo.</div>
-  <aside class="notes" data-who="__" data-time="2:00">Em dois anos, os dois hotéis tiveram 11,9 milhões de euros em reservas sem depósito canceladas. Cancelamento só custa quando o quarto fica vazio, e na maior parte das vezes o hotel revende o quarto. Estimamos que 2,7 milhões ficaram em quartos vazios, um pouco mais de um quinto: essa é a receita perdida. É uma estimativa conservadora. Onde ela está? Na alta temporada, julho e agosto, o hotel revende quase todo quarto cancelado: só 8% fica vazio. A alta tem 21% das reservas e 13% da receita perdida. Nos demais meses, 20% do cancelado fica vazio; como eles têm 55% das reservas, ficam com 44% da receita perdida. Na baixa, de novembro a fevereiro, dois terços do cancelado ficam vazios: com 24% das reservas, ela tem 43% da receita perdida. É onde a receita perdida mais se concentra. [clique] Por isso, a equipe deve ligar para as reservas cujo cancelamento deixaria o quarto vazio.</aside>
+  <div class="passo" data-passo="1" style="font-size:22px;color:var(--texto);border-left:4px solid var(--destaque);padding:6px 0 6px 18px;margin-top:6px">A equipe de receita pode ligar para confirmar reservas, mas não para todas. <b class="chave">Para quais ligar primeiro?</b></div>
+  <div class="fonte">Receita perdida: valor das reservas canceladas cujo quarto ficou vazio. A base não diz quais quartos ficaram vazios; estimamos noite a noite pela ocupação e pela capacidade de cada hotel, o que dá um valor mínimo. Dois hotéis em Portugal; reservas sem depósito (o hóspede cancela sem custo), com chegada de set/2015 a ago/2017. Fica fora o City Hotel de set–dez/2015, cujos registros parecem incompletos (ver notas técnicas).</div>
+  <aside class="notes" data-who="__" data-time="2:00">Analisamos dois hotéis em Portugal, de 2015 a 2017, nas reservas sem depósito, em que o hóspede cancela sem custo. Em dois anos, foram 11,9 milhões de euros em reservas canceladas. Cancelamento só custa quando o quarto fica vazio, e na maior parte das vezes o hotel revende o quarto: 9,2 milhões. Estimamos que 2,7 milhões ficaram em quartos vazios, um pouco mais de um quinto. Essa é a receita perdida, e é uma estimativa mínima. Onde ela está? Na alta temporada, julho e agosto, o hotel revende quase todo quarto cancelado: só 8% fica vazio. A alta tem 21% das reservas e 13% da receita perdida. Nos demais meses, 20% do cancelado fica vazio; como eles têm 55% das reservas, ficam com 44% da receita perdida. Na baixa, de novembro a fevereiro, dois terços do cancelado ficam vazios: com 24% das reservas, ela tem 43% da receita perdida. É onde a receita perdida mais se concentra. [clique] A equipe de receita pode ligar para confirmar reservas, mas não para todas. A pergunta desta apresentação é: para quais ligar primeiro?</aside>
 </section>
 
 <!-- 2 · COMO A ANÁLISE FUNCIONA -->
-<section class="slide" id="s2" data-steps="1">
+<section class="slide" id="s2" data-steps="0">
   <div class="rotulo">Como a análise funciona</div>
-  <h1>A nota junta chance e valor: <em>uma reserva menos arriscada pode valer mais a ligação</em></h1>
-  <div class="linha">
-    <div class="col texto">
-      <p><b>1.</b> Estimamos a <b>probabilidade de cada reserva ser cancelada</b>, com o que o hotel sabe dela.</p>
-      <p><b>2.</b> Fazemos isso <b>na ligação de confirmação</b>, dias depois da reserva, quando os pedidos do hóspede provavelmente já foram registrados.</p>
-      <p><b>3.</b> Ponderamos pelo valor:<br><b style="font-size:26px">nota = probabilidade × valor</b></p>
-    </div>
-    <div class="col passo" data-passo="1">
-      <div class="reserva"><div class="t">Reserva A · julho · 1 noite · 121 dias de antecedência</div><div class="v"><b><span data-v="A_p"></span></b> de probabilidade × <span data-v="A_V"></span> € = nota <b><span data-v="A_nota"></span></b></div></div>
-      <div class="reserva forte"><div class="t">Reserva B · maio · 2 quartos, 4 noites · 32 dias</div><div class="v"><b><span data-v="B_p"></span></b> de probabilidade × <span data-v="B_V"></span> € = nota <b class="nota"><span data-v="B_nota"></span></b></div></div>
-      <p class="texto" style="margin-top:22px">A ligação vai primeiro para <b class="chave">B</b>, que tem a nota maior.</p>
-    </div>
+  <h1>Origem da reserva, pedido especial e antecedência são <em>o que mais muda a probabilidade de cancelar</em></h1>
+  <div class="linha" style="flex-direction:column;gap:0">
+    <svg id="g-variaveis" viewBox="0 0 1136 320" width="100%"></svg>
   </div>
-  <div class="fonte">As reservas A e B são reais, de 2017. Que os pedidos já estejam registrados na confirmação é provável, não confirmado (ver notas técnicas).</div>
-  <aside class="notes" data-who="__" data-time="1:30">Para cada reserva, estimamos a probabilidade de ela ser cancelada, com o que o hotel sabe dela. Fazemos isso na ligação de confirmação, alguns dias depois da reserva, porque os pedidos do hóspede, como cama de casal, provavelmente só estão registrados nessa hora. Depois, ponderamos pelo valor: probabilidade vezes valor dá a nota da reserva. [clique] Duas reservas reais de 2017: a A tem 68% de probabilidade de cancelar, mas vale 135 euros e é de julho. A B tem 29%, mas são 1.520 euros. A nota de B é quase cinco vezes a de A, e é para ela que a equipe liga primeiro.</aside>
+  <div class="fonte">Modelo estimado com as reservas de 2015–2016. Ponto de partida: uma reserva com o perfil médio da base (22,7%); cada ponto muda só uma característica. A probabilidade é calculada na ligação de confirmação, alguns dias depois da reserva, porque o pedido especial provavelmente é registrado depois (não confirmado). O modelo usa mais oito características, de efeito menor: agência online com até 8 dias, hotel, temporada, hóspede sozinho, já veio antes, paga por empresa, duas ou mais crianças e cliente de grupo.</div>
+  <aside class="notes" data-who="__" data-time="1:30">Para responder, o primeiro passo foi estimar, para cada reserva, a probabilidade de ela ser cancelada, com o que o hotel sabe dela. Fazemos isso na ligação de confirmação, alguns dias depois da reserva. Uma reserva com o perfil médio da base tem 22,7% de probabilidade de cancelar. Três características mudam muito esse número. A origem: vinda de agência online, sobe para 37,4%; de grupos, 17,9%; das demais origens, 11,6%. O pedido especial, como cama de casal: sem pedido, 35,3%; com pedido, 11,8%. A antecedência: reservada com mais de 25 dias, 26,8%; com até 8 dias, 14,5%. As outras oito características mudam menos.</aside>
 </section>
 
 <!-- 3 · EVIDÊNCIAS -->
 <section class="slide" id="s3" data-steps="1">
   <div class="rotulo">Evidências</div>
-  <h1>Com as mesmas ligações, a lista pela nota alcança <em>mais que o dobro da receita perdida</em> da lista dos mais arriscados</h1>
+  <h1>Ponderar a probabilidade pelo valor alcança <em>mais que o dobro da receita perdida</em> que a probabilidade sozinha</h1>
   <div class="linha">
-    <div class="col" style="flex:1.35">
-      <svg id="g-listas" viewBox="0 0 680 360" width="100%"></svg>
+    <div class="col" style="flex:0 0 430px">
+      <p class="texto">A receita perdida depende também do valor da reserva. Por isso, cada reserva recebe uma nota:<br><b style="font-size:26px">nota = probabilidade × valor</b></p>
+      <div class="reserva"><div class="t">Reserva A · julho · 1 noite · 121 dias de antecedência</div><div class="v"><b><span data-v="A_p"></span></b> × <span data-v="A_V"></span> € = nota <b><span data-v="A_nota"></span></b></div></div>
+      <div class="reserva forte"><div class="t">Reserva B · maio · 2 quartos, 4 noites · 32 dias</div><div class="v"><b><span data-v="B_p"></span></b> × <span data-v="B_V"></span> € = nota <b class="nota"><span data-v="B_nota"></span></b></div></div>
+      <p class="texto" style="margin-top:16px;font-size:19px">A ligação vai primeiro para <b class="chave">B</b>, que tem a nota maior.</p>
     </div>
-    <div class="col">
-      <ul class="limpa">
-        <li>O <b>valor</b> é o que mais pesa: sozinho, alcança <span data-v="L_valor"></span>.</li>
-        <li>A probabilidade de cancelar <b>refina</b> a ordem. A diferença para o valor sozinho é pequena e pode ser zero (<span data-v="ic_nota_valor"></span> pontos).</li>
-        <li><b>Alcançar não é evitar.</b> A base não registra ligações; quanto a ligação salva, só um teste mede.</li>
-        <li class="passo" data-passo="1"><b>Indício:</b> pondo na nota a chance de o quarto ficar vazio, a lista alcança <span data-v="vaga_ganho"></span> pontos a mais em 2017. Não se repetiu em todos os períodos anteriores, então não entrou na decisão.</li>
-      </ul>
+    <div class="col passo" data-passo="1">
+      <svg id="g-listas" viewBox="0 0 680 250" width="100%"></svg>
     </div>
   </div>
-  <div class="fonte">Parte da receita perdida possível de 2017 que cai nas reservas da lista, com listas do mesmo tamanho para todos os critérios (10% das reservas novas de cada semana, só para comparar). 2017 não foi usado em nenhuma escolha do modelo.</div>
-  <aside class="notes" data-who="__" data-time="2:15">O teste foi feito em 2017, um ano que o modelo nunca tinha visto. Com as mesmas ligações, a lista pela nota chega a 35% de toda a receita perdida possível. A dos mais arriscados chega a 16%, menos da metade, porque vai atrás das reservas da alta temporada, que o hotel revende. Uma ressalva honesta: ordenar só pelo valor chega a 33%. O valor é o que mais pesa, e a probabilidade de cancelar refina a ordem. [clique] E a ocupação: quando a nota também considera a chance de o quarto ficar vazio, alcança cerca de 6 pontos a mais em 2017. Como isso não se repetiu em todos os períodos anteriores, fica como indício, não como decisão.</aside>
+  <div class="fonte">Teste com as reservas de jan–ago/2017, que o modelo não viu. Cada lista tem 10% das reservas de cada semana (tamanho escolhido só para comparar). O percentual é a parte da receita perdida de 2017 que estava nas reservas da lista; alcançar não é evitar, porque a base não registra ligações. Ordenar só pelo valor alcança <span data-v="L_valor"></span>, perto da nota (diferença de <span data-v="ic_nota_valor"></span> pontos, que pode ser zero). Reservas A e B: reais, de 2017.</div>
+  <aside class="notes" data-who="__" data-time="2:15">A probabilidade sozinha não basta: o que importa para o hotel é a receita perdida, e ela depende também do valor da reserva. Por isso, cada reserva recebe uma nota: a probabilidade vezes o valor. Duas reservas reais de 2017: a A tem 68% de probabilidade de cancelar e vale 135 euros, nota 91,6. A B tem 29% e vale 1.520 euros, nota 441,6. A equipe liga primeiro para B. [clique] Testamos isso em 2017, um ano que o modelo nunca tinha visto, com listas do mesmo tamanho. A lista pela nota alcança 35,2% da receita perdida. A lista só pela probabilidade alcança 16,1%, e uma lista ao acaso, 9,2%. Se perguntarem: ordenar só pelo valor chega a 33,2%; a diferença para a nota é pequena e pode ser zero, de −1,2 a 4,6 pontos. Quanto a ligação de fato evita, só um teste mede.</aside>
 </section>
 
 <!-- 4 · RECOMENDAÇÃO -->
-<section class="slide" id="s4" data-steps="1">
+<section class="slide" id="s4" data-steps="0">
   <div class="rotulo">Recomendação e próximos passos</div>
-  <h1>Toda semana, <em>ligar para as reservas novas de maior nota</em> e medir quanto cada ligação salva</h1>
-  <div class="linha">
-    <div class="col">
-      <ul class="limpa">
-        <li><b>Quando:</b> uma vez por reserva. na ligação de confirmação, dias depois da reserva.</li>
-        <li><b>Em quem:</b> nas reservas novas sem depósito da semana, da maior nota para a menor, até onde a equipe der conta.</li>
-        <li><b>O quê:</b> confirmar a viagem ou oferecer uma reserva com garantia.</li>
-        <li><b>Quanto vale cada ligação:</b> depende de quanto ela evita, e isso a base não mostra. É o primeiro próximo passo.</li>
-      </ul>
-    </div>
-    <div class="col passo" data-passo="1">
-      <div class="rotulo" style="margin-bottom:8px">Próximos passos</div>
-      <ul class="limpa">
-        <li><b>Medir o efeito:</b> num hotel, parte da lista recebe a ligação e parte não.</li>
-        <li><b>Ocupação na nota:</b> testar a chance de o quarto ficar vazio, ou só a temporada, em mais períodos.</li>
-        <li><b>Overbooking:</b> a soma das chances de cada noite diz quantos cancelamentos esperar e quanto vender a mais.</li>
-      </ul>
-    </div>
+  <h1>Toda semana, <em>ligar para as reservas de maior nota</em> e medir quanto a ligação evita</h1>
+  <div style="display:flex;align-items:baseline;gap:22px;margin-top:26px">
+    <div style="font-size:68px;font-weight:700;color:var(--destaque);line-height:1;white-space:nowrap"><span data-v="ret_alcancada"></span></div>
+    <div style="font-size:21px;line-height:1.4;color:var(--texto)">de receita perdida estavam nas reservas da lista em 2017, com <b><span data-v="ligacoes"></span> ligações</b>: <span data-v="L_nota"></span> do total, <b style="white-space:nowrap"><span data-v="ret_por_ligacao"></span> por ligação</b>.<br><span style="color:var(--cinza);font-size:17px">Só pela probabilidade, a mesma quantidade de ligações alcançaria <span data-v="L_prob"></span>.</span></div>
   </div>
-  <div class="fonte">Limitações: dois hotéis em Portugal, de 2015 a 2017, antes da pandemia. O modelo mostra associação, não causa. Capacidade e receita perdida são estimadas.</div>
-  <aside class="notes" data-who="__" data-time="1:45">A recomendação: toda semana, ordenar as reservas novas pela nota e ligar da maior para a menor, até onde a equipe der conta. A nota é calculada na ligação de confirmação. [clique] Quanto a ligação evita de verdade, só um teste mede. E há dois próximos passos que vêm da ocupação: colocar na nota a chance de o quarto ficar vazio, que deu indícios em 2017, e usar a soma das chances de cada noite para decidir o overbooking.</aside>
+  <div class="passos3" style="margin-top:30px">
+    <div><div class="n">1</div><b>Calcular a nota</b><p>Na ligação de confirmação, dias depois da reserva: probabilidade de cancelar × valor.</p></div>
+    <div><div class="n">2</div><b>Ligar da maior nota para a menor</b><p>Até onde a equipe der conta, para confirmar a viagem ou oferecer uma reserva com garantia.</p></div>
+    <div class="forte"><div class="n">3</div><b>Medir o efeito</b><p>Parte da lista recebe a ligação e parte não. Só assim se sabe quanto a ligação evita.</p></div>
+  </div>
+  <p class="texto" style="margin-top:22px;font-size:19px"><b>Próximo passo:</b> incluir na nota a probabilidade de o quarto ficar vazio.</p>
+  <div class="fonte">Lista pela nota com 10% das reservas de cada semana, jan–ago/2017. Estar na lista não garante que a ligação evite o cancelamento: a base não registra ligações. Limitações: dois hotéis em Portugal, de 2015 a 2017, antes da pandemia; o modelo mostra associação, não causa; a receita perdida é estimada.</div>
+  <aside class="notes" data-who="__" data-time="1:45">Em 2017, as 2.226 reservas da lista pela nota somavam 169 mil euros de receita perdida, 35,2% do total, ou 76 euros por ligação. Só pela probabilidade, as mesmas ligações chegariam a 16,1%. Isso é o que estava ao alcance da lista; quanto a ligação de fato evita ainda precisa ser medido. A recomendação tem três passos. Primeiro, calcular a nota de cada reserva na ligação de confirmação: a probabilidade de cancelar vezes o valor. Segundo, ligar da maior nota para a menor, até onde a equipe der conta, para confirmar a viagem ou oferecer uma reserva com garantia. Terceiro, medir: parte da lista recebe a ligação e parte não. A base não registra ligações, então só esse teste diz quanto a ligação evita e se ela se paga. O próximo passo é incluir na nota a probabilidade de o quarto ficar vazio, que deu indícios em 2017.</aside>
 </section>
 
 <!-- ANEXO 1 · FICHA TÉCNICA -->
 <section class="slide" id="anexo1" data-steps="0">
-  <div class="rotulo">Anexo técnico 1 de 3</div>
+  <div class="rotulo">Anexo técnico 1 de 4</div>
   <h1>Ficha técnica do modelo</h1>
   <div class="linha">
     <div class="col">
@@ -166,9 +153,32 @@ aside.notes { display: none; }
 </section>
 
 <!-- ANEXO 2 · MATRIZES DE CALOR -->
+<section class="slide" id="anexo-vaga" data-steps="0">
+  <div class="rotulo">Anexo técnico 2 de 4</div>
+  <h1>Retorno da lista e o quarto vazio na nota: <em>em 2017, incluir a vaga alcançou de <span data-v="vaga_ganho"></span> pontos a mais</em></h1>
+  <div class="linha" style="gap:44px">
+    <div class="col" style="flex:1.1">
+      <svg id="g-vaga" viewBox="0 0 620 300" width="100%"></svg>
+      <p style="font-size:15.5px;line-height:1.45;color:var(--texto);margin-top:8px"><b>Retorno da nota (probabilidade × valor) em 2017:</b> <span data-v="ligacoes"></span> ligações alcançam <span data-v="ret_alcancada"></span> de <span data-v="ret_total"></span>, ou <span data-v="ret_por_ligacao"></span> por ligação. A ligação compensa se custar menos que a parte que evita × <span data-v="ret_por_ligacao"></span>; quanto evita, a base não mostra.</p>
+    </div>
+    <div class="col" style="font-size:15.5px;line-height:1.45;color:var(--texto)">
+      <p><b style="color:var(--ink)">Como se calcula a probabilidade de o quarto ficar vazio (vaga)</b></p>
+      <p style="margin-top:8px"><b>1. O que aconteceu:</b> para cada reserva cancelada, a parte do valor que ficou em quarto vazio: 0 se tudo foi revendido, 1 se nada foi.</p>
+      <p style="margin-top:8px"><b>2. A previsão:</b> com o ano anterior, estimamos essa probabilidade para cada nova reserva, de três formas: pelo mês de chegada; pela ocupação já reservada para aquelas noites; e pela ocupação sem o mês.</p>
+      <p style="margin-top:8px"><b>3. Na nota:</b> probabilidade × valor × vaga prevista.</p>
+      <p style="margin-top:12px"><b style="color:var(--ink)">Por que ainda não está na recomendação</b></p>
+      <p style="margin-top:6px">• <b>Não ganhou com folga antes de 2017.</b> A regra, combinada antes do teste, era adotar só se ganhasse pelo menos 2 pontos em ago–dez 2015 e em ago–dez 2016. Nenhuma forma conseguiu nos dois.</p>
+      <p style="margin-top:6px">• <b>2017 não é prova independente.</b> A ideia surgiu depois de olharmos 2017.</p>
+      <p style="margin-top:6px">• <b>O máximo possível é 47,0%.</b> Mesmo sabendo de antemão quais quartos ficariam vazios, a lista não passaria disso.</p>
+    </div>
+  </div>
+  <div class="fonte">Chegadas de jan–ago/2017; listas com 10% das reservas novas de cada semana. Alcançar não é evitar: a base não registra ligações.</div>
+  <aside class="notes" data-who="__" data-time="0:00">Só se perguntarem.</aside>
+</section>
+
 <section class="slide" id="anexo-matrizes" data-steps="0">
-  <div class="rotulo">Anexo técnico 2 de 3</div>
-  <h1>A chance de cancelar cresce com a antecedência; <em>o quarto vazio depende do mês de chegada</em></h1>
+  <div class="rotulo">Anexo técnico 3 de 4</div>
+  <h1>A taxa de cancelamento cresce com a antecedência; <em>o quarto vazio depende do mês de chegada</em></h1>
   <svg id="g-matrizes" viewBox="0 0 1136 470" width="100%" style="margin-top:14px"></svg>
   <div class="fonte">Linha: mês em que a reserva foi feita. Coluna: mês de chegada (abaixo da diagonal, chegada no ano seguinte). Reservas sem depósito, chegadas de set/2015 a ago/2017, sem o City de set–dez/2015 e só até 11 meses de antecedência (receita perdida de 2,63 mi €). Nas matrizes 1 e 2, células com margem de erro acima de 7 pontos ficam em branco.</div>
   <aside class="notes" data-who="__" data-time="0:00">Só se perguntarem. Na primeira matriz, a cor cresce para a direita de cada linha: quanto mais longe a chegada, mais cancela, em qualquer temporada. Na segunda, a cor fica nas colunas da baixa temporada, nas pontas, e some na alta, no meio. A terceira junta tudo: o dinheiro está nas chegadas da baixa temporada, reservadas com poucos meses.</aside>
@@ -176,7 +186,7 @@ aside.notes { display: none; }
 
 <!-- ANEXO 3 · NOTAS TÉCNICAS DA BASE -->
 <section class="slide" id="anexo2" data-steps="0">
-  <div class="rotulo">Anexo técnico 3 de 3</div>
+  <div class="rotulo">Anexo técnico 4 de 4</div>
   <h1>Notas técnicas: o que a base não mostra e como tratamos</h1>
   <div class="notas2">
     <div><b>Reservas não reembolsáveis ficam fora.</b> São 14.587, com 99,4% canceladas; 93,6% vêm de agências e operadoras, 98% são linhas idênticas e a maioria vem em grupos de 10 ou mais, canceladas cerca de 102 dias antes. <span class="tag">hipótese</span> São blocos de quartos de agências, não hóspedes.</div>
@@ -186,7 +196,7 @@ aside.notes { display: none; }
     <div><b>Linhas idênticas.</b> Reservas iguais em tudo provavelmente são quartos de um mesmo grupo <span class="tag">hipótese</span>. Elas cancelam juntas, então as margens de erro reais são maiores que as calculadas.</div>
     <div><b>Momento da nota.</b> A nota usa o pedido especial, que talvez só seja registrado dias depois da reserva <span class="tag">hipótese</span>. Por isso a nota é calculada na ligação de confirmação, não no instante em que a reserva entra. O modelo foi treinado com todas as reservas, inclusive as que cancelam antes da ligação.</div>
     <div><b>Alcançar não é evitar.</b> A base não registra ligações. Medimos quanta receita perdida cai nas reservas da lista; quanto a ligação evita, só um teste mede.</div>
-    <div><b>Ocupação como indício.</b> A chance de o quarto ficar vazio foi vista depois de 2017 e não ganhou em todos os períodos de 2015–2016; fica como próximo passo.</div>
+    <div><b>Ocupação como indício.</b> A probabilidade de o quarto ficar vazio foi vista depois de 2017 e não ganhou em todos os períodos de 2015–2016; fica como próximo passo.</div>
     <div><b>Validação por sorteio.</b> Treino e validação foram sorteados dentro de 2015–2016; o teste é 2017, separado no tempo.</div>
     <div><b>Períodos diferentes.</b> Perda total e temporada (slides 1 e 2) usam set/2015–ago/2017, sem o City de set–dez/2015; as listas e o AUC, só 2017.</div>
   </div>
@@ -207,16 +217,27 @@ aside.notes { display: none; }
     {"grupo": "Demais meses", "meses": "mar–jun e set–out", "cancela": 0.286, "sem_reposicao": 0.202, "parte_perda": 0.436, "parte_reservas": 0.548},
     {"grupo": "Alta temporada", "meses": "jul–ago", "cancela": 0.334, "sem_reposicao": 0.08, "parte_perda": 0.132, "parte_reservas": 0.21}
   ],
+  "variaveis": {"media": 0.2274, "linhas": [
+    {"nome": "Origem da reserva", "cats": [["agência online", 0.374], ["grupos", 0.179], ["demais origens", 0.116]]},
+    {"nome": "Pedido especial", "cats": [["nenhum", 0.353], ["fez pedido", 0.118]]},
+    {"nome": "Antecedência", "cats": [["mais de 25 dias", 0.268], ["9 a 25 dias", 0.194], ["até 8 dias", 0.145]]}
+  ]},
   "A_p": 0.679, "A_V": 135, "A_nota": "91,6", "B_p": 0.291, "B_V": 1520, "B_nota": "441,6",
   "listas": [
     {"nome": "Pela nota (probabilidade × valor)", "v": 0.352, "destaque": true},
-    {"nome": "Só pelo valor", "v": 0.332},
-    {"nome": "Os mais arriscados", "v": 0.161, "contraste": true},
-    {"nome": "Regra de bolso", "v": 0.118},
+    {"nome": "Só pela probabilidade", "v": 0.161, "contraste": true},
     {"nome": "Ao acaso", "v": 0.092}
   ],
   "matrizes": {"cancela": [[0.113, 0.27, 0.308, 0.313, 0.298, 0.33, 0.316, 0.345, 0.323, 0.255, null, null], [null, 0.149, 0.268, 0.348, 0.328, 0.316, 0.352, 0.4, 0.261, 0.363, null, null], [null, null, 0.12, 0.294, 0.364, 0.372, 0.334, 0.412, 0.325, 0.44, null, null], [null, null, null, 0.156, 0.334, 0.415, 0.353, 0.369, 0.285, 0.442, 0.179, null], [null, null, null, null, 0.153, 0.327, 0.386, 0.408, 0.353, 0.398, null, null], [null, null, null, null, null, 0.153, 0.315, 0.397, 0.316, 0.483, null, null], [null, null, null, 0.463, 0.3, null, 0.172, 0.338, 0.336, 0.382, 0.393, 0.281], [null, null, null, null, null, null, null, 0.155, 0.27, 0.321, 0.403, 0.402], [null, null, 0.386, 0.516, 0.458, 0.395, null, null, 0.176, 0.291, 0.259, 0.353], [0.332, 0.431, 0.236, 0.383, 0.353, 0.22, 0.328, 0.375, null, 0.111, 0.268, 0.384], [0.373, 0.465, 0.221, 0.353, 0.297, 0.312, 0.399, 0.395, 0.224, null, 0.092, 0.26], [0.268, 0.356, 0.274, 0.293, 0.312, 0.245, 0.361, 0.456, 0.209, null, null, 0.128]], "vazio": [[0.944, 0.619, 0.389, 0.237, 0.177, 0.169, 0.076, 0.08, 0.102, null, null, null], [null, 0.593, 0.395, 0.246, 0.181, 0.167, 0.082, 0.069, null, null, null, null], [null, null, 0.4, 0.293, 0.174, 0.18, 0.092, 0.063, 0.097, 0.172, null, null], [null, null, null, 0.216, 0.185, 0.208, 0.087, 0.066, 0.114, 0.153, null, null], [null, null, null, null, 0.263, 0.237, 0.093, 0.075, 0.109, null, null, null], [null, null, null, null, null, 0.24, 0.09, 0.095, 0.099, 0.173, null, null], [null, null, null, null, 0.12, null, 0.088, 0.086, 0.1, 0.203, null, null], [0.907, null, null, null, 0.115, 0.109, 0.062, 0.14, 0.105, 0.202, null, null], [0.891, null, null, 0.172, 0.137, 0.131, 0.064, 0.043, 0.125, 0.157, 0.595, null], [null, null, null, 0.187, 0.139, 0.128, 0.073, 0.07, null, 0.234, 0.574, 0.602], [0.875, 0.513, null, 0.173, 0.12, 0.136, 0.069, 0.046, null, null, null, 0.653], [0.911, 0.568, 0.321, 0.187, 0.162, 0.145, 0.076, 0.093, null, null, null, null]], "perda_mil": [[101.5, 120.5, 72.6, 61.7, 31.6, 30.8, 23.4, 22.2, 8.6, 10.0, 1.1, 0.9], [1.9, 71.8, 82.5, 45.4, 32.9, 25.6, 25.1, 21.2, 3.3, 5.1, 4.0, 8.7], [2.1, 0.5, 33.4, 55.5, 28.3, 23.5, 21.5, 21.8, 5.5, 7.6, 4.8, 8.0], [6.5, 1.9, 2.5, 21.5, 40.4, 30.4, 14.8, 17.7, 6.2, 9.8, 4.9, 14.5], [6.4, 1.4, 1.6, 0.7, 24.2, 55.3, 18.4, 20.8, 7.5, 9.3, 2.9, 10.1], [4.6, 3.2, 1.9, 0.9, 1.5, 18.6, 17.7, 20.7, 7.0, 11.0, 7.0, 12.7], [4.5, 4.3, 2.3, 7.3, 4.5, 5.1, 9.0, 24.7, 11.3, 16.0, 13.3, 8.9], [22.1, 5.3, 6.3, 6.5, 3.6, 6.3, 3.0, 16.4, 12.3, 16.7, 21.0, 20.7], [27.0, 11.3, 15.6, 9.5, 6.9, 7.2, 3.8, 1.8, 8.2, 20.3, 45.8, 35.6], [22.1, 22.4, 14.3, 13.6, 13.5, 11.0, 6.4, 4.5, 0.5, 8.4, 61.4, 48.1], [64.5, 28.9, 12.2, 15.6, 7.1, 9.3, 5.5, 2.5, 1.4, 0.5, 30.2, 72.2], [106.0, 38.7, 19.3, 16.3, 11.9, 8.6, 8.0, 8.4, 1.8, 1.1, 1.0, 26.1]]},
-  "L_valor": 0.332, "ic_nota_valor": "−1,2 a 4,6", "vaga_ganho": "5,6 a 6,8",
+  "vaga_listas": [
+    {"nome": "× vaga pela ocupação já reservada", "v": 0.419, "destaque": true},
+    {"nome": "× vaga pela ocupação, sem o mês", "v": 0.417, "destaque": true},
+    {"nome": "× vaga pelo histórico do mês", "v": 0.407, "destaque": true},
+    {"nome": "Probabilidade × valor (a recomendação)", "v": 0.352, "ref": true},
+    {"nome": "Só pela probabilidade", "v": 0.161}
+  ],
+  "ret_alcancada": "169 mil €", "ret_total": "481 mil €", "ret_por_ligacao": "76 €",
+  "L_valor": 0.332, "L_nota": "35,2%", "L_prob": "16,1%", "ic_nota_valor": "−1,2 a 4,6", "vaga_ganho": "5,6 a 6,8",
   "auc_2017": "0,731", "auc_val": "0,737"
 }
 </script>
@@ -267,9 +288,45 @@ const RED = '#c8432b', TX = '#4a4a4a', CZ = '#8c8c8c';
   document.getElementById('g-temporada').innerHTML = s;
 }
 
+// 2b. variáveis: probabilidade da reserva média trocando uma característica por vez
+{
+  const V = D.variaveis, x0 = 330, W = 1850, X = p => x0 + p * W, top = 50, dy = 82;
+  let s = '';
+  const yF = top + V.linhas.length * dy - 30;
+  [0, 0.1, 0.2, 0.3, 0.4].forEach(t => { s += `<text x="${X(t)}" y="${yF + 26}" font-size="14" text-anchor="middle" fill="${CZ}">${pct(t)}</text>`; });
+  s += `<line x1="${X(V.media)}" x2="${X(V.media)}" y1="${top - 30}" y2="${yF}" stroke="${TX}" stroke-dasharray="4 4"/>`;
+  s += `<text x="${X(V.media)}" y="${top - 36}" font-size="15" text-anchor="middle" fill="${TX}">reserva média: ${pct1(V.media)}</text>`;
+  V.linhas.forEach((l, i) => {
+    const y = top + i * dy + 20, ps = l.cats.map(c => c[1]);
+    s += `<text x="0" y="${y + 6}" font-size="20" font-weight="700" fill="${TX}">${esc(l.nome)}</text>`;
+    s += `<line x1="${X(Math.min(...ps))}" x2="${X(Math.max(...ps))}" y1="${y}" y2="${y}" stroke="#d0d0d0" stroke-width="3"/>`;
+    l.cats.forEach(([n, p]) => {
+      const c = p > V.media ? RED : '#7a7a7a';
+      s += `<circle cx="${X(p)}" cy="${y}" r="9" fill="${c}"/>`;
+      s += `<text x="${X(p)}" y="${y - 16}" font-size="15" text-anchor="middle" fill="${c}">${esc(n)}</text>`;
+      s += `<text x="${X(p)}" y="${y + 30}" font-size="17" font-weight="700" text-anchor="middle" fill="${c}">${pct1(p)}</text>`;
+    });
+  });
+  document.getElementById('g-variaveis').innerHTML = s;
+}
+
+// 5. anexo: listas com a vaga × a recomendação (2017)
+{
+  const x0 = 330, wmax = 240, bh = 32, gap = 22;
+  let s = `<text x="${x0}" y="14" font-size="14" fill="${CZ}">receita perdida alcançada em 2017</text>`;
+  D.vaga_listas.forEach((l, i) => {
+    const y = 30 + i * (bh + gap), w = l.v / 0.5 * wmax;
+    const c = l.destaque ? RED : l.ref ? TX : '#cfcfcf';
+    s += `<text x="${x0 - 12}" y="${y + 21}" font-size="15" text-anchor="end" font-weight="${l.ref ? 700 : 400}" fill="${l.destaque ? RED : TX}">${esc(l.nome)}</text>`;
+    s += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" fill="${l.destaque ? RED : l.ref ? '#7a7a7a' : '#dcdcdc'}"/>`;
+    s += `<text x="${x0 + w + 8}" y="${y + 22}" font-size="17" font-weight="700" fill="${l.destaque ? RED : TX}">${pct1(l.v)}</text>`;
+  });
+  document.getElementById('g-vaga').innerHTML = s;
+}
+
 // 3. listas: destaque na nota, contraste nos mais arriscados, resto em cinza
 {
-  const x0 = 250, wmax = 330, bh = 38, gap = 24;
+  const x0 = 300, wmax = 300, bh = 38, gap = 24;
   let s = '';
   D.listas.forEach((l, i) => {
     const y = 10 + i * (bh + gap), w = l.v / 0.4 * wmax;
@@ -278,16 +335,16 @@ const RED = '#c8432b', TX = '#4a4a4a', CZ = '#8c8c8c';
     s += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" fill="${c}"/>`;
     s += `<text x="${x0 + w + 10}" y="${y + 26}" font-size="${l.destaque ? 22 : 19}" font-weight="${l.destaque || l.contraste ? 700 : 400}" fill="${l.destaque ? RED : TX}">${pct1(l.v)}</text>`;
   });
-  s += `<text x="0" y="345" font-size="15" fill="${CZ}">Os mais arriscados vão atrás das reservas da alta temporada, que o hotel revende.</text>`;
+  s += `<text x="0" y="230" font-size="15" fill="${CZ}">Parte da receita perdida de 2017 que estava nas reservas de cada lista.</text>`;
   document.getElementById('g-listas').innerHTML = s;
 }
 
 // anexo: matrizes de calor com as temporadas separadas
 {
   const MS = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-  const P = [['cancela', '1. Chance de cancelar', v => Math.round(v * 100)],
+  const P = [['cancela', '1. Taxa de cancelamento (%)', v => Math.round(v * 100)],
              ['vazio', '2. Do cancelado, fica vazio (%)', v => Math.round(v * 100)],
-             ['perda_mil', '3. Perda possível (mil €)', v => Math.round(v)]];
+             ['perda_mil', '3. Receita perdida (mil €)', v => Math.round(v)]];
   const cs = 26, pw = 12 * cs, gx = 70, x0s = [56, 56 + pw + gx, 56 + 2 * (pw + gx)], y0 = 64;
   const mix = t => { const a = [244, 244, 244], b = [200, 67, 43]; return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * t)).join(',')})`; };
   const faixas = [[0, 2, 'baixa', RED], [2, 6, 'demais', CZ], [6, 8, 'alta', TX], [8, 10, 'demais', CZ], [10, 12, 'baixa', RED]];
