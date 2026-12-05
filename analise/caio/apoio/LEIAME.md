@@ -1,6 +1,6 @@
 # Scripts de apoio (não commitar sem combinar)
 
-Rodar sempre a partir de `.wt/`, com `../.venv/Scripts/python`.
+Rodar sempre a partir da raiz do repositório, com `.venv/Scripts/python`.
 
 | Arquivo | O que faz |
 |---|---|
@@ -9,5 +9,7 @@ Rodar sempre a partir de `.wt/`, com `../.venv/Scripts/python`.
 | `nb11.py` + `leitura11.md` | Monta `11_parcelas_por_reserva.ipynb` (passar `leitura11.md` como argumento). |
 | `shots.py` | Captura cada slide do HTML em 1280×720 com o Edge headless: `python analise/caio/apoio/shots.py analise/caio/rascunho_apresentacao.html`. Gera `sl1..6.png` e `slides.png` em `apoio/`. Apague os `sl*.png` antes de rodar de novo. |
 | `chk15.py`, `imp15.py` | Checagens avulsas do City 2015 (os números oficiais estão no nb12). |
-| `nr.py` | Perfil das reservas não reembolsáveis (base da nota técnica). Os números ainda não estão em notebook. |
+| `temporada_base_slide1.py` | Acrescenta ao nb12 a temporada na base do slide 1 (sem o City set–dez 2015) e roda o notebook. Usado no slide 2. |
+| `nb13.py` | Monta e executa do zero `analise/caio/13_reservas_nao_reembolsaveis.ipynb` (perfil das reservas não reembolsáveis, base da nota técnica do anexo). |
+| `nr.py` | Rascunho inicial do perfil das não reembolsáveis (substituído pelo nb13). |
 | `safra.py` | Rascunho inicial das safras (substituído pelo nb12). |
