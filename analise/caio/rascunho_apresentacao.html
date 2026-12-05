@@ -94,7 +94,7 @@ aside.notes { display: none; }
       </div>
     </div>
   </div>
-  <div class="fonte">Reservas sem depósito, chegadas de set/2015 a ago/2017. As reservas A e B são reais, de 2017.</div>
+  <div class="fonte">Reservas sem depósito, chegadas de set/2015 a ago/2017, sem o City Hotel de set–dez/2015 (mesma base do slide 1). As reservas A e B são reais, de 2017.</div>
   <aside class="notes" data-who="__" data-time="2:15">Olhem as duas temporadas. Na alta, julho e agosto, um em cada três quartos é cancelado, mas o hotel revende quase todos: só 8% da diária fica perdida. Na baixa, de novembro a fevereiro, cancela-se menos, mas dois terços ficam vazios. Por isso a baixa temporada, com um quarto das reservas, concentra quase metade da perda. Ou seja: quem mais cancela não é onde está o dinheiro. [clique] Para cada reserva, estimamos a probabilidade de ela ser cancelada, com o que o hotel sabe dela. Em que momento fazer isso, logo que a reserva entra ou na ligação de confirmação, ainda está em aberto. Depois, ponderamos pelo valor: probabilidade vezes valor dá a nota da reserva. [clique] Duas reservas reais de 2017: a A tem 68% de probabilidade de cancelar, mas vale 135 euros e é de julho. A B tem 29%, mas são 1.520 euros. A nota de B é quase cinco vezes a de A.</aside>
 </section>
 
@@ -184,7 +184,7 @@ aside.notes { display: none; }
     <div><b>Alcançar não é evitar.</b> A base não registra ligações. Medimos quanta perda cai nas reservas da lista; quanto a ligação evita, só um teste mede.</div>
     <div><b>Ocupação como indício.</b> A chance de o quarto ficar vazio foi vista depois de 2017 e não ganhou em todos os períodos de 2015–2016; fica como próximo passo.</div>
     <div><b>Validação por sorteio.</b> Treino e validação foram sorteados dentro de 2015–2016; o teste é 2017, separado no tempo.</div>
-    <div><b>Períodos diferentes.</b> Temporada e perda total usam set/2015–ago/2017; as listas e o AUC, só 2017.</div>
+    <div><b>Períodos diferentes.</b> Perda total e temporada (slides 1 e 2) usam set/2015–ago/2017, sem o City de set–dez/2015; as listas e o AUC, só 2017.</div>
   </div>
   <aside class="notes" data-who="__" data-time="0:00">Só se perguntarem.</aside>
 </section>
@@ -198,9 +198,9 @@ aside.notes { display: none; }
   "vazia_txt": "2,7 milhões de euros",
   "ligacoes": "2.226",
   "temporada": [
-    {"grupo": "Baixa temporada", "meses": "nov–fev", "cancela": 0.248, "sem_reposicao": 0.671, "parte_perda": 0.438, "parte_reservas": 0.253, "foco": true},
-    {"grupo": "Demais meses", "meses": "mar–jun e set–out", "cancela": 0.279, "sem_reposicao": 0.218, "parte_perda": 0.444, "parte_reservas": 0.555},
-    {"grupo": "Alta temporada", "meses": "jul–ago", "cancela": 0.335, "sem_reposicao": 0.080, "parte_perda": 0.118, "parte_reservas": 0.191}
+    {"grupo": "Baixa temporada", "meses": "nov–fev", "cancela": 0.254, "sem_reposicao": 0.658, "parte_perda": 0.432, "parte_reservas": 0.243, "foco": true},
+    {"grupo": "Demais meses", "meses": "mar–jun e set–out", "cancela": 0.286, "sem_reposicao": 0.202, "parte_perda": 0.436, "parte_reservas": 0.548},
+    {"grupo": "Alta temporada", "meses": "jul–ago", "cancela": 0.334, "sem_reposicao": 0.08, "parte_perda": 0.132, "parte_reservas": 0.21}
   ],
   "A_p": 0.679, "A_V": 135, "A_nota": "91,6", "B_p": 0.291, "B_V": 1520, "B_nota": "441,6",
   "listas": [
