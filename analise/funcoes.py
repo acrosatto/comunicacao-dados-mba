@@ -546,7 +546,7 @@ def montar_variaveis(base):
     Retorna
     -------
     DataFrame com o mesmo índice da base: is_canceled, arrival_date_year, as
-    variáveis de SITUACAO_VARIAVEIS e três formas testadas no 05_modelo, seção 4:
+    variáveis de SITUACAO_VARIAVEIS e três formas testadas no 05_modelo, seção 3:
     temporada_alta (julho e agosto × resto do ano), segmento3 (agência online, grupos e
     demais) e online_ate8 (agência online com até 8 dias de antecedência, a interação
     entre o segmento e a antecedência).
@@ -587,7 +587,7 @@ def montar_variaveis(base):
         'temporada': niveis(temporada, ['resto do ano', 'alta']),
         'tipo_cliente': niveis(np.where(base['customer_type'] == 'Group', 'cliente de grupo', 'demais'),
                                ['demais', 'cliente de grupo']),
-        # formas testadas no 05_modelo, seção 4
+        # formas testadas no 05_modelo, seção 3
         'temporada_alta': niveis(np.where(mes.isin(['July', 'August']), 'alta', 'resto do ano'),
                                  ['resto do ano', 'alta']),
         'segmento3': niveis(base['market_segment'].map({'Online TA': 'agência online', 'Groups': 'grupos'})
@@ -693,9 +693,10 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled', vali
     pela log-loss na validação.
 
     Cada opção vira uma regressão logística só com aquela variável, em faixas. O AIC
-    mede o ajuste e pune cada coeficiente a mais: quanto menor, melhor. Uma diferença
-    de AIC abaixo de uns 2 pontos não distingue duas opções. O BIC pune cada coeficiente
-    com mais força (cresce com o tamanho da base) e favorece opções mais simples.
+    mede o ajuste e pune cada coeficiente a mais: quanto menor, melhor. A escolha segue
+    `regra_aic`: até LIMITE_AIC pontos da melhor é empate, e fica a mais simples. O BIC
+    pune cada coeficiente com mais força (cresce com o tamanho da base) e aparece só
+    como referência.
 
     Com `validacao`, cada opção é ajustada em `base` (o treino) e medida na validação,
     pela regra de `tabela_validacao` (log-loss, empate por LIMITE_EMPATE erros padrão, fica a
@@ -720,9 +721,9 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled', vali
 
     Retorna
     -------
-    Sem `validacao`: DataFrame ordenado pelo AIC, com o número de faixas, n_coeficientes, AIC e BIC (e a
-    diferença de cada um para a melhor opção), menor_faixa (parcela da base na menor faixa) e a taxa de
-    cada faixa, em ordem.
+    Sem `validacao`: DataFrame ordenado pelo AIC, com o número de faixas, n_coeficientes, AIC, dif_AIC,
+    situacao e escolha (regra_aic), BIC e dif_BIC, menor_faixa (parcela da base na menor faixa) e a taxa
+    de cada faixa, em ordem.
     Com `validacao`: a tabela de `tabela_validacao` (ordenada pela log-loss na validação), mais o BIC no
     treino, o número de faixas, menor_faixa e a taxa de cada faixa no treino.
     """
@@ -765,18 +766,56 @@ def comparar_cortes(base, variavel, opcoes, formulas=None, y='is_canceled', vali
         linhas.append({'opcao': nome, 'faixas': len(limites) - 1, 'n_coeficientes': n_coef, 'AIC': aic, 'BIC': bic,
                        'menor_faixa': grupos.size().min() / len(base),
                        'taxa_por_faixa': ' / '.join(f'{t:.1%}'.replace('.', ',') for t in grupos.mean())})
-    tabela = pd.DataFrame(linhas).sort_values('AIC')
-    tabela.insert(4, 'dif_AIC', tabela['AIC'] - tabela['AIC'].min())
-    tabela.insert(6, 'dif_BIC', tabela['BIC'] - tabela['BIC'].min())
-    return tabela.set_index('opcao').round({'AIC': 1, 'dif_AIC': 1, 'BIC': 1, 'dif_BIC': 1})
+    tabela = pd.DataFrame(linhas).set_index('opcao').sort_values('AIC')
+    tabela.insert(3, 'dif_AIC', tabela['AIC'] - tabela['AIC'].min())
+    situacao, escolha = regra_aic(tabela)
+    tabela.insert(4, 'situacao', situacao)
+    tabela.insert(5, 'escolha', escolha)
+    tabela.insert(7, 'dif_BIC', tabela['BIC'] - tabela['BIC'].min())
+    return tabela.round({'AIC': 1, 'dif_AIC': 1, 'BIC': 1, 'dif_BIC': 1})
+
+
+# -----------------------------------------------------------------------------
+# Escolha pelo AIC
+# -----------------------------------------------------------------------------
+# Regra das escolhas da regressão (forma de uma variável, qual de um par fica, stepwise):
+# cada opção é ajustada no treino, e a melhor é a de menor AIC. Uma opção a até
+# LIMITE_AIC pontos da melhor empata com ela; entre as que empatam, fica a mais simples
+# (menos coeficientes) e, entre as igualmente simples, a de menor AIC.
+LIMITE_AIC = 2
+
+
+def regra_aic(tabela, limite=LIMITE_AIC):
+    """Aplica a regra do AIC a uma tabela de opções.
+
+    Parâmetros
+    ----------
+    tabela : DataFrame
+        Uma linha por opção, com as colunas n_coeficientes e AIC.
+    limite : float
+        Diferença de AIC até a qual duas opções empatam.
+
+    Retorna
+    -------
+    situacao : array
+        'melhor' (menor AIC), 'empata' (até `limite` pontos acima) ou 'perde'.
+    escolha : array
+        'sim' na opção escolhida: a de menos coeficientes entre a melhor e as que
+        empatam com ela.
+    """
+    dif = tabela['AIC'] - tabela['AIC'].min()
+    situacao = np.where(dif == 0, 'melhor', np.where(dif <= limite, 'empata', 'perde'))
+    ficam = tabela.assign(_dif=dif)[dif <= limite].sort_values(['n_coeficientes', '_dif'], kind='stable')
+    escolha = np.where(tabela.index == ficam.index[0], 'sim', '')
+    return situacao, escolha
 
 
 # -----------------------------------------------------------------------------
 # Escolha na validação
 # -----------------------------------------------------------------------------
-# Regra única para escolher entre opções (faixas, variáveis, modelos): cada opção é
-# ajustada no treino e medida na validação pela log-loss. A melhor é a de menor
-# log-loss. Uma opção empata com a melhor quando a diferença entre as duas é de até
+# Regra do 02_variaveis (faixas e forma de cada variável sozinha): cada opção é
+# ajustada no treino e medida na validação pela log-loss. As escolhas do modelo de
+# regressão (03 e 05) usam o AIC (regra_aic). A melhor é a de menor log-loss. Uma opção empata com a melhor quando a diferença entre as duas é de até
 # LIMITE_EMPATE erros padrão (com a reserva como unidade); entre as que empatam, fica a
 # mais simples (menos coeficientes). É a regra de 1 erro padrão, usada para escolher o
 # tamanho de árvores de decisão (Breiman e outros, 1984).
@@ -1013,7 +1052,7 @@ def ajustar_logistica(formula, base):
 
 
 def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, grupo='reserva',
-             limite=LIMITE_EMPATE):
+             limite=LIMITE_EMPATE, margem=0):
     """Seleção stepwise (nos dois sentidos) de variáveis para a regressão logística.
 
     Com `validacao`, o critério passa a ser a log-loss na validação, com a regra de
@@ -1046,6 +1085,11 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, 
         Coluna com o número da reserva (só com `validacao`).
     limite : float
         Erros padrão da regra de empate (só com `validacao`).
+    margem : float
+        Só sem `validacao`: uma variável entra se o critério cair mais que `margem`
+        pontos e sai se tirá-la não piorar o critério em mais que `margem` pontos
+        (empate: fica o modelo mais simples). Com 0, entra qualquer queda e sai quem,
+        ao sair, reduz o critério. Para a regra do AIC do projeto, margem=LIMITE_AIC.
 
     Retorna
     -------
@@ -1094,7 +1138,7 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, 
             break
         v, novo = min(opcoes.items(), key=lambda par: par[1])
         ep = erro_padrao(atuais + [v], atuais)
-        if (atual - novo <= limite * ep) if usa_validacao else (novo >= atual):
+        if (atual - novo <= limite * ep) if usa_validacao else (atual - novo <= margem if margem else novo >= atual):
             break
         registrar('entra', v, novo, ep)
         atuais, atual = atuais + [v], novo
@@ -1107,7 +1151,7 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, 
             v, novo = min(saidas.items(), key=lambda par: par[1])
             sem_v = [a for a in atuais if a != v]
             ep = erro_padrao(sem_v, atuais)
-            if (novo - atual > limite * ep) if usa_validacao else (novo >= atual):
+            if (novo - atual > limite * ep) if usa_validacao else (novo - atual > margem if margem else novo >= atual):
                 break
             registrar('sai', v, novo, ep)
             atuais, atual = sem_v, novo
@@ -1117,7 +1161,7 @@ def stepwise(base, candidatas, y='is_canceled', criterio='bic', validacao=None, 
 
 
 def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', periodo='arrival_date_year',
-                        alfa=None, validacao=None, grupo='reserva'):
+                        alfa=None, validacao=None, grupo='reserva', margem=0):
     """Stepwise repetido até todos os sinais valerem nos períodos.
 
     Roda o `stepwise`; se algum coeficiente do modelo escolhido inverte entre os
@@ -1127,7 +1171,7 @@ def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', perio
 
     Parâmetros
     ----------
-    validacao, grupo
+    validacao, grupo, margem
         Como no `stepwise`: com `validacao`, o critério é a log-loss na validação.
     alfa : float ou None
         None: inverte quem tem sinais diferentes nos períodos, qualquer que seja o
@@ -1148,7 +1192,8 @@ def stepwise_com_sinais(base, candidatas, y='is_canceled', criterio='bic', perio
     candidatas = list(candidatas)
     rodadas = []
     while True:
-        finais, historico = stepwise(base, candidatas, y=y, criterio=criterio, validacao=validacao, grupo=grupo)
+        finais, historico = stepwise(base, candidatas, y=y, criterio=criterio, validacao=validacao, grupo=grupo,
+                                     margem=margem)
         sinais = coeficientes_por_periodo(base, f"{y} ~ {' + '.join(finais)}", finais, periodo=periodo)
         invertem = sinais[sinais['mesmo_sinal'] == 'não']
         if alfa is not None:
@@ -1360,16 +1405,25 @@ def grafico_faixas(tabela, media, rotulo_corte, titulo='', subtitulo=''):
     ax.axhline(media, color=CORES['referencia'], linestyle='--', linewidth=1)
     ax.annotate(f'média: {media:.1%}'.replace('.', ','), xy=(1, media), xycoords=('axes fraction', 'data'),
                 xytext=(-4, 4), textcoords='offset points', ha='right', va='bottom', fontsize=9, color='#333333')
-    for x, taxa in zip(centro, t['taxa']):
-        ax.annotate(f'{taxa:.1%}'.replace('.', ','), xy=(x, taxa), xytext=(0, 3), textcoords='offset points',
-                    ha='center', va='bottom', fontsize=9, color='#333333')
+    # barras com menos de 4% das reservas: nome e taxa vão juntos numa nota acima, ligada à barra
+    estreita = t['parcela'] < 0.04
+    for x, taxa, nome, empate, fina in zip(centro, t['taxa'], t['faixa'], t['empate'], estreita):
+        valor = f'{taxa:.1%}'.replace('.', ',')
+        if fina:
+            nota = nome + (' (empatadas)' if empate else '') + f': {valor}'
+            ax.annotate(nota, xy=(x, taxa), xytext=(x + 0.05, taxa + t['taxa'].max() * 0.1), textcoords='data',
+                        ha='left', va='bottom', fontsize=9, color='#333333',
+                        arrowprops={'arrowstyle': '-', 'color': '#999999', 'linewidth': 0.8})
+        else:
+            ax.annotate(valor, xy=(x, taxa), xytext=(0, 3), textcoords='offset points',
+                        ha='center', va='bottom', fontsize=9, color='#333333')
     ax.axvline(corte, color='#333333', linestyle=':', linewidth=1)
     ax.annotate(rotulo_corte, xy=(corte, 0.97), xycoords=('data', 'axes fraction'), xytext=(8, 0),
                 textcoords='offset points', ha='left', va='top', fontsize=9, color='#333333')
-    # nomes das faixas: quebra de linha nas barras estreitas; as empatadas levam a marca
-    rotulos = [nome.replace('exatamente ', 'exatamente\n') + '\n(empatadas)' if empate
+    # nomes das faixas: quebra de linha nas barras estreitas; as muito estreitas ficam só na nota
+    rotulos = ['' if fina
                else nome.replace(' a ', ' a\n').replace(' ou ', ' ou\n') if parcela < 0.1 else nome
-               for nome, empate, parcela in zip(t['faixa'], t['empate'], t['parcela'])]
+               for nome, parcela, fina in zip(t['faixa'], t['parcela'], estreita)]
     ax.set_xticks(centro, rotulos, fontsize=9)
     ax.tick_params(axis='x', length=0)
     ax.set_xlim(0, 1)
@@ -1454,7 +1508,8 @@ def hosmer_lemeshow(y, prob, n_grupos=10, fora_da_amostra=False):
 
 
 def comparar_modelos(base, formulas, base_comparacao=None):
-    """Compara modelos ajustados nos mesmos dados pelo AIC e pelo BIC (quanto menor, melhor).
+    """Compara modelos ajustados nos mesmos dados pelo AIC, com o BIC como referência
+    (quanto menor, melhor). A escolha segue `regra_aic`.
 
     Parâmetros
     ----------
@@ -1467,17 +1522,19 @@ def comparar_modelos(base, formulas, base_comparacao=None):
 
     Retorna
     -------
-    DataFrame ordenado pelo BIC, com n_coeficientes, AIC, BIC e as diferenças para o
-    melhor modelo (dif_AIC, dif_BIC) e, se pedido, para o modelo de comparação.
+    DataFrame ordenado pelo AIC, com n_coeficientes, AIC, a diferença para o melhor
+    (dif_AIC), situacao e escolha (regra_aic), BIC e dif_BIC (só como referência) e, se
+    pedido, as diferenças para o modelo de comparação.
     """
     linhas = []
     for nome, formula in formulas.items():
         m = ajustar_logistica(formula, base)
         linhas.append({'modelo': nome, 'n_coeficientes': int(m.df_model), 'AIC': m.aic, 'BIC': m.bic_projeto})
-    tabela = pd.DataFrame(linhas).set_index('modelo').sort_values('BIC')
+    tabela = pd.DataFrame(linhas).set_index('modelo').sort_values('AIC')
     tabela['dif_AIC'] = tabela['AIC'] - tabela['AIC'].min()
+    tabela['situacao'], tabela['escolha'] = regra_aic(tabela)
     tabela['dif_BIC'] = tabela['BIC'] - tabela['BIC'].min()
-    colunas = ['n_coeficientes', 'AIC', 'dif_AIC', 'BIC', 'dif_BIC']
+    colunas = ['n_coeficientes', 'AIC', 'dif_AIC', 'situacao', 'escolha', 'BIC', 'dif_BIC']
     if base_comparacao is not None:
         tabela['AIC_vs_base'] = tabela['AIC'] - tabela.loc[base_comparacao, 'AIC']
         tabela['BIC_vs_base'] = tabela['BIC'] - tabela.loc[base_comparacao, 'BIC']
