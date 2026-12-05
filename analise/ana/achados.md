@@ -173,8 +173,14 @@ Uma história em quatro slides: a situação, a virada, a prova e a decisão. A 
 
 ## Perguntas ao grupo
 
-1. **Qual recomendação vai para os slides?**
+1. **Qual regressão vai para a apresentação?** Cada um resume a sua: variáveis, como escolheu, se 2017 entrou em alguma escolha e o resultado em 2017. Os números de 2017 só se comparam com o mesmo escopo e a mesma medida. A proposta é combinar a regra antes de comparar:
+   - **eliminatório:** segue as regras do CLAUDE.md (sem vazamento, escopo combinado, 2017 fora das escolhas);
+   - **desempenho em 2017, com a mesma medida:** só conta uma diferença maior que a margem combinada antes;
+   - **no empate:** fica a que conta melhor a história (menos variáveis, efeitos fáceis de explicar, recomendação clara).
+
+   Esta regressão, em 2017: AUC de 0,7308; com 10% e 20% das ligações, encontra 20,2% e 38,6% dos cancelamentos; prevê 29,4%, contra 31,9% reais (07, seção 2).
+2. **Qual critério da lista vai para os slides?**
    - **Risco × valor (a proposta):** foi escolhida antes de 2017 e ficou muito à frente da lista dos mais arriscados nos três períodos (50,1% contra 25,7%, 44,9% contra 22,2% e 35,2% contra 16,1%). A vaga entra no slide 4 como próximo capítulo.
    - **Risco × valor × vaga pela ocupação já reservada, sem o mês:** é a vaga mais forte (nunca perde e ganha 6,55 pontos em 2017), mas seria escolhida depois de ver 2017. O piloto passaria a ser o único teste.
-2. **A validação sorteada.** Dentro de 2015 e 2016, as reservas foram sorteadas em treino e validação (ver "Treino, validação e teste"). O CLAUDE.md diz "não use divisão aleatória". O teste continua temporal (2017), e os dois períodos de comparação do 06 também. Fica assim, registrado no anexo 1, ou alguém vê problema?
-3. **Quem fala em cada slide?**
+3. **A validação sorteada.** Dentro de 2015 e 2016, as reservas foram sorteadas em treino e validação (ver "Treino, validação e teste"). O CLAUDE.md diz "não use divisão aleatória". O teste continua temporal (2017), e os dois períodos de comparação do 06 também. 
+4. **O que entra dos outros trabalhos e quem fala em cada slide?** Mesmo com uma regressão só, a apresentação pode usar partes das outras análises.
