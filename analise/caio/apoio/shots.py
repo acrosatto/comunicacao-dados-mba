@@ -1,6 +1,8 @@
 import subprocess, pathlib, sys
 from PIL import Image
-S = pathlib.Path(__file__).parent
+import tempfile
+S = pathlib.Path(tempfile.gettempdir()) / 'capturas_slides'  # fora do repositório: perfis do Edge e imagens
+S.mkdir(exist_ok=True)
 src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8').replace('.passo { opacity: 0;', '.passo { opacity: 1;')
 ims = []
 for k in range(1, 8):
@@ -13,4 +15,4 @@ for k in range(1, 8):
     ims.append(Image.open(out))
 w = Image.new('RGB', (2560, 2880), 'gray')
 for k, im in enumerate(ims): w.paste(im, ((k % 2) * 1280, (k // 2) * 720))
-w.save(S / 'slides.png')
+w.save(S / 'slides.png'); print('capturas em', S)

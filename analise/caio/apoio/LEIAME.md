@@ -7,7 +7,7 @@ Rodar sempre a partir da raiz do repositório, com `.venv/Scripts/python`.
 | `nb12f.py` | Monta e executa do zero `analise/caio/12_safras_de_reserva.ipynb` (matrizes, temporada, tamanho do problema, checagem do City 2015). Salva as figuras em `apoio/` (`safras.png`, `temporada.png`). |
 | `leit12.py` + `leit12b.py` | Reescreve a célula final de leitura do nb12. Rodar `leit12b.py` depois do `nb12f.py` (ele chama o `leit12.py` e acrescenta temporada, tamanho do problema e a premissa do City 2015). |
 | `nb11.py` + `leitura11.md` | Monta `11_parcelas_por_reserva.ipynb` (passar `leitura11.md` como argumento). |
-| `shots.py` | Captura cada slide do HTML em 1280×720 com o Edge headless: `python analise/caio/apoio/shots.py analise/caio/rascunho_apresentacao.html`. Gera `sl1..6.png` e `slides.png` em `apoio/`. Apague os `sl*.png` antes de rodar de novo. |
+| `shots.py` | Captura cada slide do HTML em 1280×720 com o Edge headless: `python analise/caio/apoio/shots.py analise/caio/rascunho_apresentacao.html`. Grava as imagens e os perfis do Edge numa pasta temporária fora do repositório (o caminho aparece no fim). Apague os `sl*.png` dessa pasta antes de rodar de novo. |
 | `chk15.py`, `imp15.py` | Checagens avulsas do City 2015 (os números oficiais estão no nb12). |
 | `temporada_base_slide1.py` | Acrescenta ao nb12 a temporada na base do slide 1 (sem o City set–dez 2015) e roda o notebook. Usado no slide 2. |
 | `nb13.py` | Monta e executa do zero `analise/caio/13_reservas_nao_reembolsaveis.ipynb` (perfil das reservas não reembolsáveis, base da nota técnica do anexo). |
