@@ -83,12 +83,12 @@ O mais provável é que sejam blocos de quartos que agências seguram e devolvem
 
 ## 7. O rascunho dos slides
 
-Segue a proposta de 4 slides da Ana, no estilo de storytelling com dados: fundo branco, cinza para o contexto, vermelho só na mensagem e títulos que dizem a conclusão.
+O rascunho ainda está sendo ajustado. Segue a proposta de 4 slides da Ana, no estilo de storytelling com dados: fundo branco, cinza para o contexto, vermelho só na mensagem e títulos que dizem a conclusão.
 
 | Slide | Mensagem |
 | --- | --- |
-| 1. Contexto e decisão | Em dois anos, os cancelamentos deixaram cerca de 2,7 milhões de euros em quartos vazios. Queremos pôr a equipe para ligar; onde focar? |
-| 2. Como a análise funciona | Na alta temporada o hotel revende o quarto; na baixa, ele fica vazio. Estimamos a probabilidade de cada reserva cancelar e ponderamos pelo valor (exemplo com as reservas A e B da Ana). |
+| 1. Contexto e decisão | Quartos vazios custaram cerca de 2,7 milhões de euros em receita perdida; a baixa temporada tem 24% das reservas e 43% dessa receita. Na alta o hotel revende o quarto; na baixa, ele fica vazio. Queremos pôr a equipe para ligar; onde focar? |
+| 2. Como a análise funciona | Estimamos a probabilidade de cada reserva cancelar e ponderamos pelo valor: uma reserva menos arriscada pode valer mais a ligação (reservas A e B da Ana). |
 | 3. Evidências | Com as mesmas ligações, a lista pela nota alcança 35,2% da perda possível de 2017, contra 16,1% da lista dos mais arriscados. A vaga aparece como indício. |
 | 4. Recomendação | Toda semana, ligar da maior nota para a menor e medir quanto cada ligação salva. Próximos passos: medir o efeito, ocupação na nota, overbooking. |
 | Anexo 1 | Ficha técnica do modelo da Ana. |
