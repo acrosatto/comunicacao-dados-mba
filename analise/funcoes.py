@@ -2087,13 +2087,27 @@ def capacidade(noites, inicio, fim):
     return no_periodo.groupby(level='hotel').max()
 
 
-def perda_possivel(noites, cap, inicio, fim):
-    """Perda possível de cada reserva cancelada sem depósito, pelo rateio por noite.
+def perda_possivel(noites, cap, inicio, fim, regra='rateio', data_cancelamento=None):
+    """Perda possível de cada reserva cancelada sem depósito, por noite.
 
     Em cada hotel e noite entre inicio e fim: vagos = capacidade − ocupados (mínimo zero) e
     k = canceladas sem depósito que cobriam a noite. Se todas tivessem vindo, só caberiam
-    `vagos`; cada cancelada leva a fração f = mínimo(k, vagos) ÷ k da sua diária. A perda da
-    reserva é a soma de diária × f nas suas noites do período.
+    `vagos`. A base não diz quais canceladas ocupariam os vagos; `regra` diz como dividir:
+
+    - 'rateio' (padrão): cada cancelada leva a fração f = mínimo(k, vagos) ÷ k da sua diária;
+    - 'ultimas': os vagos ficam com as canceladas que cancelaram por último (f = 1 para elas,
+      0 para as outras): quem cancela tarde deixa menos tempo para revender o quarto. Empates
+      na data dividem a parte proporcional. Pede `data_cancelamento`;
+    - 'marginal': cada cancelada sozinha: f = 1 se a noite teve pelo menos um vago. Conta o
+      mesmo vago para várias canceladas e por isso é um limite superior.
+
+    A perda da reserva é a soma de diária × f nas suas noites do período.
+
+    Parâmetros
+    ----------
+    data_cancelamento : Series, opcional
+        Data do cancelamento de cada reserva, indexada pela linha da base
+        (reservation_status_date das canceladas). Só para regra='ultimas'.
 
     Retorna
     -------
@@ -2102,12 +2116,28 @@ def perda_possivel(noites, cap, inicio, fim):
     """
     no_periodo = noites['noite'].between(inicio, fim)
     oc = ocupacao_por_noite(noites[no_periodo])
-    canc = noites[no_periodo & noites['sem_deposito'] & (noites['is_canceled'] == 1)]
-    chave = pd.MultiIndex.from_frame(canc[['hotel', 'noite']])
+    canc = noites[no_periodo & noites['sem_deposito'] & (noites['is_canceled'] == 1)].copy()
     k = canc.groupby(['hotel', 'noite']).size()
-    vagos = (k.index.get_level_values('hotel').map(cap).to_numpy() - oc.reindex(k.index, fill_value=0).to_numpy()).clip(min=0)
-    f = pd.Series(np.minimum(k.to_numpy(), vagos) / k.to_numpy(), index=k.index)
-    perda = pd.Series(canc['adr'].to_numpy() * f.reindex(chave).to_numpy(), index=canc['linha'].to_numpy())
+    vagos = pd.Series((k.index.get_level_values('hotel').map(cap).to_numpy()
+                       - oc.reindex(k.index, fill_value=0).to_numpy()).clip(min=0), index=k.index)
+    chave = pd.MultiIndex.from_frame(canc[['hotel', 'noite']])
+    if regra == 'rateio':
+        f = (np.minimum(k, vagos) / k).reindex(chave).to_numpy()
+    elif regra == 'marginal':
+        f = (vagos >= 1).astype(float).reindex(chave).to_numpy()
+    elif regra == 'ultimas':
+        if data_cancelamento is None:
+            raise ValueError("regra='ultimas' pede data_cancelamento")
+        canc['data'] = data_cancelamento.reindex(canc['linha']).to_numpy()
+        g = canc.groupby(['hotel', 'noite', 'data']).size().rename('n').reset_index()
+        g = g.sort_values(['hotel', 'noite', 'data'], ascending=[True, True, False])
+        g['antes'] = g.groupby(['hotel', 'noite'])['n'].cumsum() - g['n']
+        g['vagos'] = vagos.reindex(pd.MultiIndex.from_frame(g[['hotel', 'noite']])).to_numpy()
+        g['f'] = ((g['vagos'] - g['antes']) / g['n']).clip(lower=0, upper=1)
+        f = canc[['hotel', 'noite', 'data']].merge(g[['hotel', 'noite', 'data', 'f']], how='left')['f'].to_numpy()
+    else:
+        raise ValueError(f'regra desconhecida: {regra}')
+    perda = pd.Series(canc['adr'].to_numpy() * f, index=canc['linha'].to_numpy())
     return perda.groupby(level=0).sum()
 
 
