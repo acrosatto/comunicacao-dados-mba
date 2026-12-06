@@ -15,6 +15,8 @@ comunicacao/
 └── apresentacao/            # apresentacao.html
 ```
 
+A apresentação é o rascunho do Caio na versão de 12 slides (`analise/caio/rascunho_apresentacao.html`, de 05/12), movido para `apresentacao/`.
+
 ## 2. O que saiu
 
 **Caio, confira se algo importante ficou de fora.**
@@ -51,12 +53,14 @@ Uma pasta só, `analise/`, na ordem da análise. Cada notebook só usa o que vei
 
 O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 
+- **Rodados de novo, do `01` ao `11`, com a numeração final:** nenhum número mudou; só os rótulos que mostravam a numeração antiga (por exemplo, "o corte do 05" passou a "o corte do 06").
 - **Caminho da base:** `../../dados/` passou a `../dados/`. O `funcoes.py` é importado da mesma pasta.
 - **Referências entre notebooks:** todas trocadas pela numeração nova e conferidas (o notebook citado existe, e a seção citada é a certa).
 - **Quatro referências que já estavam erradas:** a sensibilidade do modelo é a seção 8 do `06` (não a 9); o corte de 29,9% é da seção 7 do `06` (não da 1); e duas citações a "Decisões para o grupo" do `01`, seção que não existe mais.
 - **Citações a notebooks que saíram:** reescritas sem a citação (a régua no `06`, a decomposição no `07`, o método da perda no `08` e no `10`).
 - **Título do `02`:** sem o número antigo ("13."); o do `11` também ("14.").
-- **Sem número de slide no `11`:** "o slide 7" passou a "a apresentação", porque a numeração dos slides ainda pode mudar.
+- **Sem número de slide no `10` e no `11`:** "o slide 7" passou a "a apresentação", e "a base do slide 1" passou a "sem o City de setembro a dezembro de 2015", porque a numeração dos slides ainda pode mudar.
+- **Aviso no gráfico do `07`:** o eixo de probabilidade no topo fazia o Python avisar de uma divisão por zero nas bordas. A conta agora limita a probabilidade entre 0 e 1 antes do log; o gráfico ficou igual.
 - **O roteiro dos slides saiu do `09`:** a seção 7 fica com o que 2017 mostra (os números, as duas reservas reais e o que 2017 confirma e o que não confirma). O roteiro é da apresentação; as limitações e os próximos passos foram para o README.
 
 ## 4. Arquivos do grupo
@@ -79,13 +83,11 @@ O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 | Limpeza | Saem as reservas sem hóspede e as com zero noites (`01`, seção 4) |
 | Ação recomendada | Ligar pela prioridade, da maior para a menor (`08`, seção 7). Critério fechado: risco × valor. A vaga é próximo passo: em 2015 e 2016, nenhuma forma da vaga ganhou 2 pontos nos dois períodos de comparação; o ganho só aparece em 2017 (`09`, seção 5) |
 | Premissa de custo | Sem custo: o corte do `06` fica só como referência, e o slide mostra a receita perdida alcançada por ligação (`09`, seção 5) |
-| Quem fala em cada slide | Em aberto |
+| Quem fala em cada slide | Nos 8 slides principais: Paulo (1 e 2), Ana (3 e 4) e Caio (5 a 8). Nos anexos, em aberto |
 
 ## 6. Falta antes do merge
 
-- [ ] **Rodar os 11 notebooks** do começo ao fim e salvar. As saídas salvas são de antes da renumeração: três rótulos de tabela ainda mostram o número antigo (por exemplo, "o corte do 05").
 - [ ] **Roteiro dos slides** no `projeto.md` (seção 2): ainda é o roteiro original. Atualizar quando os slides fecharem.
 - [ ] **Número de slides:** a apresentação tem 8 principais e 4 anexos; o enunciado pede até 4 principais e 1 ou 2 anexos. O grupo prefere mais slides com menos tempo cada: confirmar com o professor.
 - [ ] **Quem responde aos anexos** (`data-who` com `__` nas notas dos anexos).
-- [ ] **Referências a número de slide no `10`** ("slide 1", "slide 2"): trocar por "a abertura da apresentação" quando os slides fecharem.
 - [ ] Apagar este arquivo.
