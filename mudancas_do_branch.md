@@ -89,7 +89,4 @@ O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 
 ## 6. Falta antes do merge
 
-- [ ] **Roteiro dos slides** no `projeto.md` (seção 2): ainda é o roteiro original. Atualizar quando os slides fecharem.
-- [ ] **Número de slides:** a apresentação tem 8 principais e 4 anexos; o enunciado pede até 4 principais e 1 ou 2 anexos. O grupo prefere mais slides com menos tempo cada: confirmar com o professor.
-- [ ] **Quem responde aos anexos** (`data-who` com `__` nas notas dos anexos).
 - [ ] Apagar este arquivo.
