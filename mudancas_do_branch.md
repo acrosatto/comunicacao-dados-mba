@@ -89,4 +89,5 @@ O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 
 ## 6. Falta antes do merge
 
-- [ ] Apagar este arquivo.
+- Aprovar os arquivos que vão ficar no main
+- Apagar este arquivo.
