@@ -12,10 +12,12 @@ comunicacao/
 ├── requirements.txt         # bibliotecas dos notebooks
 ├── dados/                   # base original e dicionário de dados final
 ├── analise/                 # notebooks 01 a 11, na ordem de leitura, e funcoes.py
-└── apresentacao/            # apresentacao.html
+└── apresentacao/            # apresentacao.html e apresentacao_4_slides.html
 ```
 
 A apresentação é o rascunho do Caio na versão de 12 slides (`analise/caio/rascunho_apresentacao.html`, de 05/12), movido para `apresentacao/`.
+
+Ao lado dela, `apresentacao/apresentacao_4_slides.html` é uma proposta no limite do enunciado: capa, 4 slides e 2 anexos, com 7:15 de fala. A tecla `N` mostra as notas, e a `R`, o roteiro completo com os tempos. O grupo escolhe qual das duas fica.
 
 ## 2. O que saiu
 
