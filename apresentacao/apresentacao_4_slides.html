@@ -375,7 +375,7 @@ h1 em.destaque { color: var(--destaque); }
     </div>
   </div>
   <div class="fonte"><b>Receita perdida:</b> só contam os quartos que ficaram vazios, divididos entre as canceladas de cada noite. A capacidade é a noite mais cheia, por isso é um valor mínimo.<br>Só reservas sem depósito. Base: Antonio, Almeida e Nunes (2019), <i>Hotel booking demand datasets</i>, Data in Brief.</div>
-  <aside class="notes" data-who="Ana" data-time="0:00">
+  <aside class="notes" data-who="Os três" data-time="0:00">
     <ul>
       <li>Só se perguntarem. <b>O modelo se mantém num ano que não viu</b>: a AUC vai de 0,737 na validação para 0,731 em 2017.</li>
       <li>AUC: sorteando uma reserva cancelada e uma que veio, o modelo dá probabilidade maior à cancelada em 73% das vezes. Ao acaso, seriam 50%.</li>
@@ -403,7 +403,7 @@ h1 em.destaque { color: var(--destaque); }
     <div class="nota"><b>A chance de o quarto ficar vazio:</b> nas canceladas de outro período, que parte do valor ficou em quarto vazio. A estimativa usa o hotel e o mês de chegada, os quartos já reservados para as mesmas noites, ou os dois.</div>
   </div>
   <div class="fonte">10% das reservas novas por semana · em negrito, 2 pontos ou mais · entre parênteses, intervalo de 95% · diferenças antes de arredondar · alcançar não é recuperar</div>
-  <aside class="notes" data-who="Caio" data-time="0:00">
+  <aside class="notes" data-who="Os três" data-time="0:00">
     <ul>
       <li>Só se perguntarem. As barras mostram quanto da receita perdida de 2017 cada lista alcança, com o mesmo número de ligações. As colunas comparam cada lista com a prioridade.</li>
       <li><b>A escolha foi feita só com 2015 e 2016.</b> O ano de 2017 mediu a lista escolhida e não mudou nada.</li>
@@ -555,7 +555,8 @@ document.querySelectorAll('[data-mi]').forEach(e => { e.textContent = mi(D.casca
     s += `<line x1="${X(Math.min(...vs))}" y1="${yd}" x2="${X(mx)}" y2="${yd}" stroke="#c4c8cc" stroke-width="2"/>`;
     let fimCima = -Infinity;
     L.cats.map(c => ({ t: `${c[0]} ${pct(c[1])}`, v: c[1], x: X(c[1]) })).sort((a, b) => a.x - b.x).forEach(o => {
-      const w = larg(o.t), a = Math.max(0, Math.min(W - w, o.x - w / 2));
+      const w = larg(o.t), lado = o.v > V.media ? Math.max(o.x - w / 2, xm + 8) : Math.min(o.x - w / 2, xm - w - 2);   // não cruza a linha da média
+      const a = Math.max(0, Math.min(W - w, lado));
       const cima = a >= fimCima + 8;
       if (cima) fimCima = a + w;
       s += `<text x="${a}" y="${cima ? yd - 14 : yd + 26}" font-size="${fs}" fill="#3d434a" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(o.t)}</text>`;
