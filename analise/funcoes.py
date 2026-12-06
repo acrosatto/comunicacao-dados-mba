@@ -9,10 +9,8 @@ Organização:
   é usado diretamente. Aqui fica só a organização e o padrão do projeto.
 - As funções entram neste arquivo conforme as seções dos notebooks precisam delas.
 
-Uso, a partir de um notebook em analise/<pessoa>/:
+Uso, a partir de um notebook em analise/ (a mesma pasta deste arquivo):
 
-    import sys
-    sys.path.append('..')
     from funcoes import aplicar_estilo, resumo_colunas
 """
 
@@ -507,9 +505,9 @@ def separar_amostras(hotel, base, fracao=0.30, semente=0, ano_teste=2017):
 # -----------------------------------------------------------------------------
 # Variáveis do modelo
 # -----------------------------------------------------------------------------
-# Situação de cada variável ao fim da triagem do 02_variaveis (seção 3). Todas as desta
-# lista seguem para o 03 (multicolinearidade) e o 05 (stepwise); as que saem na triagem
-# não estão aqui. "Com ressalva": há algo que o 03 ou o 05 ainda conferem (dicionário v3).
+# Situação de cada variável ao fim da triagem do 03_variaveis (seção 3). Todas as desta
+# lista seguem para o 04 (multicolinearidade) e o 06 (stepwise); as que saem na triagem
+# não estão aqui. "Com ressalva": há algo que o 04 ou o 06 ainda conferem (dicionário v3).
 SITUACAO_VARIAVEIS = {
     'antecedencia': 'segue', 'noites': 'segue', 'diaria': 'segue, com ressalva',
     'sozinho': 'segue', 'duas_criancas': 'segue', 'com_bebe': 'segue, com ressalva',
@@ -531,7 +529,7 @@ NOMES_VARIAVEIS = {
 
 
 def montar_variaveis(base):
-    """As variáveis explicativas no formato escolhido no 02_variaveis, seção 3.
+    """As variáveis explicativas no formato escolhido no 03_variaveis, seção 3.
 
     Cada variável sai como categórica, com a referência como primeiro nível: numa
     fórmula do statsmodels, `C(variavel)` já usa essa referência. Todos os cortes são
@@ -546,7 +544,7 @@ def montar_variaveis(base):
     Retorna
     -------
     DataFrame com o mesmo índice da base: is_canceled, arrival_date_year, as
-    variáveis de SITUACAO_VARIAVEIS e três formas testadas no 05_modelo, seção 3:
+    variáveis de SITUACAO_VARIAVEIS e três formas testadas no 06_modelo, seção 3:
     temporada_alta (julho e agosto × resto do ano), segmento3 (agência online, grupos e
     demais) e online_ate8 (agência online com até 8 dias de antecedência, a interação
     entre o segmento e a antecedência).
@@ -587,7 +585,7 @@ def montar_variaveis(base):
         'temporada': niveis(temporada, ['resto do ano', 'alta']),
         'tipo_cliente': niveis(np.where(base['customer_type'] == 'Group', 'cliente de grupo', 'demais'),
                                ['demais', 'cliente de grupo']),
-        # formas testadas no 05_modelo, seção 3
+        # formas testadas no 06_modelo, seção 3
         'temporada_alta': niveis(np.where(mes.isin(['July', 'August']), 'alta', 'resto do ano'),
                                  ['resto do ano', 'alta']),
         'segmento3': niveis(base['market_segment'].map({'Online TA': 'agência online', 'Groups': 'grupos'})
@@ -813,9 +811,9 @@ def regra_aic(tabela, limite=LIMITE_AIC):
 # -----------------------------------------------------------------------------
 # Escolha na validação
 # -----------------------------------------------------------------------------
-# Regra do 02_variaveis (faixas e forma de cada variável sozinha): cada opção é
+# Regra do 03_variaveis (faixas e forma de cada variável sozinha): cada opção é
 # ajustada no treino e medida na validação pela log-loss. As escolhas do modelo de
-# regressão (03 e 05) usam o AIC (regra_aic). A melhor é a de menor log-loss. Uma opção empata com a melhor quando a diferença entre as duas é de até
+# regressão (04 e 06) usam o AIC (regra_aic). A melhor é a de menor log-loss. Uma opção empata com a melhor quando a diferença entre as duas é de até
 # LIMITE_EMPATE erros padrão (com a reserva como unidade); entre as que empatam, fica a
 # mais simples (menos coeficientes). É a regra de 1 erro padrão, usada para escolher o
 # tamanho de árvores de decisão (Breiman e outros, 1984).
@@ -2038,9 +2036,8 @@ def desenhar_arvore(base, variavel, n_faixas, unidade, titulo, ultima='mais de',
 # -----------------------------------------------------------------------------
 # Prioridade das ligações: perda possível, chance de sobrar vaga e listas
 # -----------------------------------------------------------------------------
-# Método da perda possível e da chance de sobrar vaga: analise/caio/05_receita_em_risco
-# (seções 1 e 3) e analise/caio/09_risco_e_ocupacao. Aqui, as listas contam reservas
-# únicas (grupos de linhas idênticas) e são medidas em janelas dentro do treino.
+# As listas contam reservas únicas (grupos de linhas idênticas) e são medidas em janelas
+# dentro do treino.
 
 def noites_por_reserva(hotel):
     """Uma linha por reserva (linha da base) e noite de estadia.
