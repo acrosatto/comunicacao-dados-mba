@@ -67,7 +67,7 @@ Cruzei o mês em que a reserva foi feita (linha) com o mês de chegada (coluna),
 - **Fica vazio:** depende do mês de chegada. Em janeiro chega a 94%; nas colunas de julho e agosto, entre 4% e 14%.
 - **Perda:** concentrada nas chegadas da baixa temporada reservadas com poucos meses (por exemplo, janeiro → fevereiro e dezembro → janeiro).
 
-Ficam no anexo, como apoio para perguntas.
+No anexo fica só a matriz do meio (fica vazio), maior, como sugerido na reunião de 05/12. As outras duas seguem no nb12.
 
 ## 6. Reservas não reembolsáveis: reforçam o escopo sem depósito
 
@@ -90,38 +90,52 @@ O [11_parcelas_por_reserva.ipynb](11_parcelas_por_reserva.ipynb) não ajusta out
 | Pedido especial | nenhum 35,3%; fez pedido 11,8% |
 | Antecedência | mais de 25 dias 26,8%; 9 a 25 dias 19,4%; até 8 dias 14,5% |
 
-As outras oito variáveis mudam menos. Esses números alimentam o slide 2.
+As outras oito variáveis mudam menos. Esses números alimentam o slide 4.
 
-## 8. O rascunho dos slides
+## 8. Quanto vale uma ligação: 76 €, menos que a diária mediana
+
+O [14_ligacao_e_diaria.ipynb](14_ligacao_e_diaria.ipynb) refaz a conta do 07 da Ana (seção 5) e põe o resultado ao lado da diária dos quartos do mesmo período.
+
+- **A conta:** em jan–ago/2017, a lista com 10% das reservas de cada semana, pela prioridade, pede 2.226 ligações (61,8 por semana) e alcança 169.265 € dos 481.519 € de receita perdida (35,2%): 76,04 € por ligação.
+- **Por que 76 € e não o valor da reserva:** 58,7% das reservas da lista cancelaram, e as outras vieram. Nas que cancelaram, a receita perdida média é de 129,75 €, com valor mediano de 1.180 €: em 2017, o hotel revendeu a maior parte dos quartos cancelados.
+- **A diária dos 25.095 quartos do período:** mediana de 118,66 €; metade entre 85 € e 155 €; nove em cada dez entre 44 € e 230 €. Só 19,1% dos quartos têm diária abaixo de 76 €.
+- **No slide 7:** a conta passo a passo e um boxplot da diária com a linha dos 76 €. Alcançar não é recuperar: quanto a ligação recupera, só o teste da recomendação mede.
+
+## 9. O rascunho dos slides
 
 Segue o estilo de storytelling com dados: fundo branco, cinza para o contexto, vermelho só na mensagem e títulos que dizem a conclusão. Todos os números do modelo vêm do modelo final da Ana; os de receita perdida, do nb12, com o mesmo método dela.
 
-| Slide | Mensagem |
-| --- | --- |
-| 1. Contexto e decisão | Quartos vazios custaram 2,7 milhões de euros em receita perdida; a baixa temporada tem 24% das reservas e 43% dessa receita. A equipe pode ligar para confirmar reservas, mas não para todas: para quais ligar primeiro? |
-| 2. Como a análise funciona | Origem da reserva, pedido especial e antecedência são o que mais muda a probabilidade de cancelar (item 7). |
-| 3. Evidências | A receita perdida depende também do valor: nota = probabilidade × valor (reservas A e B). Em 2017, a lista pela nota alcança 35,2% da receita perdida, contra 16,1% só pela probabilidade e 9,2% ao acaso. |
-| 4. Recomendação | Toda semana, ligar para as reservas de maior nota e medir quanto a ligação evita. Em 2017, a lista teria alcançado 169 mil € com 2.226 ligações (76 € por ligação). Próximo passo: incluir na nota a probabilidade de o quarto ficar vazio. |
-| Anexo 1 | Ficha técnica do modelo da Ana. |
-| Anexo 2 | Retorno da lista e o quarto vazio na nota: como a vaga é calculada e por que ainda não entrou. |
-| Anexo 3 | Matrizes de calor (item 5). |
-| Anexo 4 | Notas técnicas da base: itens 3 e 6, capacidade estimada, rateio, linhas idênticas, momento da nota, alcançar não é evitar, validação por sorteio. |
+| Slide | Quem fala | Mensagem |
+| --- | --- | --- |
+| 1. Contexto e decisão | Paulo | Cancelamentos deixaram 2,7 milhões de euros em quartos vazios: 11,9 mi € cancelados, menos 9,2 mi € revendidos (item 2). |
+| 2. Contexto e decisão | Paulo | Na baixa temporada, 66% do valor cancelado fica em quarto vazio; ela tem 24% das reservas e 43% da receita perdida (item 4). Para quais reservas ligar primeiro? |
+| 3. Como a análise funciona | Ana | O modelo usa 11 informações que já estão na reserva: o que sai da base (e por quê) e o que entra, numa linha cada. |
+| 4. Como a análise funciona | Ana | Agência online, nenhum pedido especial e mais de 25 dias de antecedência elevam a probabilidade de cancelar (item 7). |
+| 5. Como a análise funciona | Caio | A probabilidade não basta: prioridade = probabilidade × valor (reservas A e B). |
+| 6. Evidências e interpretação | Caio | A lista pela prioridade alcança 35% da receita perdida de 2017, mais que o dobro da lista pela probabilidade (16,1%); ao acaso, 9,2%. |
+| 7. Evidências e interpretação | Caio | Cada ligação teria alcançado 76 € de receita perdida, menos que a diária mediana de um quarto, de 119 € (item 8). |
+| 8. Recomendação e próximos passos | Caio | Ligar pela prioridade e medir quanto dos 76 € por ligação ela recupera. Próximo passo: incluir na prioridade a probabilidade de o quarto ficar vazio. |
+| Anexo 1 | | Ficha técnica: em 2017, o modelo ordena as reservas quase como na validação (AUC de 0,731 e 0,737). |
+| Anexo 2 | | A probabilidade de o quarto ficar vazio: como é calculada, quanto alcança em 2017 e por que ainda não entrou. |
+| Anexo 3 | | A matriz do quarto vazio, por mês da reserva e mês de chegada (item 5). |
+| Anexo 4 | | Notas técnicas da base: itens 3 e 6, capacidade estimada, rateio, linhas idênticas, momento da prioridade, alcançar não é recuperar, validação por sorteio, períodos diferentes. |
 
 Escolhas que fiz:
 
 - **Sem "regressão logística" no corpo dos slides.** Falamos em "probabilidade de a reserva ser cancelada". O termo técnico fica no anexo.
 - **Um vocabulário só:** receita perdida (não perda nem prejuízo); probabilidade para o que o modelo estima; taxa de cancelamento para o que aconteceu.
-- **Sem número de ligações por semana nem custo da ligação.** Não sabemos a capacidade da equipe nem o custo. A lista de 10% serve só para comparar critérios, e o retorno aparece como regra: a ligação compensa se custar menos que a parte que evita × 76 €.
-- **Ligar mais alcança mais:** com 20% das reservas, a lista pela nota alcançaria 53,2% (07 da Ana, seção 5). O tamanho certo depende da capacidade da equipe.
+- **Sem custo da ligação nem capacidade da equipe:** não sabemos nenhum dos dois. A lista de 10% serve para comparar critérios; o slide 7 mostra quantas ligações ela pede (2.226, cerca de 62 por semana) só para dar a escala. Quanto dos 76 € por ligação ela recupera fica para o teste da recomendação.
+- **Ligar mais alcança mais:** com 20% das reservas, a lista pela prioridade alcançaria 53,2% (07 da Ana, seção 5). O tamanho certo depende da capacidade da equipe.
 
-## 9. Decisões tomadas em 05/12
+## 10. Decisões tomadas em 05/12
 
 1. **Regressão:** a da Ana é o modelo final. Os meus modelos (notebooks 09 e 10) foram exploratórios e não alimentam nenhum slide.
-2. **Momento da nota:** na ligação de confirmação, alguns dias depois da reserva, porque o pedido especial provavelmente é registrado depois (não confirmado). O modelo foi treinado com todas as reservas, inclusive as que cancelam antes da ligação; fica como ressalva.
+2. **Momento da prioridade:** na ligação de confirmação, alguns dias depois da reserva, porque o pedido especial provavelmente é registrado depois (não confirmado). O modelo foi treinado com todas as reservas, inclusive as que cancelam antes da ligação; fica como ressalva.
 3. **Validação por sorteio:** fica como a Ana fez; o teste em 2017 continua separado no tempo.
 4. **Número de abertura:** 2,7 milhões de euros em dois anos (item 2).
+5. **Nome:** a "nota" passou a se chamar "prioridade" nos slides.
 
-Ainda em aberto: quem fala em cada slide (as notas têm `__`) e se a referência do slide 2 continua sendo a reserva média ou passa a ser a reserva mais comum.
+Ainda em aberto: quem responde aos anexos (as notas deles têm `__`) e se a referência do slide 4 continua sendo a reserva média ou passa a ser a reserva mais comum.
 
 ## Onde conferir os números
 
@@ -130,6 +144,7 @@ Ainda em aberto: quem fala em cada slide (as notas têm `__`) e se a referência
 | Itens 2, 3, 4 e 5 | [12_safras_de_reserva.ipynb](12_safras_de_reserva.ipynb) |
 | Item 7 | [11_parcelas_por_reserva.ipynb](11_parcelas_por_reserva.ipynb) |
 | Item 6 | [13_reservas_nao_reembolsaveis.ipynb](13_reservas_nao_reembolsaveis.ipynb) |
+| Item 8 | [14_ligacao_e_diaria.ipynb](14_ligacao_e_diaria.ipynb) |
 | Item 1 (a minha regressão) | [10_da_probabilidade_a_prioridade.ipynb](10_da_probabilidade_a_prioridade.ipynb) |
 | Listas, reservas A e B, retorno por ligação, vaga, AUC | notebooks 05 a 07 da Ana |
 | Scripts que montam os notebooks e capturam os slides | [apoio/LEIAME.md](apoio/LEIAME.md) |
