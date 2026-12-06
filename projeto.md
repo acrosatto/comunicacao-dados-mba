@@ -147,7 +147,6 @@ comunicacao/
 ```
 
 ### Apresentação em HTML (arquivo único, sem framework)
-Modelo de referência: a apresentação do Hackathon Terra Signal ([apresentacao_pitch.html](https://github.com/acrosatto/Hackathon_Terra_Signal/blob/main/reports/apresentacao_pitch.html)).
 
 | Parte | Como fazer |
 |---|---|
