@@ -10,7 +10,7 @@ Este é o dicionário final. As evidências de cada decisão estão nos notebook
 ## Como ler
 
 - **Tipo:** o tipo da variável para a análise, que nem sempre é o tipo da coluna no arquivo. Por exemplo, `agent` vem como número, mas é um código.
-- **Quando se sabe:** a nota de cada reserva é calculada na ligação de confirmação, alguns dias depois da reserva. O modelo só pode usar o que o hotel sabe nessa hora.
+- **Quando se sabe:** a prioridade de cada reserva é calculada na ligação de confirmação, alguns dias depois da reserva. O modelo só pode usar o que o hotel sabe nessa hora.
   - *na reserva*: o hotel tem a informação quando a reserva entra;
   - *pode mudar até a chegada*: existe na reserva, mas a base guarda o valor final;
   - *só no fim*: só existe depois do check-in ou do cancelamento (vazamento);
@@ -63,7 +63,7 @@ O modelo final tem **11 variáveis e 13 coeficientes**.
 | `customer_type` | Tipo de cliente: Transient (avulso), Transient-Party (avulso ligado a outra reserva), Contract (contrato), Group | categórica | na reserva | **entra:** cliente de grupo / demais (ref.). Nível pequeno (0,5% do treino); o efeito vem de 2016 | 0,65 |
 | `adr` | Diária média: soma das diárias dividida pelo número de noites | numérica | na reserva | sai: em faixas (até 60 € / mais de 60 €), não reduz o AIC com as outras variáveis | |
 | `required_car_parking_spaces` | Vagas de garagem pedidas | contagem | só no fim | sai: vazamento; nenhuma reserva com vaga cancelou | |
-| `total_of_special_requests` | Pedidos especiais (cama de casal, andar alto etc.) | contagem | pode mudar até a chegada | **entra:** fez pedido / nenhum (ref.). Pode entrar porque a nota é calculada alguns dias depois da reserva | 0,25 |
+| `total_of_special_requests` | Pedidos especiais (cama de casal, andar alto etc.) | contagem | pode mudar até a chegada | **entra:** fez pedido / nenhum (ref.). Pode entrar porque a prioridade é calculada alguns dias depois da reserva | 0,25 |
 | `reservation_status` | Último status da reserva: Check-Out, Canceled, No-Show | categórica | só no fim | sai: é a própria resposta | |
 | `reservation_status_date` | Data do último status | data | só no fim | sai: para quem cancelou, é a data do cancelamento | |
 

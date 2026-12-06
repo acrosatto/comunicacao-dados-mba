@@ -8,7 +8,7 @@ Apresentação dos resultados de uma regressão logística que apoia uma decisã
 
 - **Base:** Hotel Booking Demand, escolhida no kickoff (26/11). Cada linha é uma reserva num de dois hotéis em Portugal, com chegadas de julho de 2015 a agosto de 2017. Linhas idênticas são, provavelmente, quartos da mesma reserva (`01`, seção 4.2).
 - **Y:** `is_canceled` (1 = cancelada, incluindo no-show).
-- **Decisão:** para quais reservas a equipe liga primeiro, para confirmar a viagem ou oferecer uma reserva com garantia. A lista é ordenada pela nota = probabilidade de cancelar × valor da reserva.
+- **Decisão:** para quais reservas a equipe liga primeiro, para confirmar a viagem ou oferecer uma reserva com garantia. A lista é ordenada pela prioridade = probabilidade de cancelar × valor da reserva.
 - **Público:** Diretoria de Receita (não técnica) e analista de BI (técnico).
 - **Formato:** até 8 minutos; até 4 slides principais e 1 ou 2 de anexo técnico. Roteiro: contexto e decisão → como a análise funciona → evidências e interpretação → recomendação e próximos passos. A recomendação precisa ser clara.
 
@@ -29,15 +29,16 @@ O `projeto.md` é a referência para enunciado, motivos da escolha da base, rote
 | `analise/06_modelo.ipynb` | Seleção das variáveis, o modelo final, calibração, régua, ponto de corte e sensibilidade |
 | `analise/07_parcelas_por_reserva.ipynb` | Quanto cada variável muda a probabilidade de uma reserva |
 | `analise/08_prioridade.ipynb` | A perda possível, a chance de sobrar vaga e a escolha do critério da lista, só com 2015 e 2016 |
-| `analise/09_avaliacao_final.ipynb` | A avaliação em 2017, feita uma vez, e a história dos slides |
+| `analise/09_avaliacao_final.ipynb` | A avaliação em 2017, feita uma vez, e o que 2017 confirma e o que não confirma |
 | `analise/10_onde_esta_a_perda.ipynb` | O tamanho da perda em dois anos, a temporada e os dados do City em 2015 |
+| `analise/11_ligacao_e_diaria.ipynb` | A receita perdida que cada ligação alcança em 2017, ao lado da diária dos quartos |
 | `analise/funcoes.py` | Funções usadas pelos notebooks |
 | `apresentacao/apresentacao.html` | A apresentação, num único arquivo HTML |
 
 
 ## Como rodar
 
-Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_` a `10_`), leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas estão no `requirements.txt`.
+Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_` a `11_`), leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas estão no `requirements.txt`.
 
 ## Como colaborar
 
@@ -51,7 +52,7 @@ Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados 
 - Escreva só o que o projeto precisa. Não registre de onde veio uma ideia, uma regra ou um texto; justifique pelo negócio ou pelos dados.
 - **Slides para público misto:** fale em probabilidade ("esta reserva tem 70% de chance de cancelar"), não em log-odds ou coeficientes. Métricas como AUC, precisão e recall ficam no anexo técnico.
 - **Um slide, uma mensagem:** o título diz a conclusão ("Ponderar a probabilidade pelo valor alcança mais que o dobro da receita perdida que a probabilidade sozinha"), não o assunto ("Evidências").
-- **Vocabulário:** receita perdida (não perda nem prejuízo); probabilidade para o que o modelo estima; taxa de cancelamento para o que aconteceu.
+- **Vocabulário:** receita perdida (não perda nem prejuízo); prioridade para probabilidade × valor (não nota); probabilidade para o que o modelo estima; taxa de cancelamento para o que aconteceu.
 - **Limitações à vista:** dois hotéis em Portugal, de 2015 a 2017, antes da pandemia; o modelo mostra associação, não causa; a base não registra ligações, então alcançar uma reserva não é evitar o cancelamento.
 
 ## Apresentação

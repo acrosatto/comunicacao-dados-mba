@@ -11,7 +11,7 @@ comunicacao/
 ├── projeto.md               # enunciado, roteiro, cronograma e modelo da apresentação
 ├── requirements.txt         # bibliotecas dos notebooks
 ├── dados/                   # base original e dicionário de dados final
-├── analise/                 # notebooks 01 a 10, na ordem de leitura, e funcoes.py
+├── analise/                 # notebooks 01 a 11, na ordem de leitura, e funcoes.py
 └── apresentacao/            # apresentacao.html
 ```
 
@@ -23,7 +23,7 @@ comunicacao/
 | --- | --- |
 | `TODO.md` | Os itens foram resolvidos (seção 5) |
 | `analise/01_avaliacao_variaveis_hotel`, `02_exploracao_hotel` e `03_relacoes_entre_variaveis` | Refeitos pelos notebooks `01`, `03` e `04` |
-| `analise/ana/achados.md` e `analise/caio/achados.md` | Resumos para a reunião de 05/12. As decisões estão nos notebooks, no README e no dicionário |
+| `analise/ana/achados.md` e `analise/caio/achados.md` | Resumos para a reunião de 05/12. As decisões estão nos notebooks, no README e no dicionário. O item 8 do Caio (76 € por ligação × diária) está no `11_ligacao_e_diaria` |
 | `analise/caio/04` a `09` | Explorações anteriores (alta de 2017, receita em risco, hipóteses, revenda, baseline, risco e ocupação). O método da perda possível está no `08_prioridade` |
 | `analise/caio/10_da_probabilidade_a_prioridade` | Regressão exploratória; o modelo final é o do `06_modelo`, como decidido em 05/12 |
 | `analise/caio/da_probabilidade_a_prioridade.html` e `decomposicao_passo_a_passo.html` | Páginas dos notebooks 10 e 04 do Caio |
@@ -47,6 +47,7 @@ Uma pasta só, `analise/`, na ordem da análise. Cada notebook só usa o que vei
 | `08_prioridade` | `ana/06_prioridade` |
 | `09_avaliacao_final` | `ana/07_avaliacao_final` |
 | `10_onde_esta_a_perda` | `caio/12_safras_de_reserva` |
+| `11_ligacao_e_diaria` | `caio/14_ligacao_e_diaria` |
 
 O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 
@@ -54,12 +55,15 @@ O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 - **Referências entre notebooks:** todas trocadas pela numeração nova e conferidas (o notebook citado existe, e a seção citada é a certa).
 - **Quatro referências que já estavam erradas:** a sensibilidade do modelo é a seção 8 do `06` (não a 9); o corte de 29,9% é da seção 7 do `06` (não da 1); e duas citações a "Decisões para o grupo" do `01`, seção que não existe mais.
 - **Citações a notebooks que saíram:** reescritas sem a citação (a régua no `06`, a decomposição no `07`, o método da perda no `08` e no `10`).
-- **Título do `02`:** sem o número antigo ("13.").
+- **Título do `02`:** sem o número antigo ("13."); o do `11` também ("14.").
+- **Sem número de slide no `11`:** "o slide 7" passou a "a apresentação", porque a numeração dos slides ainda pode mudar.
+- **O roteiro dos slides saiu do `09`:** a seção 7 fica com o que 2017 mostra (os números, as duas reservas reais e o que 2017 confirma e o que não confirma). O roteiro é da apresentação; as limitações e os próximos passos foram para o README.
 
 ## 4. Arquivos do grupo
 
-- **`CLAUDE.md`:** a decisão como ficou (ligar pela nota = probabilidade × valor); os 10 notebooks; sem TODO, sem pastas por pessoa e sem as regras da análise, que viraram a seção "Como a análise foi feita" do README.
-- **`README.md`:** a pergunta e a resposta; a apresentação em primeiro lugar; "Como a análise foi feita", com o notebook de cada etapa e as limitações. Saíram Status e Datas, que diziam "congelados em 01/12".
+- **"Nota" passou a "prioridade"** (probabilidade × valor), como decidido em 05/12, no `CLAUDE.md` (também no vocabulário), no README e no dicionário.
+- **`CLAUDE.md`:** a decisão como ficou (ligar pela prioridade = probabilidade × valor); os 11 notebooks; sem TODO, sem pastas por pessoa e sem as regras da análise, que viraram a seção "Como a análise foi feita" do README.
+- **`README.md`:** a pergunta e a resposta; a apresentação em primeiro lugar; "Como a análise foi feita", com o notebook de cada etapa; as seções "Limitações" (com onde conferir cada uma) e "Próximos passos", que antes ficavam no fim do `09`. Saíram Status e Datas, que diziam "congelados em 01/12".
 - **`projeto.md`:** congelamento em 05/12; a estrutura de pastas final; as referências às regras da análise apontam para o README; saiu a frase sobre pastas por pessoa.
 - **Dicionário de dados:** é o dicionário final, no mesmo estilo, com os dados dos notebooks `01`, `03` e `06`: "Uso proposto" virou "No modelo" (forma final ou motivo da saída), entrou a razão de chances, e saíram as tabelas cujos números vinham dos notebooks que saíram.
 
@@ -73,14 +77,15 @@ O que mudou dentro deles (só texto e caminhos; nenhum cálculo):
 | Momento do score | Na ligação de confirmação, alguns dias depois da reserva (decidido em 05/12) |
 | Faixas de antecedência | 0–8 / 9–25 / mais de 25 dias (`03`, seção 3.1) |
 | Limpeza | Saem as reservas sem hóspede e as com zero noites (`01`, seção 4) |
-| Ação do slide 4 | Ligar pela nota, da maior para a menor (`08`, seção 7). Critério fechado: risco × valor. A vaga é próximo passo: em 2015 e 2016, nenhuma forma da vaga ganhou 2 pontos nos dois períodos de comparação; o ganho só aparece em 2017 (`09`, seção 5) |
+| Ação recomendada | Ligar pela prioridade, da maior para a menor (`08`, seção 7). Critério fechado: risco × valor. A vaga é próximo passo: em 2015 e 2016, nenhuma forma da vaga ganhou 2 pontos nos dois períodos de comparação; o ganho só aparece em 2017 (`09`, seção 5) |
 | Premissa de custo | Sem custo: o corte do `06` fica só como referência, e o slide mostra a receita perdida alcançada por ligação (`09`, seção 5) |
 | Quem fala em cada slide | Em aberto |
 
 ## 6. Falta antes do merge
 
-- [ ] **Rodar os 10 notebooks** do começo ao fim e salvar. As saídas salvas são de antes da renumeração: três rótulos de tabela ainda mostram o número antigo (por exemplo, "o corte do 05").
+- [ ] **Rodar os 11 notebooks** do começo ao fim e salvar. As saídas salvas são de antes da renumeração: três rótulos de tabela ainda mostram o número antigo (por exemplo, "o corte do 05").
 - [ ] **Roteiro dos slides** no `projeto.md` (seção 2): ainda é o roteiro original. Atualizar quando os slides fecharem.
-- [ ] **Anexos:** a apresentação tem 4, e o enunciado pede 1 ou 2.
-- [ ] **Quem fala em cada slide** (`data-who` nas notas).
+- [ ] **Número de slides:** a apresentação tem 8 principais e 4 anexos; o enunciado pede até 4 principais e 1 ou 2 anexos. O grupo prefere mais slides com menos tempo cada: confirmar com o professor.
+- [ ] **Quem responde aos anexos** (`data-who` com `__` nas notas dos anexos).
+- [ ] **Referências a número de slide no `10`** ("slide 1", "slide 2"): trocar por "a abertura da apresentação" quando os slides fecharem.
 - [ ] Apagar este arquivo.
