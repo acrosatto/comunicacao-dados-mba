@@ -6,63 +6,55 @@ Contexto para agentes que trabalham neste repositório.
 
 Apresentação dos resultados de uma regressão logística que apoia uma decisão de negócio, para um público misto: uma pessoa técnica e uma sem conhecimento da técnica. Grupo: Ana, Caio e Paulo. Apresentação na terça, 08/12/2026.
 
-- **Base:** Hotel Booking Demand, escolhida no kickoff (26/11). Cada linha é uma reserva de um de dois hotéis em Portugal, com chegadas de julho de 2015 a agosto de 2017.
-- **Y:** `is_canceled` (1 = cancelada, incluindo no-show). 37% na base toda.
-- **Decisão em discussão:** em quais reservas pedir depósito, ligar para confirmar ou aceitar overbooking.
+- **Base:** Hotel Booking Demand, escolhida no kickoff (26/11). Cada linha é uma reserva num de dois hotéis em Portugal, com chegadas de julho de 2015 a agosto de 2017. Linhas idênticas são, provavelmente, quartos da mesma reserva (`01`, seção 4.2).
+- **Y:** `is_canceled` (1 = cancelada, incluindo no-show).
+- **Decisão:** para quais reservas a equipe liga primeiro, para confirmar a viagem ou oferecer uma reserva com garantia. A lista é ordenada pela nota = probabilidade de cancelar × valor da reserva.
 - **Público:** Diretoria de Receita (não técnica) e analista de BI (técnico).
 - **Formato:** até 8 minutos; até 4 slides principais e 1 ou 2 de anexo técnico. Roteiro: contexto e decisão → como a análise funciona → evidências e interpretação → recomendação e próximos passos. A recomendação precisa ser clara.
 
-O `projeto.md` é a referência para enunciado, motivos da escolha da base, roteiro dos slides, forma de trabalho, cronograma e formato da apresentação. Se uma tarefa contradisser o `projeto.md`, avise quem pediu antes de seguir.
+O `projeto.md` é a referência para enunciado, motivos da escolha da base, roteiro dos slides, cronograma e formato da apresentação. O `README.md` resume como a análise foi feita. Se uma tarefa contradisser um dos dois, avise quem pediu antes de seguir.
 
 ## Onde está cada coisa
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `projeto.md` | Enunciado, base escolhida e motivos, roteiro dos slides, forma de trabalho, cronograma e modelo da apresentação |
-| `TODO.md` | Tarefas e decisões em aberto até a apresentação. Confira antes de começar uma tarefa |
+| `projeto.md` | Enunciado, base escolhida e motivos, roteiro dos slides, cronograma e modelo da apresentação |
 | `dados/hotel_bookings.csv` | Base original. Não editar: toda transformação fica nos notebooks |
-| `dados/dicionario_hotel_bookings.md` | Dicionário de dados: tipo, quando se sabe e uso proposto de cada variável |
-| `analise/01_avaliacao_variaveis_hotel.ipynb` | Avaliação das variáveis: vazamento, escopo, linearidade no logito e V de Cramér |
-| `analise/02_exploracao_hotel.ipynb` | Exploração do problema: tamanho, quando os cancelamentos acontecem, onde se concentram, mudança em 2017 e regras simples que o modelo precisa vencer |
-| `analise/03_relacoes_entre_variaveis.ipynb` | Variáveis derivadas, força de cada candidata, relações entre as explicativas, confusão e interação, teste do pedido especial, decomposição da alta de 2017 e VIF |
-| `apresentacao/` | A apresentação, num único arquivo HTML |
-| `apresentacao_html/para_quem_vale_ligar.html` | Modelo de referência da apresentação (estrutura, bloco JSON, gráficos em SVG e notas). Só consulta: não editar |
+| `dados/dicionario_hotel_bookings.md` | Dicionário de dados final: tipo, quando se sabe e uso no modelo de cada variável |
+| `analise/01_escopo_e_limpeza.ipynb` | A base, a qualidade dos dados, o vazamento e o escopo |
+| `analise/02_reservas_nao_reembolsaveis.ipynb` | Por que o escopo deixa de fora as reservas não reembolsáveis |
+| `analise/03_variaveis.ipynb` | Treino, validação e teste; a forma de cada variável (faixas e grupos) |
+| `analise/04_variaveis_em_conjunto.ipynb` | Relações entre as explicativas e multicolinearidade |
+| `analise/05_qualidade_teste.ipynb` | Os dados de 2017, sem olhar o cancelamento |
+| `analise/06_modelo.ipynb` | Seleção das variáveis, o modelo final, calibração, régua, ponto de corte e sensibilidade |
+| `analise/07_parcelas_por_reserva.ipynb` | Quanto cada variável muda a probabilidade de uma reserva |
+| `analise/08_prioridade.ipynb` | A perda possível, a chance de sobrar vaga e a escolha do critério da lista, só com 2015 e 2016 |
+| `analise/09_avaliacao_final.ipynb` | A avaliação em 2017, feita uma vez, e a história dos slides |
+| `analise/10_onde_esta_a_perda.ipynb` | O tamanho da perda em dois anos, a temporada e os dados do City em 2015 |
+| `analise/funcoes.py` | Funções usadas pelos notebooks |
+| `apresentacao/apresentacao.html` | A apresentação, num único arquivo HTML |
 
-## Regras da análise
-
-1. **Sem vazamento.** O modelo é usado quando a reserva entra, então só pode usar o que o hotel sabe nessa hora. Estão fora: `reservation_status`, `reservation_status_date`, `assigned_room_type`, `booking_changes`, `required_car_parking_spaces` e `country`. Antes de usar qualquer variável, confira a coluna "Quando se sabe" do dicionário.
-2. **Escopo proposto:** só as reservas com `deposit_type = No Deposit` (104.641 reservas, 28,4% de cancelamento). Ainda precisa ser validado pelo grupo: confirme antes de assumir. O motivo está no dicionário, na seção "Escopo proposto".
-3. **Validação temporal:** treino com as chegadas de 2015 e 2016, teste com as de 2017 (janeiro a agosto). Não use divisão aleatória. `arrival_date_year` não entra como variável.
-4. **Numéricas:** só entram como número se forem lineares no logito (gráfico do logito por decis). Se não forem, viram faixas. `lead_time` entra em faixas.
-5. **Categóricas:** a referência de cada variável é a categoria mais frequente (ou a mais natural para o negócio), e as categorias pequenas são juntadas antes de criar as dummies. Variável derivada que depende de outras linhas (por exemplo, uma mediana de preço) é calculada só com os dados de treino.
-6. **Modelo:** regressão logística (`statsmodels`, `GLM` com família binomial). A saída usada no negócio é a probabilidade de cancelamento de cada reserva. Razões de chances ($e^b$) e métricas ficam no anexo técnico.
-7. **Dicionário atualizado:** ao incluir, tirar ou transformar uma variável, atualize a coluna "Uso proposto" do dicionário no mesmo commit.
-8. **Congelamento:** depois que o grupo escolher o modelo final, ele não muda; só texto e visual. A apresentação fica pronta até terça, 08/12.
-9. **Números verificáveis:** todo número de slide, fala ou texto sai de uma saída real de um notebook. Não invente nem estime de cabeça. Enquanto a análise não tiver rodado, use `__`.
 
 ## Como rodar
 
-Jupyter, pelo Anaconda. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_`, `02_`...), e leem a base de `../dados/hotel_bookings.csv`. Usam pandas, numpy, scipy e matplotlib; o modelo usa statsmodels. Antes de commitar um notebook, rode-o do começo ao fim, para que as saídas salvas batam com o código.
+Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_` a `10_`), leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas estão no `requirements.txt`.
 
 ## Como colaborar
 
-- Os três trabalham em todas as etapas, cada um na sua pasta (`analise/<nome>/`), direto na `main`.
 - Antes de começar, `git pull`; depois do commit, `git pull` de novo e `git push`.
-- Arquivos de todos (`CLAUDE.md`, `projeto.md`, `TODO.md` e o dicionário de dados) só mudam depois de combinar com o grupo.
-- No fim, o grupo escolhe o que fica e apaga o resto.
+- Arquivos de todos (`CLAUDE.md`, `projeto.md`, `README.md` e o dicionário de dados) só mudam depois de combinar com o grupo.
 - Commits em português, dizendo o que mudou.
-- Dúvidas e decisões em aberto viram *issues*.
-- Ao concluir uma tarefa do `TODO.md`, marque `[x]` no mesmo commit.
 
 ## Como escrever
 
 - Português do Brasil, frases curtas e voz ativa.
 - Escreva só o que o projeto precisa. Não registre de onde veio uma ideia, uma regra ou um texto; justifique pelo negócio ou pelos dados.
 - **Slides para público misto:** fale em probabilidade ("esta reserva tem 70% de chance de cancelar"), não em log-odds ou coeficientes. Métricas como AUC, precisão e recall ficam no anexo técnico.
-- **Um slide, uma mensagem:** o título diz a conclusão ("Reservas feitas com meses de antecedência concentram os cancelamentos"), não o assunto ("Antecedência").
-- **Limitações à vista:** dois hotéis em Portugal, de 2015 a 2017, antes da pandemia; o modelo mostra associação, não causa.
+- **Um slide, uma mensagem:** o título diz a conclusão ("Ponderar a probabilidade pelo valor alcança mais que o dobro da receita perdida que a probabilidade sozinha"), não o assunto ("Evidências").
+- **Vocabulário:** receita perdida (não perda nem prejuízo); probabilidade para o que o modelo estima; taxa de cancelamento para o que aconteceu.
+- **Limitações à vista:** dois hotéis em Portugal, de 2015 a 2017, antes da pandemia; o modelo mostra associação, não causa; a base não registra ligações, então alcançar uma reserva não é evitar o cancelamento.
 
 ## Apresentação
 
-- Um único arquivo HTML em `apresentacao/`, sem framework, no modelo descrito na seção 5 do `projeto.md` e exemplificado em `apresentacao_html/para_quem_vale_ligar.html`: cada slide num `<section class="slide">`, números num bloco JSON embutido, gráficos em SVG lendo desse bloco e notas com `data-who` e `data-time` em todos os slides.
-- Depois que o modelo final for escolhido, qualquer ajuste de número é feito só no bloco JSON.
+- Um único arquivo HTML em `apresentacao/`, sem framework, no modelo descrito na seção 5 do `projeto.md`: cada slide num `<section class="slide">`, números num bloco JSON embutido, gráficos em SVG lendo desse bloco e notas com `data-who` e `data-time` em todos os slides.
+- Qualquer ajuste de número é feito só no bloco JSON.

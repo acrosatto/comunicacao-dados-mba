@@ -54,7 +54,7 @@ Livre.
 
 ## 2. Base de dados
 
-**Hotel Booking Demand, com regressão logística**, escolhida no kickoff (26/11). Variáveis, escopo e qualidade dos dados no [dicionário de dados](dados/dicionario_hotel_bookings.md); regras da análise no [CLAUDE.md](CLAUDE.md).
+**Hotel Booking Demand, com regressão logística**, escolhida no kickoff (26/11). Variáveis, escopo e qualidade dos dados no [dicionário de dados](dados/dicionario_hotel_bookings.md); como a análise foi feita no [README.md](README.md).
 
 - **Fonte (citar no anexo):** Antonio, Almeida & Nunes (2019), *Hotel booking demand datasets*, Data in Brief. Versão em CSV no TidyTuesday (11/02/2020) e no Kaggle.
 
@@ -87,18 +87,17 @@ Projeto criado e apresentado por Ana, Caio e Paulo
 
 ### Modelo de trabalho: os três em todas as etapas
 - Ana, Caio e Paulo trabalham juntos em todas as etapas: análise, slides, fala e ensaio.
-- Todos trabalham direto na `main`, cada um na sua pasta (`analise/<nome>/`). Arquivos de todos (`CLAUDE.md`, `projeto.md`, `TODO.md` e o dicionário de dados) só mudam depois de combinar com o grupo. No fim, o grupo escolhe o que fica e apaga o resto.
 - Todos conhecem tudo (notebooks, slides, roteiro), para que qualquer um consiga responder perguntas na apresentação.
 
 | Etapa | O que os revisores validam |
 |---|---|
-| 1. Análise e Anexo técnico | Regras da análise do [CLAUDE.md](CLAUDE.md) (vazamento, escopo, validação temporal), uso das variáveis no dicionário e se os resultados fazem sentido para o negócio |
+| 1. Análise e Anexo técnico | O método descrito no [README.md](README.md) (vazamento, escopo, treino, validação e teste), uso das variáveis no dicionário e se os resultados fazem sentido para o negócio |
 | 2. Slides e fala | Os números batem com as saídas dos notebooks, inclusive o que é dito na fala? A história flui e cada slide tem uma única mensagem? Quem não é técnico entende em 10 segundos? |
 | 3. Ensaio | Clareza para o público não técnico, tempo (até 8 minutos), transições e respostas para perguntas prováveis |
 
 ### Cuidados
 - Revisão é sobre decisões, não só sobre "achei bom": o que o grupo aprova ou pede para mudar fica registrado numa *issue*.
-- Decisões em aberto (por exemplo, o escopo só com reservas sem depósito) viram *issues* e são fechadas pelo grupo.
+- Decisões em aberto viram *issues* e são fechadas pelo grupo.
 - Quem fala em cada slide fica registrado no `data-who` das notas. Confirmar com o professor se todos precisam falar.
 
 ---
@@ -110,7 +109,7 @@ Todas as etapas são feitas pelos três.
 | Data | Etapa | Entrega |
 |---|---|---|
 | Qui 26/11 | Kickoff | ✅ Base escolhida: Hotel Booking |
-| 26/11 → Ter 01/12 | Análise, escolha do modelo e revisão | 🔒 Modelo decidido e resultados congelados na ter 01/12 |
+| 26/11 → 05/12 | Análise, escolha do modelo e revisão | 🔒 Modelo decidido e resultados congelados no sábado 05/12 |
 | *em paralelo* | Contexto de negócio e perguntas prováveis | Insumos para os slides 1 e 4 e para a sessão de perguntas |
 | Qua 02/12 → Qui 03/12 | Slides e fala juntos + Anexo técnico | Apresentação v1 com notas do apresentador |
 | Sex 04/12 | Revisão de slides e fala | Lista de ajustes |
@@ -120,8 +119,7 @@ Todas as etapas são feitas pelos três.
 | **Ter 08/12** | **Apresentação** | — |
 
 ### Regras
-- Depois de 01/12 o modelo não muda mais.
-- A folga de 07/12 fica protegida. Se o grupo não puder trabalhar no fim de semana, adiantar a revisão dos slides para quinta e ensaiar na segunda.
+- Depois de 05/12 o modelo não muda mais.
 
 ---
 
@@ -139,13 +137,13 @@ Estrutura de pastas:
 
 ```
 comunicacao/
-├── README.md                # resumo do projeto e do fluxo de revisão
-├── CLAUDE.md                # contexto e regras para agentes de IA
+├── README.md                # resumo do projeto e de como a análise foi feita
+├── CLAUDE.md                # contexto para agentes de IA
 ├── projeto.md               # este arquivo
+├── requirements.txt         # bibliotecas dos notebooks
 ├── dados/                   # base original (CSV) e dicionário de dados
-├── analise/                 # notebooks da análise, numerados (01_, 02_...)
-├── apresentacao/            # apresentação em um único arquivo HTML
-└── apresentacao_html/       # modelo de referência da apresentação (só consulta)
+├── analise/                 # notebooks da análise (01_ a 10_) e funcoes.py
+└── apresentacao/            # apresentação em um único arquivo HTML
 ```
 
 ### Apresentação em HTML (arquivo único, sem framework)
@@ -164,7 +162,7 @@ Modelo de referência: a apresentação do Hackathon Terra Signal ([apresentacao
 Adaptações para este trabalho:
 - **Poucas animações:** com 4 slides, usar animação por clique só onde ela conta a história (por exemplo, revelar a comparação "modelo × regra atual" no Slide 3).
 - **Notas com `data-who` e `data-time`** em todos os slides, para o fluxo "slides e fala juntos" e para cronometrar o ensaio.
-- **Números só no bloco JSON:** depois do congelamento dos resultados (01/12), qualquer ajuste é feito ali.
+- **Números só no bloco JSON:** depois do congelamento dos resultados (05/12), qualquer ajuste é feito ali.
 
 ### Link da apresentação
 - **GitHub Pages** (grátis em repositório público): gera um link que qualquer pessoa abre, no formato `https://<usuário>.github.io/<repositório>/`.
