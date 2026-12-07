@@ -264,7 +264,7 @@ h1 em.destaque { color: var(--destaque); }
 <!-- 2 · COMO A ANÁLISE FUNCIONA (Ana) -->
 <section class="slide s2" id="s2" data-steps="1">
   <div class="rotulo">Como a análise funciona</div>
-  <h1>Um quarto vazio custa o valor da reserva, então <em class="destaque">a&nbsp;prioridade junta a probabilidade de cancelar e o valor</em></h1>
+  <h1>Nem toda reserva vale o mesmo, então <em class="destaque">a&nbsp;prioridade junta a probabilidade de cancelar e o valor</em></h1>
   <div class="duas">
     <div class="bloco apagavel" data-apaga="1">
       <h2>O modelo estima a probabilidade de cancelar</h2>
@@ -287,7 +287,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>No gráfico, a linha tracejada é a reserva média; <b>em vermelho, o que cancela mais que ela</b>.</li>
       <li>Como ler: 37% quer dizer que, <b>de cada 100 reservas iguais a esta, cerca de 37 cancelam</b>.</li>
       <li>As três que mais pesam, partindo da reserva média, que tem 23%: agência online, 37%, contra 12% das demais origens; sem pedido especial, 35%, contra 12% de quem fez pedido; mais de 25 dias de antecedência, 27%, contra 15% de quem reserva até 8 dias antes.</li>
-      <li>[Clique] Mas a probabilidade sozinha não basta. <b>Um quarto vazio custa o valor da reserva.</b> Por isso a prioridade multiplica a probabilidade pelo valor.</li>
+      <li>[Clique] Mas a probabilidade sozinha não basta. <b>Nem toda reserva vale o mesmo.</b> Por isso a prioridade multiplica a probabilidade pelo valor.</li>
       <li>Duas reservas reais de 2017. A tem 68% de chance de cancelar, mas vale € 135: prioridade 92. B tem 29%, mas vale € 1.520: prioridade 442.</li>
       <li><b>A ligação vai primeiro para B</b>: se B cancelar e o quarto ficar vazio, a receita perdida é muito maior.</li>
     </ul>
@@ -412,7 +412,7 @@ h1 em.destaque { color: var(--destaque); }
     </ul>
     <p class="perg"><b>Então o modelo não ajuda em 2017?</b> Ajuda pouco sobre só pelo valor: 1,9 ponto, com intervalo de −1,2 a 4,6, que inclui o zero. Em 2015 e 2016, foram 3,8 pontos nos dois períodos, mas com listas pequenas (230 e 303 ligações), e os intervalos também passam pelo zero nos dois.</p>
     <p class="perg"><b>Se a chance de o quarto ficar vazio ganhou em 2017, por que não usar já?</b> Porque mudar o critério depois de ver 2017 seria escolher pelo resultado do teste. A forma mais promissora ganhou 7,2 pontos em 2016 e só 0,7 em 2015.</p>
-    <p class="perg"><b>O que é o máximo possível?</b> A mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mesmo assim, a lista alcançaria 47%.</p>
+    <p class="perg"><b>Para que serve a régua?</b> Não é uma lista para usar: é a mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mostra até onde a ideia do quarto vazio poderia chegar: 47%. As estimativas já conseguem cerca de metade desse ganho.</p>
     <p class="perg"><b>E a regra simples?</b> Agência online primeiro, da maior para a menor antecedência. Não precisa de modelo e alcança 11,8% em 2017, pouco mais que ao acaso.</p>
   </aside>
 </section>
@@ -483,7 +483,7 @@ h1 em.destaque { color: var(--destaque); }
     {"nome": "pelo mês de chegada", "v": 0.4073, "d": [-4.75, 2.01, 5.58], "ic": [1.30, 8.64]},
     {"nome": "pelos quartos já reservados", "v": 0.4170, "d": [0.72, 7.24, 6.55], "ic": [2.69, 9.49]},
     {"nome": "pelos dois", "v": 0.4194, "d": [-2.23, 2.87, 6.79], "ic": [2.67, 9.67]},
-    {"nome": "Máximo possível: sabendo a ocupação final", "v": 0.4700, "d": [5.09, 9.77, 11.85], "ic": [8.72, 14.37], "teto": true}
+    {"nome": "Só como régua: sabendo a ocupação final", "v": 0.4700, "d": [5.09, 9.77, 11.85], "ic": [8.72, 14.37], "teto": true}
   ]
 }
 </script>
