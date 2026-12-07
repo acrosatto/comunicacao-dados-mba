@@ -203,6 +203,8 @@ h1 em.destaque { color: var(--destaque); }
   #painel, #contador, #setas, #roteiro { display: none !important; }
   @page { size: 1280px 720px; margin: 0; }
 }
+.a2 .bar { position: relative; }
+.a2 .base-meta { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; color: var(--destaque); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -438,12 +440,13 @@ h1 em.destaque { color: var(--destaque); }
     <ul>
       <li>Só se perguntarem. As barras mostram quanto da receita perdida de 2017 cada lista alcança, com o mesmo número de ligações. As colunas comparam cada lista com a prioridade.</li>
       <li><b>A escolha foi feita só com 2015 e 2016.</b> O ano de 2017 mediu a lista escolhida e não mudou nada.</li>
+      <li><b>Os 35,2% da prioridade são a base da meta do slide 5</b>: ao menos 35% da receita perdida de setembro a dezembro, 105 mil euros.</li>
       <li>O valor é o que mais pesa: só pelo valor, a lista já alcança 33,2%. A probabilidade refina a ordem.</li>
       <li>Com a chance de o quarto ficar vazio, a lista alcançaria de 40,7% a 41,9% em 2017. É a primeira candidata a melhorar a lista.</li>
     </ul>
     <p class="perg"><b>Então o modelo não ajuda em 2017?</b> Ajuda pouco sobre só pelo valor: 1,9 ponto, com intervalo de −1,2 a 4,6, que inclui o zero. Em 2015 e 2016, foram 3,8 pontos nos dois períodos, mas com listas pequenas (230 e 303 ligações), e os intervalos também passam pelo zero nos dois.</p>
     <p class="perg"><b>Se a chance de o quarto ficar vazio ganhou em 2017, por que não usar já?</b> Porque mudar o critério depois de ver 2017 seria escolher pelo resultado do teste. A forma mais promissora ganhou 7,2 pontos em 2016 e só 0,7 em 2015.</p>
-    <p class="perg"><b>Para que serve a régua?</b> Só para comparar: é a mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mostra até onde a ideia do quarto vazio poderia chegar: 47%. As estimativas já conseguem cerca de metade desse ganho.</p>
+    <p class="perg"><b>Para que serve a régua?</b> Só para comparar: é a mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mostra até onde a ideia do quarto vazio poderia chegar: 47,0%. As estimativas chegam a 40,7%, 41,7% e 41,9%.</p>
     <p class="perg"><b>E a regra simples?</b> Agência online primeiro, da maior para a menor antecedência. Não precisa de modelo e alcança 11,8% em 2017, pouco mais que ao acaso.</p>
   </aside>
 </section>
@@ -702,7 +705,7 @@ const num = (v, c) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maxi
     <tr><th></th><th></th><th>ago–dez/2015</th><th>ago–dez/2016</th><th>jan–ago/2017</th></tr>` +
     D.listas_anexo.map(l => l.sep ? `<tr class="sep"><td colspan="5">${esc(l.sep)}</td></tr>` : `
     <tr class="${l.foco ? 'foco' : l.teto ? 'teto' : ''}"><td>${esc(l.nome)}</td>
-      <td class="b"><div class="bar"><i style="width:${Math.round(l.v * 660)}px"></i>${num(l.v * 100, 1)}%</div></td>
+      <td class="b"><div class="bar"><i style="width:${Math.round(l.v * 660)}px"></i>${num(l.v * 100, 1)}%${l.foco ? `<span class="base-meta" style="left:${Math.round(l.v * 660) + 80}px">base da meta</span>` : ''}</div></td>
       ${l.d ? `<td>${cel(l.d[0])}</td><td>${cel(l.d[1])}</td><td>${cel(l.d[2])}${l.ic ? ` <small>(${num(l.ic[0], 1)} a ${num(l.ic[1], 1)})</small>` : ''}</td>` : '<td>–</td><td>–</td><td>–</td>'}</tr>`).join('');
 }
 
