@@ -5,7 +5,7 @@
 - **Período:** chegadas de julho de 2015 a agosto de 2017.
 - **Fonte:** Antonio, Almeida e Nunes (2019), *Hotel booking demand datasets*, Data in Brief. Versão em CSV distribuída pelo TidyTuesday (11/02/2020) e pelo Kaggle.
 
-Este é o dicionário final. As evidências de cada decisão estão nos notebooks: qualidade, vazamento e escopo no [01_escopo_e_limpeza](../analise/01_escopo_e_limpeza.ipynb) (seção 6), forma de cada variável no [03_variaveis](../analise/03_variaveis.ipynb) (seção 4) e o modelo final no [06_modelo](../analise/06_modelo.ipynb) (seção 9).
+Este é o dicionário final. As evidências de cada decisão estão nos notebooks: qualidade, vazamento e escopo no [01_escopo_e_limpeza](../analise/01_escopo_e_limpeza.ipynb) (seções 4 e 5), forma de cada variável no [03_variaveis](../analise/03_variaveis.ipynb) (seção 4) e o modelo final no [06_modelo](../analise/06_modelo.ipynb) (seção 9).
 
 ## Como ler
 

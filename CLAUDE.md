@@ -32,13 +32,15 @@ O `projeto.md` é a referência para enunciado, motivos da escolha da base, rote
 | `analise/09_avaliacao_final.ipynb` | A avaliação em 2017, feita uma vez, e o que 2017 confirma e o que não confirma |
 | `analise/10_onde_esta_a_perda.ipynb` | O tamanho da perda em dois anos, a temporada e os dados do City em 2015 |
 | `analise/11_ligacao_e_diaria.ipynb` | A receita perdida que cada ligação alcança em 2017, ao lado da diária dos quartos |
+| `analise/12_plano_set_dez.ipynb` | O plano de setembro a dezembro de 2017, com a premissa de que esses meses repetem 2016 |
 | `analise/funcoes.py` | Funções usadas pelos notebooks |
-| `apresentacao/apresentacao.html` | A apresentação, num único arquivo HTML |
+| `apresentacao/apresentacao_4_slides.html` | A apresentação, num único arquivo HTML |
+| `apresentacao/roteiro_4_slides.html` | O roteiro da fala, com os tempos |
 
 
 ## Como rodar
 
-Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_` a `11_`), leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas estão no `requirements.txt`.
+Jupyter, pelo Anaconda, ou VS Code. Os notebooks ficam em `analise/`, numerados na ordem de leitura (`01_` a `12_`), leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas estão no `requirements.txt`.
 
 ## Como colaborar
 

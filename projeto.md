@@ -142,7 +142,7 @@ comunicacao/
 ├── projeto.md               # este arquivo
 ├── requirements.txt         # bibliotecas dos notebooks
 ├── dados/                   # base original (CSV) e dicionário de dados
-├── analise/                 # notebooks da análise (01_ a 10_) e funcoes.py
+├── analise/                 # notebooks da análise (01_ a 12_) e funcoes.py
 └── apresentacao/            # apresentação em um único arquivo HTML
 ```
 

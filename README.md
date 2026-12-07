@@ -12,7 +12,7 @@ Dois hotéis em Portugal perdem receita quando uma reserva cancela e o quarto fi
 
 | Arquivo ou pasta | Conteúdo |
 |---|---|
-| [apresentacao/apresentacao.html](apresentacao/apresentacao.html) | A apresentação. Baixe, abra no navegador e avance com as setas; a tecla `N` mostra as notas |
+| [apresentacao/apresentacao_4_slides.html](apresentacao/apresentacao_4_slides.html) | A apresentação. Baixe, abra no navegador e avance com as setas; a tecla `N` mostra as notas |
 | [projeto.md](projeto.md) | Enunciado, base escolhida e motivos, roteiro dos slides, cronograma e modelo da apresentação |
 | [CLAUDE.md](CLAUDE.md) | Instruções para agentes de IA que trabalham no repositório |
 | `dados/` | Base original (CSV) e [dicionário de dados](dados/dicionario_hotel_bookings.md) |
@@ -32,6 +32,7 @@ Dois hotéis em Portugal perdem receita quando uma reserva cancela e o quarto fi
 | 8. A avaliação em 2017 | O modelo e as listas medidos uma vez nas reservas de 2017, e o que 2017 confirma e o que não confirma | [09](analise/09_avaliacao_final.ipynb) |
 | 9. O tamanho do problema | A receita perdida em dois anos, a temporada e os dados do City Hotel em 2015 | [10](analise/10_onde_esta_a_perda.ipynb) |
 | 10. Quanto vale uma ligação | A receita perdida que cada ligação da lista alcança em 2017, ao lado da diária dos quartos do mesmo período | [11](analise/11_ligacao_e_diaria.ipynb) |
+| 11. O plano de setembro a dezembro | Quanto da receita perdida a lista alcança de setembro a dezembro de 2017, com a premissa de que esses meses repetem 2016 | [12](analise/12_plano_set_dez.ipynb) |
 
 ## Limitações
 
@@ -56,7 +57,7 @@ Dois hotéis em Portugal perdem receita quando uma reserva cancela e o quarto fi
 
 ## Como rodar a análise
 
-Abra os notebooks de `analise/` no Jupyter (pelo Anaconda) ou no VS Code e rode na ordem, de `01` a `11`. Eles leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas e as versões estão no [requirements.txt](requirements.txt).
+Abra os notebooks de `analise/` no Jupyter (pelo Anaconda) ou no VS Code e rode na ordem, de `01` a `12`. Eles leem a base de `../dados/hotel_bookings.csv` e importam o `funcoes.py` da mesma pasta. As bibliotecas e as versões estão no [requirements.txt](requirements.txt).
 
 ## Como colaboramos
 
