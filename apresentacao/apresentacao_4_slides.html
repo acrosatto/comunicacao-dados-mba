@@ -90,7 +90,7 @@ h1 em.destaque { color: var(--destaque); }
 .decide b { color: var(--destaque); }
 
 /* slide 3 */
-.s3 .sob { font-size: 20px; color: var(--cinza); margin: 18px 0 18px; }
+.s3 .sob { font-size: 20px; color: var(--cinza); margin: 12px 0 10px; }
 .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
 .grades .n { font-size: 46px; font-weight: 700; line-height: 1.1; color: var(--texto); font-variant-numeric: tabular-nums; }
 .grades .nome { font-size: 21px; font-weight: 600; color: var(--texto); margin-bottom: 14px; }
@@ -120,8 +120,14 @@ h1 em.destaque { color: var(--destaque); }
 .onde { font-size: 19px; color: var(--texto); margin: 12px 0 12px; }
 .onde b { color: var(--ink); }
 .s3 .legenda { font-size: 15px; color: var(--cinza); margin-top: 10px; }
+.s3 .ponte { font-size: 20px; color: var(--texto); border-left: 5px solid var(--destaque-vivo); background: var(--destaque-claro); padding: 6px 18px; margin-top: 8px; border-radius: 0 6px 6px 0; }
+.s3 .ponte b { color: var(--destaque); }
 .pergunta.pedido { font-size: 22px; margin-top: 28px; }
-.s4 #g-regua { margin: 14px 0 14px; }
+.s4 #g-regua { margin: 6px 0 12px; }
+.s4 .conta b.nw { white-space: nowrap; }
+.s4 .conta { font-size: 20px; color: var(--texto); margin-top: 12px; }
+.s4 .conta b { color: var(--ink); }
+.s4 .conta b.verde { color: var(--destaque); }
 .s4 .ramo { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: stretch; margin-top: auto; }
 .s4 .ramo .pergunta.pedido { font-size: 20px; margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 10px 20px; }
 .s4 .ramo .pergunta.pedido p { margin-top: 2px; }
@@ -323,6 +329,7 @@ h1 em.destaque { color: var(--destaque); }
   <p class="sob">Nas três listas, a equipe liga para 10% das reservas novas de cada semana, cerca de <span data-v="ligacoes_semana"></span> ligações. Só muda quem recebe a ligação primeiro.</p>
   <div class="grades" id="g-listas"></div>
   <p class="legenda">Cada quadrado é € 1 de receita perdida. Em rosa, o que fica fora da lista.</p>
+  <p class="ponte passo" data-passo="2">Em dinheiro: a lista pela prioridade alcança <b><span data-v="alcancada"></span></b> dos <span data-v="ret_total"></span> de receita perdida de jan–ago/2017, <b>35%</b>.</p>
   <div class="fonte">Simulação: reservas feitas e com chegada em jan–ago/2017 · só pelo valor: € <span data-cem="L_valor"></span> de cada € 100 · ligar não garante recuperar</div>
   <aside class="notes" data-who="Caio" data-time="1:45">
     <ul>
@@ -331,7 +338,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>Cada quadro são 100 euros de receita perdida. Ligando ao acaso, a lista alcança 9.</li>
       <li>[Clique] Começando por quem tem mais chance de cancelar, 16.</li>
       <li>[Clique] Pela prioridade, <b>35: mais que o dobro</b>, com as mesmas ligações.</li>
-      <li>Em dinheiro, são 169 mil dos 481 mil euros de receita perdida nas reservas feitas e com chegada entre janeiro e agosto de 2017.</li>
+      <li>Em dinheiro, são <b>169 mil dos 481 mil euros</b> de receita perdida nas reservas feitas e com chegada entre janeiro e agosto de 2017: <b>35%</b>. Guardem esse número: é dele que sai a meta do próximo slide.</li>
       <li><b>Ligar não garante recuperar.</b> É a receita que estava em jogo nas reservas para as quais a equipe ligaria. Quanto a ligação recupera, a base não mostra.</li>
     </ul>
     <p class="trans">Transição: "Por isso, a nossa recomendação tem duas partes: ligar e medir."</p>
@@ -343,6 +350,7 @@ h1 em.destaque { color: var(--destaque); }
 <section class="slide s4" id="s4" data-steps="3">
   <div class="rotulo">Recomendação e próximos passos</div>
   <h1>Até dezembro, a meta da equipe é <em class="destaque">recuperar até <span data-v="plano_teto"></span></em> da receita perdida de 2017</h1>
+  <p class="conta">Pela premissa, set–dez terão <b><span data-v="plano_perda"></span></b> de receita perdida. A lista alcança <b>35%</b> disso, como em jan–ago: <b class="verde nw"><span data-v="plano_teto"></span></b>.</p>
   <div id="g-regua"></div>
   <div class="ramo">
     <div class="pergunta pedido passo" data-passo="1"><b>Decisão para a Diretoria</b><p>Começar em setembro, com cerca de <span data-v="plano_semana"></span> ligações por semana (<span data-v="plano_ligacoes"></span> até dezembro). Para medir o resultado, metade da lista fica sem ligação, por sorteio.</p></div>
@@ -352,12 +360,12 @@ h1 em.destaque { color: var(--destaque); }
       <div class="passo" data-passo="3"><b>2. Ocupar o quarto que ficaria vago</b><p>O hóspede avisa antes, e o hotel ganha tempo para revender o quarto.</p></div>
     </div>
   </div>
-  <div class="fonte">Realizado: jan–ago/2017 · Projeção: premissa do negócio, set–dez/2017 repete set–dez/2016 · dois hotéis em Portugal, antes da pandemia · o modelo mostra associação, não causa</div>
+  <div class="fonte">Realizado: jan–ago/2017 · Projeção: premissa do negócio, set–dez/2017 repete set–dez/2016</div>
   <aside class="notes" data-who="Caio" data-time="1:30">
     <ul>
       <li><b>O ano de 2017.</b> Estamos no fim de agosto. A linha cinza é a receita perdida que já aconteceu: <b>481 mil euros</b> de janeiro a agosto.</li>
       <li>Daqui para frente, uma premissa do negócio: setembro a dezembro repetem 2016. Sem ligações, o ano fecha com <b>779 mil</b>, a linha vermelha. Quase tudo vem em novembro e dezembro, a faixa cinza: a baixa temporada tem 90% da receita perdida de setembro a dezembro.</li>
-      <li>A equipe liga para 10% das reservas novas de cada semana: cerca de 41 por semana, 739 até dezembro. Nas reservas dessa lista estão <b>105 mil euros</b>. Essa é a meta: se a equipe recuperar tudo, o ano fecha com <b>674 mil</b>, a linha verde. Se nenhuma ligação mudar o desfecho, fica nos 779 mil.</li>
+      <li>A equipe liga para 10% das reservas novas de cada semana: cerca de 41 por semana, 739 até dezembro. Desses 779, 297 mil são de setembro a dezembro. A lista alcança 35% disso, como em janeiro a agosto: <b>105 mil euros</b>. Essa é a meta: se a equipe recuperar tudo, o ano fecha com <b>674 mil</b>, a linha verde. Se nenhuma ligação mudar o desfecho, fica nos 779 mil.</li>
       <li>[Clique] <b>A decisão é começar em setembro, com cerca de 41 ligações por semana e a meta de até 105 mil.</b> Para saber quanto foi recuperado de verdade, metade da lista fica sem ligação, por sorteio. A diferença entre quem recebeu e quem não recebeu a ligação é o que a equipe recuperou. (Dizer "quem recebeu" e "quem não recebeu", para não confundir com as reservas A e B.)</li>
       <li>[Clique] Cada ligação pode recuperar de duas formas. A primeira é <b>reverter o cancelamento</b>: o hóspede confirma a viagem, ou aceita uma reserva com garantia, e vem.</li>
       <li>[Clique] A segunda é <b>ocupar o quarto que ficaria vago</b>: o hóspede avisa antes, e o hotel ganha tempo para revender.</li>
@@ -613,7 +621,7 @@ document.getElementById('g-listas').innerHTML = D.listas_2017.map((l, k) => `
 document.querySelectorAll('[data-eur]').forEach(e => { e.textContent = eur(Math.round(D[e.dataset.eur])); });
 {
   // 4. receita perdida acumulada em 2017: realizada até agosto; depois, sem ligações e com a meta atingida (12_plano_set_dez)
-  const W = 1072, H = 262, ml = 0, mr = 262, mt = 12, mb = 30, CZ = '#6b7178', CINZA = '#8a9097';
+  const W = 1072, H = 228, ml = 0, mr = 262, mt = 12, mb = 30, CZ = '#6b7178', CINZA = '#8a9097';
   const VERDE = getComputedStyle(document.documentElement).getPropertyValue('--destaque-vivo').trim();
   const VERDE_T = getComputedStyle(document.documentElement).getPropertyValue('--destaque').trim();
   const VERM = getComputedStyle(document.documentElement).getPropertyValue('--vermelho').trim();
