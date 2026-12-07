@@ -10,7 +10,7 @@
    cinza = contexto. O amarelo vivo só preenche; na letra, um tom mais escuro, para dar leitura. Um foco por clique. */
 :root {
   --ink: #1f2328; --texto: #3d434a; --cinza: #6b7178; --marca-cz: #8a9096; --barra-cz: #c4c8cc; --linha: #e4e6e9; --fundo: #ffffff;
-  --destaque: #b88600; --destaque-vivo: #f2b91d; --destaque-claro: #fffaeb;   /* letra · preenchimento · fundo */
+  --destaque: #2e7d4f; --destaque-vivo: #3a9d5d; --destaque-claro: #eef7f1;   /* letra · preenchimento · fundo */
   --vermelho: #b6392d;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -90,7 +90,7 @@ h1 em.destaque { color: var(--destaque); }
 .decide b { color: var(--destaque); }
 
 /* slide 3 */
-.s3 .sob { font-size: 20px; color: var(--cinza); margin: 24px 0 22px; }
+.s3 .sob { font-size: 20px; color: var(--cinza); margin: 18px 0 18px; }
 .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
 .grades .n { font-size: 46px; font-weight: 700; line-height: 1.1; color: var(--texto); font-variant-numeric: tabular-nums; }
 .grades .nome { font-size: 21px; font-weight: 600; color: var(--texto); margin-bottom: 14px; }
@@ -106,10 +106,20 @@ h1 em.destaque { color: var(--destaque); }
 .passos3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 26px; }
 .passos3 > div { border: 1px solid var(--linha); border-top: 4px solid var(--barra-cz); border-radius: 0 0 8px 8px; padding: 14px 18px 16px; }
 .passos3 > div.forte { border-top-color: var(--destaque-vivo); }
-.passos3 .n { width: 32px; height: 32px; border-radius: 50%; background: var(--destaque-vivo); color: var(--ink); font-weight: 700; font-size: 17px; display: grid; place-items: center; margin-bottom: 8px; }
+.passos3 .n { width: 32px; height: 32px; border-radius: 50%; background: var(--destaque-vivo); color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; margin-bottom: 8px; }
 .passos3 b { display: block; font-size: 21px; color: var(--ink); margin-bottom: 4px; }
 .passos3 p { font-size: 17px; line-height: 1.4; color: var(--texto); }
-.capitulo { display: grid; grid-template-columns: 190px 1fr; gap: 28px; align-items: center; border-left: 5px solid var(--vermelho); padding: 4px 0 4px 24px; margin-top: 40px; }
+.capitulo { font-size: 17px; color: var(--cinza); margin-top: 22px; }
+.capitulo b { color: var(--texto); }
+.passos3.formas { grid-template-columns: 1fr 1fr; margin-top: 0; }
+.esforco { font-size: 19px; color: var(--texto); margin: 16px 0 8px; }
+.esforco .nw { white-space: nowrap; }
+.esforco b { color: var(--ink); }
+.esforco .seta { color: var(--cinza); margin: 0 7px; }
+#g-regua svg { width: 100%; height: auto; display: block; }
+.onde { font-size: 19px; color: var(--texto); margin: 12px 0 12px; }
+.onde b { color: var(--ink); }
+.s3 .legenda { font-size: 15px; color: var(--cinza); margin-top: 10px; }
 .pergunta.pedido { font-size: 22px; margin-top: 28px; }
 .capitulo svg { width: 190px; height: auto; display: block; }
 .capitulo h2 { font-size: 26px; font-weight: 650; margin-bottom: 6px; }
@@ -128,7 +138,7 @@ h1 em.destaque { color: var(--destaque); }
 .anexo .nota b { color: var(--ink); }
 .a1 .corpo { display: grid; grid-template-columns: 620px 1fr; column-gap: 48px; margin-top: 18px; }
 .a1 #g-razoes { display: block; width: 100%; height: auto; }
-.a1 .matriz td.certo { background: #f1f2f4; }
+.a1 .matriz td.nw, .a1 .matriz th { white-space: nowrap; }
 .a1 .dir { display: grid; row-gap: 15px; align-content: start; }
 .a2 #t-listas { margin-top: 16px; }
 .a2 #t-listas td { padding: 0 8px; height: 33px; }
@@ -183,8 +193,8 @@ h1 em.destaque { color: var(--destaque); }
   <svg id="g-capa" viewBox="0 0 1280 290" aria-hidden="true"></svg>
   <div class="texto-capa">
     <div>
-      <div class="rotulo">Hotel Booking Demand · regressão logística</div>
-      <h1>O problema não é o cancelamento, é o quarto vazio</h1>
+      <div class="rotulo">Hotel Booking Demand · 2015 a 2017</div>
+      <h1>Para quais reservas ligar primeiro</h1>
     </div>
     <div>
       <svg id="g-quarto" viewBox="0 0 456 124" aria-hidden="true">
@@ -239,8 +249,8 @@ h1 em.destaque { color: var(--destaque); }
       </div>
     </div>
     <div class="bloco passo" data-passo="2">
-      <h2>Na baixa temporada, o quarto cancelado fica vazio</h2>
-      <p class="sob">Do valor cancelado, a parte que ficou em quarto vazio</p>
+      <h2>Na baixa temporada, € <span data-cem="baixa_vazio"></span> de cada € 100 cancelados ficam em quarto vazio</h2>
+      <p class="sob">Em cada temporada: de cada € 100 cancelados, quanto ficou em quarto vazio</p>
       <div id="g-temporada"></div>
       <p class="fecho">A baixa temporada tem <b><span data-v="baixa_reservas"></span> das reservas</b> e <b class="vermelho"><span data-v="baixa_perda"></span> da receita perdida</b>.</p>
     </div>
@@ -252,7 +262,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>Analisamos dois hotéis em Portugal, de 2015 a 2017, nas reservas em que o hóspede cancela sem custo.</li>
       <li>Em dois anos, foram <b>11,9 milhões de euros</b> em reservas canceladas.</li>
       <li>[Clique] Mas o cancelamento só custa quando o quarto fica vazio. Na maior parte das vezes, o hotel revende: 9,2 milhões. Sobraram <b>2,7 milhões em quartos vazios. Essa é a receita perdida</b>, e é o nosso problema.</li>
-      <li>[Clique] Onde está esse dinheiro? Na alta temporada, quando um hóspede cancela, o hotel revende quase tudo: só 8% do valor cancelado fica vazio. Na baixa temporada, <b>66% fica vazio</b>.</li>
+      <li>[Clique] Onde está esse dinheiro? Na alta temporada, quando um hóspede cancela, o hotel revende quase tudo: de cada 100 euros cancelados, só 8 ficam em quarto vazio. Na baixa temporada, <b>66 de cada 100 ficam vazios</b>.</li>
       <li>Por isso a baixa temporada, com um quarto das reservas, tem <b>43% da receita perdida</b>.</li>
       <li>[Clique] A equipe de receita pode ligar para confirmar reservas, mas não para todas. A pergunta é: <b>para quais ligar primeiro?</b></li>
     </ul>
@@ -276,13 +286,13 @@ h1 em.destaque { color: var(--destaque); }
       <h2>A prioridade: probabilidade × valor</h2>
       <p class="sob">Duas reservas reais de 2017</p>
       <div id="g-reservas"></div>
-      <p class="decide"><b>A ligação vai primeiro para B.</b> B cancela menos, mas vale <span id="vezes"></span> vezes mais.</p>
+      <p class="decide"><b>A ligação vai primeiro para B.</b> B cancela menos, mas o valor de B é <span id="vezes"></span> vezes o de A.</p>
     </div>
   </div>
-  <div class="fonte">Regressão logística com 11 informações que o hotel tem na hora de ligar (anexo 1) · valor = diária × noites × quartos</div>
+  <div class="fonte">Probabilidade estimada com 11 informações que o hotel tem na hora de ligar (anexo 1) · valor = diária × noites × quartos</div>
   <aside class="notes" data-who="Ana" data-time="2:00">
     <ul>
-      <li>Para saber para quais reservas ligar, primeiro estimamos a <b>probabilidade de cada reserva cancelar</b>, com uma regressão logística.</li>
+      <li>Para saber para quais reservas ligar, primeiro estimamos a <b>probabilidade de cada reserva cancelar</b>.</li>
       <li>A base tem 32 colunas. O modelo final usa 11 informações, que o hotel já tem na hora de ligar. Deixamos de fora o que só se sabe depois, como o país do hóspede, o quarto entregue e as alterações.</li>
       <li>No gráfico, a linha tracejada é a reserva média; <b>em vermelho, o que cancela mais que ela</b>.</li>
       <li>Como ler: 37% quer dizer que, <b>de cada 100 reservas iguais a esta, cerca de 37 cancelam</b>.</li>
@@ -299,10 +309,11 @@ h1 em.destaque { color: var(--destaque); }
 <!-- 3 · EVIDÊNCIAS E INTERPRETAÇÃO (Caio) -->
 <section class="slide s3" id="s3" data-steps="2">
   <div class="rotulo">Evidências e interpretação</div>
-  <h1>De cada € 100 de receita perdida, <em class="destaque">a lista pela prioridade alcança € 35</em>; a lista pela probabilidade, € 16</h1>
-  <p class="sob">Cada quadrado é € 1 de receita perdida. Em rosa, o que fica fora da lista.</p>
+  <h1>Com as mesmas ligações, <em class="destaque">a lista pela prioridade alcança € 35</em> de cada € 100 perdidos; pela probabilidade, € 16</h1>
+  <p class="sob">Nas três listas, a equipe liga para 10% das reservas novas de cada semana, cerca de <span data-v="ligacoes_semana"></span> ligações. Só muda quem recebe a ligação primeiro.</p>
   <div class="grades" id="g-listas"></div>
-  <div class="fonte">Simulação: reservas feitas e com chegada em jan–ago/2017, 10% por semana (cerca de <span data-v="ligacoes_semana"></span> ligações) · só pelo valor: € <span data-cem="L_valor"></span> de cada € 100 · ligar não garante recuperar</div>
+  <p class="legenda">Cada quadrado é € 1 de receita perdida. Em rosa, o que fica fora da lista.</p>
+  <div class="fonte">Simulação: reservas feitas e com chegada em jan–ago/2017 · só pelo valor: € <span data-cem="L_valor"></span> de cada € 100 · ligar não garante recuperar</div>
   <aside class="notes" data-who="Caio" data-time="1:45">
     <ul>
       <li>Simulamos 2017, um ano que o modelo não tinha visto. Ninguém fez essas ligações.</li>
@@ -319,34 +330,30 @@ h1 em.destaque { color: var(--destaque); }
 </section>
 
 <!-- 4 · RECOMENDAÇÃO E PRÓXIMOS PASSOS (Caio) -->
-<section class="slide s4" id="s4" data-steps="4">
+<section class="slide s4" id="s4" data-steps="3">
   <div class="rotulo">Recomendação e próximos passos</div>
-  <h1>Ligar pela prioridade e <em class="destaque">medir quanto a ligação recupera</em></h1>
-  <div class="passos3">
-    <div><div class="n">1</div><b>Calcular a prioridade</b><p>Na ligação de confirmação: probabilidade de cancelar × valor da reserva.</p></div>
-    <div class="passo" data-passo="1"><div class="n">2</div><b>Ligar do topo da lista</b><p>Até onde a equipe der conta, para confirmar a viagem ou oferecer uma reserva com garantia.</p></div>
-    <div class="forte passo" data-passo="2"><div class="n">3</div><b>Medir o efeito</b><p>Cada ligação alcança <span data-eur="por_ligacao"></span>, em média. Um teste mostra quanto ela recupera.</p></div>
+  <h1>Em set–dez, a lista alcança até <span data-v="plano_teto"></span> de receita perdida; <em class="destaque">um teste mostra quanto disso a ligação recupera</em></h1>
+  <p class="esforco">Premissa: set–dez/2017 repete set–dez/2016<span class="seta">→</span>cerca de <b><span data-v="plano_semana"></span> ligações por semana</b><span class="seta">→</span><b><span data-v="plano_ligacoes"></span> ligações</b> em <span data-v="plano_semanas"></span> semanas</p>
+  <div id="g-regua"></div>
+  <p class="onde"><b>Onde queremos trabalhar:</b> acima do custo das ligações. Nov e dez, na baixa temporada, têm <b><span data-v="plano_baixa"></span> da receita perdida</b> do período. Onde ficamos depende de em que cada ligação se transforma:</p>
+  <div class="passos3 formas">
+    <div class="passo" data-passo="1"><b>Recuperação do cancelamento</b><p>O hóspede confirma a viagem ou aceita uma reserva com garantia, e vem. O quarto não fica vazio.</p></div>
+    <div class="passo" data-passo="2"><b>Cancelamento conhecido</b><p>O hóspede avisa antes que vai cancelar. Com mais tempo, o hotel pode revender o quarto, se houver procura.</p></div>
   </div>
-  <div class="pergunta pedido passo" data-passo="3"><b>Decisão para a Diretoria:</b> começar com um teste A/B. Ligamos para metade da lista, por sorteio, e comparamos os cancelamentos com os da outra metade.</div>
-  <div class="capitulo passo" data-passo="4">
-    <svg id="g-capitulo" viewBox="0 0 150 96" aria-hidden="true"></svg>
-    <div>
-      <h2>Próximo capítulo: a chance de o quarto ficar vazio</h2>
-      <p class="texto">É o que faz o cancelamento custar. Em 2017, incluí-la na prioridade subiria o alcance de € <span data-cem="L_prioridade"></span> para <b><span data-v="vaga_alcance"></span></b> de cada € 100 perdidos. Em 2015 e 2016, o ganho mudou de um período para o outro: antes de usar, medir mais.</p>
-    </div>
-  </div>
-  <div class="fonte">Limitações: dois hotéis em Portugal, de 2015 a 2017, antes da pandemia · o modelo mostra associação, não causa · a receita perdida é estimada (anexo 1)</div>
+  <div class="pergunta pedido passo" data-passo="3"><b>Decisão para a Diretoria:</b> começar em setembro com um teste A/B: metade da lista recebe a ligação, por sorteio, e o teste mede as duas formas. Uma queda de 10 pontos pede <span data-v="teste_semanas"></span> semanas; o plano tem <span data-v="plano_semanas"></span>.</div>
+  <div class="fonte">Premissa do negócio: set–dez/2017 repete set–dez/2016 · dois hotéis em Portugal, antes da pandemia · o modelo mostra associação, não causa</div>
   <aside class="notes" data-who="Caio" data-time="1:30">
     <ul>
-      <li>A recomendação tem três passos.</li>
-      <li>Primeiro, calcular a prioridade de cada reserva na ligação de confirmação: probabilidade de cancelar × valor.</li>
-      <li>[Clique] Segundo, ligar do topo da lista para baixo, até onde a equipe der conta, para confirmar a viagem ou oferecer uma reserva com garantia.</li>
-      <li>[Clique] Terceiro, <b>medir o efeito</b>. Cada ligação alcança, em média, 76 euros de receita perdida. Só um teste diz quanto disso ela recupera e se paga o custo.</li>
-      <li>[Clique] <b>A decisão para a Diretoria é começar com um teste A/B.</b> Metade da lista, por sorteio, recebe a ligação; a outra metade, não. O sorteio deixa os dois grupos parecidos, e a diferença entre eles é o efeito da ligação. (Dizer "quem recebeu" e "quem não recebeu", para não confundir com as reservas A e B.)</li>
-      <li>[Clique] O próximo capítulo volta ao começo: <b>o problema não é o cancelamento, é o quarto vazio</b>. Em 2017, incluir na prioridade a chance de o quarto ficar vazio subiria o alcance de 35 para 41 a 42 de cada 100 euros perdidos. Em 2015 e 2016, o ganho mudou de um período para o outro. Por isso, é preciso medir mais antes de usar.</li>
+      <li><b>O plano.</b> Estamos em agosto de 2017 e propomos começar em setembro, até dezembro. Como premissa do negócio, setembro a dezembro repetem 2016.</li>
+      <li>Com 10% das reservas novas de cada semana, são cerca de 41 ligações por semana, 739 em 18 semanas.</li>
+      <li>Pela prioridade, essas ligações alcançam até <b>105 mil euros</b> de receita perdida. É o teto: só acontece se toda ligação recuperar tudo o que alcança. O mínimo é <b>zero</b>.</li>
+      <li><b>Onde queremos trabalhar:</b> acima do custo das ligações. E o plano cai na baixa temporada: nov e dez têm 90% da receita perdida do período.</li>
+      <li>[Clique] A ligação pode virar uma <b>recuperação do cancelamento</b>: o hóspede confirma a viagem, ou aceita uma reserva com garantia, e vem.</li>
+      <li>[Clique] Ou um <b>cancelamento conhecido</b>: o hóspede avisa antes, e o hotel ganha tempo para revender o quarto, se houver procura. As duas disputam o mesmo quarto vazio.</li>
+      <li>[Clique] <b>A decisão para a Diretoria é começar em setembro com um teste A/B.</b> Metade da lista, por sorteio, recebe a ligação; a outra metade, não. A diferença entre quem recebeu e quem não recebeu é o efeito da ligação, e mostra onde ficamos entre zero e 105 mil. Para ver uma queda de 10 pontos, o teste precisa de 19 semanas; o plano tem 18. (Dizer "quem recebeu" e "quem não recebeu", para não confundir com as reservas A e B.)</li>
     </ul>
     <p class="trans">Fechamento: "Ligar primeiro para as reservas com mais receita em jogo, e medir quanto a ligação recupera. Obrigado."</p>
-    <p class="perg"><b>Se perguntarem.</b> Quanto tempo dura o teste? Depende do efeito que queremos enxergar. Na lista, 59% das reservas cancelam. Se a ligação baixar isso em 10 pontos, são 780 reservas, cerca de 13 semanas com 62 por semana; se baixar em 5 pontos, cerca de 50 semanas (5% de significância, 80% de poder). Os 10 pontos são uma suposição, e o resultado só fecha depois da data das viagens. Por que a chance de o quarto ficar vazio ainda não entra? A regra, escrita antes de medir, pedia um ganho de 2 pontos nos dois períodos de 2015 e 2016, e nenhuma das três formas da tabela conseguiu (anexo 2).</p>
+    <p class="perg"><b>Se perguntarem.</b> Por que repetir 2016? É uma premissa simples do negócio, para dar ordem de grandeza ao plano. Em jan–ago, a taxa de cancelamento subiu de 26,4% em 2016 para 31,9% em 2017; se a alta seguir, a receita perdida e o teto ficam acima da premissa. Por que só 41 ligações por semana, se em 2017 eram 62? Só contam as reservas feitas a partir de setembro, e setembro e outubro têm poucas: muitas chegadas desses meses foram reservadas antes. De onde vêm os 105 mil? São 35,2% dos 297 mil euros de receita perdida de set–dez/2016, a parte que a lista alcançou em jan–ago/2017. Quanto pode custar uma ligação? No teto, cada ligação alcança 141 euros; uma ligação mais cara que isso não se paga nem no melhor caso. E se o teste não fechar em dezembro? Com 18 semanas, ele fica no limite para uma queda de 10 pontos; uma queda de 5 pontos pediria 76 semanas. E o resultado só fecha depois da data das viagens. Pode ficar abaixo de zero? Pode, se a ligação fizer desistir alguém que viria e o quarto não for revendido; o teste também mede isso. O que vale mais, recuperar ou revender? A base não responde, porque não registra qual quarto cancelado foi revendido; na base toda, 43.017 cancelamentos foram avisados e 1.207 foram no-show, e 98% dos avisos vieram antes do dia da chegada. E a chance de o quarto ficar vazio? Fica para depois: a regra, escrita antes de medir, pedia 2 pontos de ganho nos dois períodos de 2015 e 2016, e nenhuma das três formas da tabela conseguiu (anexo 2).</p>
   </aside>
 </section>
 
@@ -366,8 +373,8 @@ h1 em.destaque { color: var(--destaque); }
         <table id="t-medidas"></table>
       </div>
       <div>
-        <h2>Matriz de confusão em 2017</h2>
-        <p class="sob">Em quartos. Corte em 29,9%, onde a fila da validação passa a cancelar menos que a média. Só avalia o modelo: a lista usa a prioridade.</p>
+        <h2>Precisão e recall em 2017, por tamanho da lista</h2>
+        <p class="sob">Fila pela probabilidade, com os limiares de 2015 e 2016. Precisão: da lista, quantos cancelam. Recall: dos cancelamentos, quantos estão na lista. Ao acaso, <span data-v="acaso_precisao"></span> cancelam.</p>
         <table id="t-matriz" class="matriz"></table>
       </div>
       <div class="nota"><b>Amostras:</b> 2015 e 2016 sorteados por reserva, 70% treino e 30% validação. Teste: jan–ago/2017, usado uma vez, depois das escolhas.</div>
@@ -386,7 +393,8 @@ h1 em.destaque { color: var(--destaque); }
     <p class="perg"><b>Como as variáveis foram escolhidas?</b> Stepwise pelo AIC no treino. Uma variável só entra se o AIC cair mais de 2 pontos e o efeito não contradisser a comparação direta nem inverter entre 2015 e 2016. Noites e diária não melhoram o AIC; tem agência e com bebê contradizem a comparação direta.</p>
     <p class="perg"><b>Por que agência online até 8 dias aparece separada?</b> É uma interação: na agência online, a reserva de última hora cancela bem menos. Por isso, as razões da origem valem para mais de 8 dias de antecedência, e as da antecedência, fora da agência online.</p>
     <p class="perg"><b>Algum efeito é frágil?</b> Quatro. Os efeitos da alta temporada e do hóspede sozinho vêm quase todos de 2015, o de cliente de grupo vem de 2016, e o de paga por empresa depende de blocos de quartos iguais.</p>
-    <p class="perg"><b>Por que o corte não usa custo?</b> A base não tem o custo da ligação nem quanto ela recupera. Um corte mais baixo acha mais cancelamentos, mas liga para mais gente que viria. Na recomendação, a equipe liga do topo da lista até onde der conta.</p>
+    <p class="perg"><b>Por que não há um ponto de corte?</b> A decisão não depende de um corte: a equipe liga do topo da lista até onde der conta. A tabela mostra a troca: uma lista maior acha mais cancelamentos (recall) e acerta menos por ligação (precisão). Para fixar um corte, seria preciso o custo da ligação e quanto ela recupera, que a base não tem.</p>
+    <p class="perg"><b>E o corte de 29,9% do notebook 06?</b> Serviu só para avaliar o modelo: é a probabilidade a partir da qual a fila da validação passa a cancelar menos que a média. Em 2017, ele põe 31,7% das reservas na lista, com precisão de 50,8% e recall de 52,6%, como na validação (49,8% e 52,6%).</p>
     <p class="perg"><b>Por que a acurácia não aparece?</b> Porque engana aqui: na validação, dizer que ninguém cancela acerta 72,8%, sem modelo. No corte, o modelo acerta 72,7%.</p>
     <p class="perg"><b>Por que só reservas sem depósito?</b> A ligação só faz sentido para quem ainda não deu garantia. As não reembolsáveis cancelam 99,4% e parecem blocos que agências seguram e devolvem.</p>
     <p class="perg"><b>E as linhas idênticas?</b> São, provavelmente, quartos da mesma reserva, e ficaram na base. Sem elas, todas as razões continuam do mesmo lado do 1.</p>
@@ -412,7 +420,7 @@ h1 em.destaque { color: var(--destaque); }
     </ul>
     <p class="perg"><b>Então o modelo não ajuda em 2017?</b> Ajuda pouco sobre só pelo valor: 1,9 ponto, com intervalo de −1,2 a 4,6, que inclui o zero. Em 2015 e 2016, foram 3,8 pontos nos dois períodos, mas com listas pequenas (230 e 303 ligações), e os intervalos também passam pelo zero nos dois.</p>
     <p class="perg"><b>Se a chance de o quarto ficar vazio ganhou em 2017, por que não usar já?</b> Porque mudar o critério depois de ver 2017 seria escolher pelo resultado do teste. A forma mais promissora ganhou 7,2 pontos em 2016 e só 0,7 em 2015.</p>
-    <p class="perg"><b>Para que serve a régua?</b> Não é uma lista para usar: é a mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mostra até onde a ideia do quarto vazio poderia chegar: 47%. As estimativas já conseguem cerca de metade desse ganho.</p>
+    <p class="perg"><b>Para que serve a régua?</b> Só para comparar: é a mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mostra até onde a ideia do quarto vazio poderia chegar: 47%. As estimativas já conseguem cerca de metade desse ganho.</p>
     <p class="perg"><b>E a regra simples?</b> Agência online primeiro, da maior para a menor antecedência. Não precisa de modelo e alcança 11,8% em 2017, pouco mais que ao acaso.</p>
   </aside>
 </section>
@@ -426,7 +434,7 @@ h1 em.destaque { color: var(--destaque); }
 <script type="application/json" id="dados">
 {
   "cascata": {"cancelada": 11.878, "revendida": 9.220, "vazia": 2.658},
-  "baixa_perda": 0.432, "baixa_reservas": 0.243,
+  "baixa_perda": 0.432, "baixa_vazio": 0.658, "baixa_reservas": 0.243,
   "temporada": [
     {"grupo": "Alta temporada", "meses": "jul–ago", "sem_reposicao": 0.08},
     {"grupo": "Demais meses", "meses": "mar–jun e set–out", "sem_reposicao": 0.202},
@@ -449,7 +457,7 @@ h1 em.destaque { color: var(--destaque); }
     {"nome": "pela prioridade", "v": 0.352, "foco": true}
   ],
   "por_ligacao": 76.04, "vaga_alcance": "€ 41 a € 42",
-  "ret_total": "€ 481 mil", "ligacoes": "2.226", "ligacoes_semana": "62",
+  "ret_total": "€ 481 mil", "ligacoes": "2.226", "alcancada": "€ 169 mil", "plano_teto": "€ 105 mil", "plano_semana": "41", "plano_ligacoes": "739", "plano_semanas": "18", "plano_baixa": 0.902, "teste_semanas": "19", "L_probabilidade": 0.161, "ligacoes_semana": "62",
   "razoes": [
     {"nome": "Origem: demais", "ref": "agência online", "v": 0.2155, "de": 0.2030, "ate": 0.2289},
     {"nome": "Origem: grupos", "ref": "agência online", "v": 0.3741, "de": 0.3471, "ate": 0.4032},
@@ -468,11 +476,14 @@ h1 em.destaque { color: var(--destaque); }
   "medidas": [
     ["AUC", "0,737", "0,731"],
     ["Cancelamento previsto", "26,7%", "29,4%"],
-    ["Cancelamento real", "27,2%", "31,9%"],
-    ["Precisão no corte", "49,8%", "50,8%"],
-    ["Recall no corte", "52,6%", "52,6%"]
+    ["Cancelamento real", "27,2%", "31,9%"]
   ],
-  "matriz": {"acima": {"cancelou": 6100, "veio": 5909}, "abaixo": {"cancelou": 5486, "veio": 18861}},
+  "volumes": [
+    {"nome": "10% da fila", "limiar": "59,4%", "reservas": "15,4%", "precisao": "63,7%", "recall": "29,0%"},
+    {"nome": "20% da fila", "limiar": "34,0%", "reservas": "22,6%", "precisao": "58,4%", "recall": "41,7%"},
+    {"nome": "40% da fila", "limiar": "27,4%", "reservas": "48,8%", "precisao": "46,2%", "recall": "71,8%"}
+  ],
+  "acaso_precisao": "31,9%",
   "listas_anexo": [
     {"nome": "Ao acaso", "v": 0.0917, "d": [-33.26, -39.03, -25.98]},
     {"nome": "Regra simples: agência online primeiro", "v": 0.1179, "d": [-24.68, -20.93, -23.36], "ic": [-25.40, -21.06]},
@@ -529,7 +540,7 @@ document.querySelectorAll('[data-mi]').forEach(e => { e.textContent = mi(D.casca
   document.getElementById('g-temporada').innerHTML = D.temporada.map(g => `
     <div class="grupo${g.foco ? ' foco' : ''}">
       <div class="nome">${esc(g.grupo)}<span>${esc(g.meses)}</span></div>
-      <div class="bar" title="${esc(g.grupo)}: ${pct(g.sem_reposicao)} do valor cancelado ficou vazio"><i style="width:${Math.round(g.sem_reposicao * W)}px"></i>${pct(g.sem_reposicao)}</div>
+      <div class="bar" title="${esc(g.grupo)}: ${pct(g.sem_reposicao)} do valor cancelado ficou vazio"><i style="width:${Math.round(g.sem_reposicao * W)}px"></i>€&nbsp;${Math.round(g.sem_reposicao * 100)}</div>
     </div>`).join('');
 }
 
@@ -588,16 +599,20 @@ document.getElementById('g-listas').innerHTML = D.listas_2017.map((l, k) => `
     <div class="q" role="img" aria-label="${cem(l.v)} de 100 quadrados">${Array.from({ length: 100 }, (_, j) => `<i${j < cem(l.v) ? ' class="cheio"' : ''}></i>`).join('')}</div>
   </div>`).join('');
 
-// 4. euros por ligação, arredondados; e a fachada pequena da capa (ilustração, sem dados)
+// 4. euros por ligação, arredondados; e a régua do slide 4
 document.querySelectorAll('[data-eur]').forEach(e => { e.textContent = eur(Math.round(D[e.dataset.eur])); });
 {
-  const VERMELHO = getComputedStyle(document.documentElement).getPropertyValue('--vermelho').trim();
-  const vazios = new Set(['0-2', '1-6', '2-4']);
-  let s = '';
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
-    s += `<rect x="${c * 19}" y="${r * 33}" width="15" height="24" rx="2" fill="${vazios.has(`${r}-${c}`) ? VERMELHO : '#d3d7db'}"/>`;
-  }
-  document.getElementById('g-capitulo').innerHTML = s;
+  // 4. régua: do mínimo (nenhuma ligação muda o desfecho) ao máximo (a receita perdida que a lista alcança)
+  const W = 1072, x0 = 2, x1 = W - 2, yb = 50, h = 16, TX = '#1f2328', CZ = '#6b7178';
+  let s = `<svg viewBox="0 0 ${W} 104" role="img" aria-label="De € 0 a ${esc(D.plano_teto)}">`;
+  s += `<rect x="${x0}" y="${yb}" width="${x1 - x0}" height="${h}" rx="3" fill="#e4e6e9"/>`;
+  s += `<rect x="${x0}" y="${yb - 10}" width="4" height="${h + 20}" fill="${CZ}"/>`;
+  s += `<rect x="${x1 - 4}" y="${yb - 10}" width="4" height="${h + 20}" fill="${TX}"/>`;
+  s += `<text x="${x0}" y="32" font-size="30" font-weight="700" fill="${CZ}">€\u00a00</text>`;
+  s += `<text x="${x1}" y="32" font-size="30" font-weight="700" fill="${TX}" text-anchor="end">${esc(D.plano_teto)}</text>`;
+  s += `<text x="${x0}" y="${yb + h + 30}" font-size="17" fill="${CZ}"><tspan font-weight="700" fill="${TX}">Mínimo:</tspan> nenhuma ligação muda o desfecho</text>`;
+  s += `<text x="${x1}" y="${yb + h + 30}" font-size="17" fill="${CZ}" text-anchor="end"><tspan font-weight="700" fill="${TX}">Máximo:</tspan> toda ligação recupera o que alcança</text>`;
+  document.getElementById('g-regua').innerHTML = s + '</svg>';
 }
 
 // anexo 1: razões de chances em escala logarítmica; vermelho = cancela mais que a referência, como no slide 2
@@ -624,10 +639,8 @@ const num = (v, c) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maxi
   document.getElementById('g-razoes').innerHTML = s;
   document.getElementById('t-medidas').innerHTML = '<tr><th></th><th>validação</th><th>teste (2017)</th></tr>' +
     D.medidas.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td><td><b>${esc(m[2])}</b></td></tr>`).join('');
-  const M = D.matriz, n = v => v.toLocaleString('pt-BR');
-  document.getElementById('t-matriz').innerHTML = `<tr><th></th><th>cancelou</th><th>veio</th></tr>
-    <tr><td>Acima do corte</td><td class="certo"><b>${n(M.acima.cancelou)}</b></td><td>${n(M.acima.veio)}</td></tr>
-    <tr><td>Abaixo do corte</td><td>${n(M.abaixo.cancelou)}</td><td class="certo"><b>${n(M.abaixo.veio)}</b></td></tr>`;
+  document.getElementById('t-matriz').innerHTML = '<tr><th>Ligar para</th><th>probabilidade</th><th>na lista</th><th>precisão</th><th>recall</th></tr>' +
+    D.volumes.map(v => `<tr><td class="nw">${esc(v.nome)}</td><td>acima de ${esc(v.limiar)}</td><td>${esc(v.reservas)}</td><td><b>${esc(v.precisao)}</b></td><td><b>${esc(v.recall)}</b></td></tr>`).join('');
 }
 
 // anexo 2: a parte da receita perdida de 2017 que cada lista alcança e a diferença para a prioridade, em pontos
