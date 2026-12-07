@@ -121,6 +121,16 @@ h1 em.destaque { color: var(--destaque); }
 .onde b { color: var(--ink); }
 .s3 .legenda { font-size: 15px; color: var(--cinza); margin-top: 10px; }
 .pergunta.pedido { font-size: 22px; margin-top: 28px; }
+.s4 #g-regua { margin: 14px 0 14px; }
+.s4 .ramo { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: stretch; margin-top: auto; }
+.s4 .ramo .pergunta.pedido { font-size: 20px; margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 10px 20px; }
+.s4 .ramo .pergunta.pedido p { margin-top: 2px; }
+.s4 .ramo .chave { width: 60px; height: 100%; }
+.s4 .formas { display: grid; gap: 10px; align-content: center; }
+.s4 .formas > div { border: 1px solid var(--linha); border-left: 4px solid var(--barra-cz); border-radius: 0 8px 8px 0; padding: 8px 16px 10px; }
+.s4 .formas b { display: block; font-size: 19px; color: var(--ink); margin-bottom: 2px; }
+.s4 .formas p { font-size: 16px; line-height: 1.35; color: var(--texto); }
+.s4 .ramo + .fonte { margin-top: 10px; }
 .capitulo svg { width: 190px; height: auto; display: block; }
 .capitulo h2 { font-size: 26px; font-weight: 650; margin-bottom: 6px; }
 .capitulo .texto { font-size: 20px; }
@@ -332,35 +342,35 @@ h1 em.destaque { color: var(--destaque); }
 <!-- 4 · RECOMENDAÇÃO E PRÓXIMOS PASSOS (Caio) -->
 <section class="slide s4" id="s4" data-steps="3">
   <div class="rotulo">Recomendação e próximos passos</div>
-  <h1>Em set–dez, a lista alcança até <span data-v="plano_teto"></span> de receita perdida; <em class="destaque">um teste mostra quanto disso a ligação recupera</em></h1>
-  <p class="esforco">Premissa: set–dez/2017 repete set–dez/2016<span class="seta">→</span>cerca de <b><span data-v="plano_semana"></span> ligações por semana</b><span class="seta">→</span><b><span data-v="plano_ligacoes"></span> ligações</b> em <span data-v="plano_semanas"></span> semanas</p>
+  <h1>Até dezembro, a meta da equipe é <em class="destaque">recuperar até <span data-v="plano_teto"></span></em> da receita perdida de 2017</h1>
   <div id="g-regua"></div>
-  <p class="onde"><b>Onde queremos trabalhar:</b> acima do custo das ligações. Nov e dez, na baixa temporada, têm <b><span data-v="plano_baixa"></span> da receita perdida</b> do período. Onde ficamos depende de em que cada ligação se transforma:</p>
-  <div class="passos3 formas">
-    <div class="passo" data-passo="1"><b>Recuperação do cancelamento</b><p>O hóspede confirma a viagem ou aceita uma reserva com garantia, e vem. O quarto não fica vazio.</p></div>
-    <div class="passo" data-passo="2"><b>Cancelamento conhecido</b><p>O hóspede avisa antes que vai cancelar. Com mais tempo, o hotel pode revender o quarto, se houver procura.</p></div>
+  <div class="ramo">
+    <div class="pergunta pedido passo" data-passo="1"><b>Decisão para a Diretoria</b><p>Começar em setembro, com cerca de <span data-v="plano_semana"></span> ligações por semana (<span data-v="plano_ligacoes"></span> até dezembro). Para medir o resultado, metade da lista fica sem ligação, por sorteio.</p></div>
+    <svg class="chave passo" data-passo="2" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,50 H24 M24,24 V76 M24,24 H54 M24,76 H54" fill="none" stroke="#9aa0a6" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="formas">
+      <div class="passo" data-passo="2"><b>1. Reverter o cancelamento</b><p>O hóspede confirma a viagem, ou aceita uma reserva com garantia, e vem.</p></div>
+      <div class="passo" data-passo="3"><b>2. Ocupar o quarto que ficaria vago</b><p>O hóspede avisa antes, e o hotel ganha tempo para revender o quarto.</p></div>
+    </div>
   </div>
-  <div class="pergunta pedido passo" data-passo="3"><b>Decisão para a Diretoria:</b> começar em setembro com um teste A/B: metade da lista recebe a ligação, por sorteio, e o teste mede as duas formas. Uma queda de 10 pontos pede <span data-v="teste_semanas"></span> semanas; o plano tem <span data-v="plano_semanas"></span>.</div>
-  <div class="fonte">Premissa do negócio: set–dez/2017 repete set–dez/2016 · dois hotéis em Portugal, antes da pandemia · o modelo mostra associação, não causa</div>
+  <div class="fonte">Realizado: jan–ago/2017 · Projeção: premissa do negócio, set–dez/2017 repete set–dez/2016 · dois hotéis em Portugal, antes da pandemia · o modelo mostra associação, não causa</div>
   <aside class="notes" data-who="Caio" data-time="1:30">
     <ul>
-      <li><b>O plano.</b> Estamos em agosto de 2017 e propomos começar em setembro, até dezembro. Como premissa do negócio, setembro a dezembro repetem 2016.</li>
-      <li>Com 10% das reservas novas de cada semana, são cerca de 41 ligações por semana, 739 em 18 semanas.</li>
-      <li>Pela prioridade, essas ligações alcançam até <b>105 mil euros</b> de receita perdida. É o teto: só acontece se toda ligação recuperar tudo o que alcança. O mínimo é <b>zero</b>.</li>
-      <li><b>Onde queremos trabalhar:</b> acima do custo das ligações. E o plano cai na baixa temporada: nov e dez têm 90% da receita perdida do período.</li>
-      <li>[Clique] A ligação pode virar uma <b>recuperação do cancelamento</b>: o hóspede confirma a viagem, ou aceita uma reserva com garantia, e vem.</li>
-      <li>[Clique] Ou um <b>cancelamento conhecido</b>: o hóspede avisa antes, e o hotel ganha tempo para revender o quarto, se houver procura. As duas disputam o mesmo quarto vazio.</li>
-      <li>[Clique] <b>A decisão para a Diretoria é começar em setembro com um teste A/B.</b> Metade da lista, por sorteio, recebe a ligação; a outra metade, não. A diferença entre quem recebeu e quem não recebeu é o efeito da ligação, e mostra onde ficamos entre zero e 105 mil. Para ver uma queda de 10 pontos, o teste precisa de 19 semanas; o plano tem 18. (Dizer "quem recebeu" e "quem não recebeu", para não confundir com as reservas A e B.)</li>
+      <li><b>O ano de 2017.</b> Estamos no fim de agosto. A linha cinza é a receita perdida que já aconteceu: <b>481 mil euros</b> de janeiro a agosto.</li>
+      <li>Daqui para frente, uma premissa do negócio: setembro a dezembro repetem 2016. Sem ligações, o ano fecha com <b>779 mil</b>, a linha vermelha. Quase tudo vem em novembro e dezembro, a faixa cinza: a baixa temporada tem 90% da receita perdida de setembro a dezembro.</li>
+      <li>A equipe liga para 10% das reservas novas de cada semana: cerca de 41 por semana, 739 até dezembro. Nas reservas dessa lista estão <b>105 mil euros</b>. Essa é a meta: se a equipe recuperar tudo, o ano fecha com <b>674 mil</b>, a linha verde. Se nenhuma ligação mudar o desfecho, fica nos 779 mil.</li>
+      <li>[Clique] <b>A decisão é começar em setembro, com cerca de 41 ligações por semana e a meta de até 105 mil.</b> Para saber quanto foi recuperado de verdade, metade da lista fica sem ligação, por sorteio. A diferença entre quem recebeu e quem não recebeu a ligação é o que a equipe recuperou. (Dizer "quem recebeu" e "quem não recebeu", para não confundir com as reservas A e B.)</li>
+      <li>[Clique] Cada ligação pode recuperar de duas formas. A primeira é <b>reverter o cancelamento</b>: o hóspede confirma a viagem, ou aceita uma reserva com garantia, e vem.</li>
+      <li>[Clique] A segunda é <b>ocupar o quarto que ficaria vago</b>: o hóspede avisa antes, e o hotel ganha tempo para revender.</li>
     </ul>
     <p class="trans">Fechamento: "Ligar primeiro para as reservas com mais receita em jogo, e medir quanto a ligação recupera. Obrigado."</p>
-    <p class="perg"><b>Se perguntarem.</b> Por que repetir 2016? É uma premissa simples do negócio, para dar ordem de grandeza ao plano. Em jan–ago, a taxa de cancelamento subiu de 26,4% em 2016 para 31,9% em 2017; se a alta seguir, a receita perdida e o teto ficam acima da premissa. Por que só 41 ligações por semana, se em 2017 eram 62? Só contam as reservas feitas a partir de setembro, e setembro e outubro têm poucas: muitas chegadas desses meses foram reservadas antes. De onde vêm os 105 mil? São 35,2% dos 297 mil euros de receita perdida de set–dez/2016, a parte que a lista alcançou em jan–ago/2017. Quanto pode custar uma ligação? No teto, cada ligação alcança 141 euros; uma ligação mais cara que isso não se paga nem no melhor caso. E se o teste não fechar em dezembro? Com 18 semanas, ele fica no limite para uma queda de 10 pontos; uma queda de 5 pontos pediria 76 semanas. E o resultado só fecha depois da data das viagens. Pode ficar abaixo de zero? Pode, se a ligação fizer desistir alguém que viria e o quarto não for revendido; o teste também mede isso. O que vale mais, recuperar ou revender? A base não responde, porque não registra qual quarto cancelado foi revendido; na base toda, 43.017 cancelamentos foram avisados e 1.207 foram no-show, e 98% dos avisos vieram antes do dia da chegada. E a chance de o quarto ficar vazio? Fica para depois: a regra, escrita antes de medir, pedia 2 pontos de ganho nos dois períodos de 2015 e 2016, e nenhuma das três formas da tabela conseguiu (anexo 2).</p>
+    <p class="perg"><b>Se perguntarem.</b> Por que repetir 2016? É uma premissa simples do negócio, para dar ordem de grandeza à meta. Em jan–ago, a taxa de cancelamento subiu de 26,4% em 2016 para 31,9% em 2017; se a alta seguir, a receita perdida e a meta ficam acima da premissa. De onde vêm os 105 mil? São 35,2% dos 297 mil, a parte da receita perdida que a lista alcançou em jan–ago/2017. Por que setembro e outubro quase não sobem? Pela premissa, só contam as reservas feitas a partir de setembro; muitas chegadas desses meses foram reservadas antes e ficam fora, como na avaliação de 2017. E o restante? Está em reservas fora da lista; para alcançar mais, a equipe teria de ligar para mais reservas. Por que só 41 ligações por semana, se em 2017 eram 62? Só contam as reservas feitas a partir de setembro, e muitas chegadas de setembro e outubro foram reservadas antes. Quanto pode custar uma ligação? No máximo, cada ligação alcança 141 euros; uma ligação mais cara que isso não se paga nem no melhor caso. Em quanto tempo o resultado fica claro? Nas reservas da lista, 52% cancelam. Para ter segurança de que a ligação baixa isso em 10 pontos, são 780 reservas da lista, cerca de 19 semanas: um pouco mais que setembro a dezembro. E o resultado só fecha depois da data das viagens. Pode ficar abaixo de zero? Pode, se a ligação fizer desistir alguém que viria e o quarto não for revendido; a comparação com quem não recebeu a ligação também mostra isso. E a chance de o quarto ficar vazio? Fica para depois: a regra, escrita antes de medir, pedia 2 pontos de ganho nos dois períodos de 2015 e 2016, e nenhuma das três formas da tabela conseguiu (anexo 2).</p>
   </aside>
 </section>
 
 <!-- ANEXO 1 · O MODELO E A RECEITA PERDIDA -->
 <section class="slide anexo a1" id="anexo1" data-steps="0">
   <div class="rotulo">Anexo técnico 1 de 2 · O modelo</div>
-  <h1>Em 2017, o modelo ordena as reservas <em class="destaque">quase como na validação</em></h1>
+  <h1>O modelo apresentou consistência nas bases de <em class="destaque">validação e teste (2017)</em></h1>
   <div class="corpo">
     <div>
       <h2>Razões de chances, com intervalo de 95%</h2>
@@ -457,7 +467,7 @@ h1 em.destaque { color: var(--destaque); }
     {"nome": "pela prioridade", "v": 0.352, "foco": true}
   ],
   "por_ligacao": 76.04, "vaga_alcance": "€ 41 a € 42",
-  "ret_total": "€ 481 mil", "ligacoes": "2.226", "alcancada": "€ 169 mil", "plano_teto": "€ 105 mil", "plano_semana": "41", "plano_ligacoes": "739", "plano_semanas": "18", "plano_baixa": 0.902, "teste_semanas": "19", "L_probabilidade": 0.161, "ligacoes_semana": "62",
+  "ret_total": "€ 481 mil", "ligacoes": "2.226", "alcancada": "€ 169 mil", "plano_teto": "€ 105 mil", "plano_perda": "€ 297 mil", "plano_teto_v": 104545, "plano_perda_v": 297004, "plano_fim_sem": "€ 779 mil", "plano_fim_com": "€ 674 mil", "hoje_dia": 242, "curva_ano": [[0, 0, 0], [7, 1055, 1055], [14, 7417, 7417], [21, 23190, 23190], [28, 46254, 46254], [35, 68284, 68284], [42, 87729, 87729], [49, 100279, 100279], [56, 122450, 122450], [63, 136575, 136575], [70, 149238, 149238], [77, 155964, 155964], [84, 167475, 167475], [91, 181376, 181376], [98, 196106, 196106], [105, 210139, 210139], [112, 224304, 224304], [119, 230629, 230629], [126, 249205, 249205], [133, 261465, 261465], [140, 269208, 269208], [147, 283391, 283391], [154, 302464, 302464], [161, 323524, 323524], [168, 340380, 340380], [175, 352191, 352191], [182, 366585, 366585], [189, 372746, 372746], [196, 385732, 385732], [203, 400298, 400298], [210, 418789, 418789], [217, 432059, 432059], [224, 441338, 441338], [231, 452742, 452742], [238, 472104, 472104], [242, 481519, 481519], [245, 481519, 481519], [252, 481876, 481750], [259, 483027, 482496], [266, 485050, 483807], [273, 488992, 486361], [280, 491815, 488191], [287, 497004, 491553], [294, 503673, 495875], [301, 508282, 498861], [308, 531332, 513798], [315, 556708, 530241], [322, 583256, 547445], [329, 612255, 566235], [336, 653704, 593094], [343, 698057, 621836], [350, 731161, 643287], [357, 770555, 668814], [364, 778523, 673977]], "plano_semana": "41", "plano_ligacoes": "739", "plano_semanas": "18", "plano_baixa": 0.902, "teste_semanas": "19", "L_probabilidade": 0.161, "ligacoes_semana": "62",
   "razoes": [
     {"nome": "Origem: demais", "ref": "agência online", "v": 0.2155, "de": 0.2030, "ate": 0.2289},
     {"nome": "Origem: grupos", "ref": "agência online", "v": 0.3741, "de": 0.3471, "ate": 0.4032},
@@ -602,16 +612,43 @@ document.getElementById('g-listas').innerHTML = D.listas_2017.map((l, k) => `
 // 4. euros por ligação, arredondados; e a régua do slide 4
 document.querySelectorAll('[data-eur]').forEach(e => { e.textContent = eur(Math.round(D[e.dataset.eur])); });
 {
-  // 4. régua: do mínimo (nenhuma ligação muda o desfecho) ao máximo (a receita perdida que a lista alcança)
-  const W = 1072, x0 = 2, x1 = W - 2, yb = 50, h = 16, TX = '#1f2328', CZ = '#6b7178';
-  let s = `<svg viewBox="0 0 ${W} 104" role="img" aria-label="De € 0 a ${esc(D.plano_teto)}">`;
-  s += `<rect x="${x0}" y="${yb}" width="${x1 - x0}" height="${h}" rx="3" fill="#e4e6e9"/>`;
-  s += `<rect x="${x0}" y="${yb - 10}" width="4" height="${h + 20}" fill="${CZ}"/>`;
-  s += `<rect x="${x1 - 4}" y="${yb - 10}" width="4" height="${h + 20}" fill="${TX}"/>`;
-  s += `<text x="${x0}" y="32" font-size="30" font-weight="700" fill="${CZ}">€\u00a00</text>`;
-  s += `<text x="${x1}" y="32" font-size="30" font-weight="700" fill="${TX}" text-anchor="end">${esc(D.plano_teto)}</text>`;
-  s += `<text x="${x0}" y="${yb + h + 30}" font-size="17" fill="${CZ}"><tspan font-weight="700" fill="${TX}">Mínimo:</tspan> nenhuma ligação muda o desfecho</text>`;
-  s += `<text x="${x1}" y="${yb + h + 30}" font-size="17" fill="${CZ}" text-anchor="end"><tspan font-weight="700" fill="${TX}">Máximo:</tspan> toda ligação recupera o que alcança</text>`;
+  // 4. receita perdida acumulada em 2017: realizada até agosto; depois, sem ligações e com a meta atingida (12_plano_set_dez)
+  const W = 1072, H = 262, ml = 0, mr = 262, mt = 12, mb = 30, CZ = '#6b7178', CINZA = '#8a9097';
+  const VERDE = getComputedStyle(document.documentElement).getPropertyValue('--destaque-vivo').trim();
+  const VERDE_T = getComputedStyle(document.documentElement).getPropertyValue('--destaque').trim();
+  const VERM = getComputedStyle(document.documentElement).getPropertyValue('--vermelho').trim();
+  const C = D.curva_ano, H0 = D.hoje_dia, top = 880000, fimDia = C[C.length - 1][0];
+  const X = k => ml + (W - ml - mr) * k / fimDia, Y = v => mt + (H - mt - mb) * (1 - v / top);
+  const caminho = (pts, j) => pts.map((c, i) => `${i ? 'L' : 'M'}${X(c[0]).toFixed(1)},${Y(c[j]).toFixed(1)}`).join('');
+  const antes = C.filter(c => c[0] <= H0), depois = C.filter(c => c[0] >= H0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita perdida acumulada em 2017: ${esc(D.ret_total)} até agosto; no fim do ano, ${esc(D.plano_fim_sem)} sem ligações e ${esc(D.plano_fim_com)} com a meta atingida">`;
+  s += `<line x1="${ml}" y1="${Y(0)}" x2="${X(fimDia)}" y2="${Y(0)}" stroke="#c4c8cc"/>`;
+  [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334].forEach((d, i) => {
+    s += `<text x="${X(d + 15)}" y="${H - 8}" font-size="15" fill="${CZ}" text-anchor="middle">${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[i]}</text>`; });
+  // nov–dez: a baixa temporada que começa no período do plano
+  const xb = X(304), xbf = X(fimDia), xbm = (xb + xbf) / 2;
+  s += `<rect x="${xb}" y="${mt}" width="${xbf - xb}" height="${Y(0) - mt}" fill="#eceff2"/>`;
+  s += `<text x="${xbm}" y="${Y(0) - 30}" font-size="15" font-weight="700" fill="#4a5056" text-anchor="middle">baixa temporada</text>`;
+  s += `<text x="${xbm}" y="${Y(0) - 12}" font-size="14" fill="${CZ}" text-anchor="middle">${Math.round(100 * D.plano_baixa)}% de set–dez</text>`;
+  // fim de agosto: a barra vertical
+  const xh = X(H0);
+  s += `<line x1="${xh}" y1="${mt}" x2="${xh}" y2="${Y(0)}" stroke="${CINZA}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s += `<text x="${xh - 10}" y="${mt + 14}" font-size="15" fill="${CZ}" text-anchor="end">realizado</text>`;
+  s += `<text x="${xh + 10}" y="${mt + 14}" font-size="15" fill="${CZ}">projeção</text>`;
+  // realizado
+  s += `<path d="${caminho(antes, 1)}" fill="none" stroke="${CINZA}" stroke-width="3"/>`;
+  s += `<text x="${xh - 10}" y="${Y(D.curva_ano.find(c => c[0] === H0)[1]) - 12}" font-size="17" fill="${CZ}" text-anchor="end"><tspan font-weight="700">${esc(D.ret_total)}</tspan> até agosto</text>`;
+  // projeções: área da meta, vermelha e verde tracejadas
+  s += `<path d="${caminho(depois, 1)}${depois.slice().reverse().map(c => `L${X(c[0]).toFixed(1)},${Y(c[2]).toFixed(1)}`).join('')}Z" fill="${VERDE}" opacity="0.2"/>`;
+  s += `<path d="${caminho(depois, 1)}" fill="none" stroke="${VERM}" stroke-width="3" stroke-dasharray="8 5"/>`;
+  s += `<path d="${caminho(depois, 2)}" fill="none" stroke="${VERDE}" stroke-width="3" stroke-dasharray="8 5"/>`;
+  // rótulos no fim: chave entre as duas linhas com a meta
+  const ult = C[C.length - 1], xf = X(fimDia) + 10, y1 = Y(ult[1]), y2 = Y(ult[2]);
+  s += `<path d="M${xf},${y1} h6 V${y2} h-6" fill="none" stroke="${VERDE_T}" stroke-width="1.5"/>`;
+  s += `<text x="${xf + 14}" y="${y1 - 8}" font-size="19" font-weight="700" fill="${VERM}">${esc(D.plano_fim_sem)} <tspan font-weight="400" font-size="15" fill="${CZ}">sem ligações</tspan></text>`;
+  s += `<text x="${xf + 14}" y="${(y1 + y2) / 2 + 6}" font-size="17" font-weight="700" fill="${VERDE_T}">meta: até ${esc(D.plano_teto)}</text>`;
+  s += `<text x="${xf + 14}" y="${y2 + 24}" font-size="19" font-weight="700" fill="${VERDE_T}">${esc(D.plano_fim_com)} <tspan font-weight="400" font-size="15" fill="${CZ}">com a meta atingida</tspan></text>`;
+  s += `<text x="${ml}" y="${mt + 14}" font-size="15" fill="${CZ}">Receita perdida acumulada em 2017, pela data de chegada</text>`;
   document.getElementById('g-regua').innerHTML = s + '</svg>';
 }
 
