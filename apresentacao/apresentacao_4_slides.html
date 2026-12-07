@@ -279,11 +279,11 @@ h1 em.destaque { color: var(--destaque); }
       <p class="decide"><b>A ligação vai primeiro para B.</b> B cancela menos, mas vale <span id="vezes"></span> vezes mais.</p>
     </div>
   </div>
-  <div class="fonte">Regressão logística com 11 informações que o hotel tem na reserva (anexo 1) · valor = diária × noites × quartos</div>
+  <div class="fonte">Regressão logística com 11 informações que o hotel tem na hora de ligar (anexo 1) · valor = diária × noites × quartos</div>
   <aside class="notes" data-who="Ana" data-time="2:00">
     <ul>
       <li>Para saber para quais reservas ligar, primeiro estimamos a <b>probabilidade de cada reserva cancelar</b>, com uma regressão logística.</li>
-      <li>O modelo usa 11 informações que o hotel já tem quando a reserva entra. Deixamos de fora o que só se sabe depois, como o país do hóspede, o quarto entregue e as alterações.</li>
+      <li>A base tem 32 colunas. O modelo final usa 11 informações, que o hotel já tem na hora de ligar. Deixamos de fora o que só se sabe depois, como o país do hóspede, o quarto entregue e as alterações.</li>
       <li>No gráfico, a linha tracejada é a reserva média; <b>em vermelho, o que cancela mais que ela</b>.</li>
       <li>Como ler: 37% quer dizer que, <b>de cada 100 reservas iguais a esta, cerca de 37 cancelam</b>.</li>
       <li>As três que mais pesam, partindo da reserva média, que tem 23%: agência online, 37%, contra 12% das demais origens; sem pedido especial, 35%, contra 12% de quem fez pedido; mais de 25 dias de antecedência, 27%, contra 15% de quem reserva até 8 dias antes.</li>
@@ -292,7 +292,7 @@ h1 em.destaque { color: var(--destaque); }
       <li><b>A ligação vai primeiro para B</b>: se B cancelar e o quarto ficar vazio, a receita perdida é muito maior.</li>
     </ul>
     <p class="trans">Transição: "Mas ordenar assim funciona? O Caio mostra o teste com as reservas de 2017, que o modelo não viu."</p>
-    <p class="perg"><b>Se perguntarem.</b> Quando a prioridade é calculada? Na ligação de confirmação, alguns dias depois da reserva; por isso o pedido especial pode entrar no modelo. Por que 11 das 32 colunas? As outras saíram porque só se sabem no fim (vazamento), repetem outra variável, invertem entre 2015 e 2016 ou não melhoram o modelo (anexo 1).</p>
+    <p class="perg"><b>Se perguntarem.</b> Quando a prioridade é calculada? Na ligação de confirmação, alguns dias depois da reserva; por isso o pedido especial pode entrar no modelo. Por que só 11 variáveis, se a base tem 32 colunas? As outras colunas saíram porque só se sabem no fim (vazamento), repetem outra variável, invertem entre 2015 e 2016 ou não melhoram o modelo (anexo 1).</p>
   </aside>
 </section>
 
@@ -302,7 +302,7 @@ h1 em.destaque { color: var(--destaque); }
   <h1>De cada € 100 de receita perdida, <em class="destaque">a lista pela prioridade alcança € 35</em>; a lista pela probabilidade, € 16</h1>
   <p class="sob">Cada quadrado é € 1 de receita perdida. Em rosa, o que fica fora da lista.</p>
   <div class="grades" id="g-listas"></div>
-  <div class="fonte">Simulação com jan–ago/2017: 10% das reservas novas, cerca de <span data-v="ligacoes_semana"></span> ligações por semana · só pelo valor: € <span data-cem="L_valor"></span> de cada € 100 · alcançar não é recuperar</div>
+  <div class="fonte">Simulação: reservas feitas e com chegada em jan–ago/2017, 10% por semana (cerca de <span data-v="ligacoes_semana"></span> ligações) · só pelo valor: € <span data-cem="L_valor"></span> de cada € 100 · alcançar não é recuperar</div>
   <aside class="notes" data-who="Caio" data-time="1:45">
     <ul>
       <li>Simulamos 2017, um ano que o modelo não tinha visto. Ninguém fez essas ligações.</li>
@@ -310,7 +310,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>Cada quadro são 100 euros de receita perdida. Ligando ao acaso, a lista alcança 9.</li>
       <li>[Clique] Começando por quem tem mais chance de cancelar, 16.</li>
       <li>[Clique] Pela prioridade, <b>35: mais que o dobro</b>, com as mesmas ligações.</li>
-      <li>Em dinheiro, são 169 mil dos 481 mil euros de receita perdida do período.</li>
+      <li>Em dinheiro, são 169 mil dos 481 mil euros de receita perdida nas reservas feitas e com chegada entre janeiro e agosto de 2017.</li>
       <li><b>Alcançar não é recuperar.</b> É a receita que estava em jogo nas reservas da lista. Quanto a ligação recupera, a base não mostra.</li>
     </ul>
     <p class="trans">Transição: "Por isso, a nossa recomendação tem duas partes: ligar e medir."</p>
@@ -346,7 +346,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>[Clique] O próximo capítulo volta ao começo: <b>o problema não é o cancelamento, é o quarto vazio</b>. Em 2017, incluir na prioridade a chance de o quarto ficar vazio subiria o alcance de 35 para 41 a 42 de cada 100 euros perdidos. Em 2015 e 2016, o ganho mudou de um período para o outro. Por isso, é preciso medir mais antes de usar.</li>
     </ul>
     <p class="trans">Fechamento: "Ligar primeiro para as reservas com mais receita em jogo, e medir quanto a ligação recupera. Obrigado."</p>
-    <p class="perg"><b>Se perguntarem.</b> Quanto tempo dura o teste? Depende do efeito que queremos enxergar. Na lista, 59% das reservas cancelam. Se a ligação baixar isso em 10 pontos, são 780 reservas, cerca de 13 semanas com 62 por semana; se baixar em 5 pontos, cerca de 50 semanas (5% de significância, 80% de poder). Os 10 pontos são uma suposição, e o resultado só fecha depois da data das viagens. Por que a chance de o quarto ficar vazio ainda não entra? A regra, escrita antes de medir, pedia um ganho de 2 pontos nos dois períodos de 2015 e 2016, e nenhuma das formas testadas conseguiu (anexo 2).</p>
+    <p class="perg"><b>Se perguntarem.</b> Quanto tempo dura o teste? Depende do efeito que queremos enxergar. Na lista, 59% das reservas cancelam. Se a ligação baixar isso em 10 pontos, são 780 reservas, cerca de 13 semanas com 62 por semana; se baixar em 5 pontos, cerca de 50 semanas (5% de significância, 80% de poder). Os 10 pontos são uma suposição, e o resultado só fecha depois da data das viagens. Por que a chance de o quarto ficar vazio ainda não entra? A regra, escrita antes de medir, pedia um ganho de 2 pontos nos dois períodos de 2015 e 2016, e nenhuma das três formas da tabela conseguiu (anexo 2).</p>
   </aside>
 </section>
 
@@ -385,7 +385,7 @@ h1 em.destaque { color: var(--destaque); }
     <p class="perg"><b>Como a receita perdida é estimada?</b> A base não diz quantos quartos cada hotel tem; usamos a noite mais cheia até 2016: 226 no City e 187 no Resort. Se numa noite 10 reservas canceladas disputam 4 quartos vazios, cada uma perde 4/10 da diária. Com mais quartos do que isso, sobrariam mais vazios, e a receita perdida seria maior.</p>
     <p class="perg"><b>Como as variáveis foram escolhidas?</b> Stepwise pelo AIC no treino. Uma variável só entra se o AIC cair mais de 2 pontos e o efeito não contradisser a comparação direta nem inverter entre 2015 e 2016. Noites e diária não melhoram o AIC; tem agência e com bebê contradizem a comparação direta.</p>
     <p class="perg"><b>Por que agência online até 8 dias aparece separada?</b> É uma interação: na agência online, a reserva de última hora cancela bem menos. Por isso, as razões da origem valem para mais de 8 dias de antecedência, e as da antecedência, fora da agência online.</p>
-    <p class="perg"><b>Algum efeito é frágil?</b> Três. A alta temporada vem quase toda de 2015, cliente de grupo vem de 2016, e paga por empresa depende de blocos de quartos iguais.</p>
+    <p class="perg"><b>Algum efeito é frágil?</b> Quatro. Os efeitos da alta temporada e do hóspede sozinho vêm quase todos de 2015, o de cliente de grupo vem de 2016, e o de paga por empresa depende de blocos de quartos iguais.</p>
     <p class="perg"><b>Por que o corte não usa custo?</b> A base não tem o custo da ligação nem quanto ela recupera. Um corte mais baixo acha mais cancelamentos, mas liga para mais gente que viria. Na recomendação, a equipe liga do topo da lista até onde der conta.</p>
     <p class="perg"><b>Por que a acurácia não aparece?</b> Porque engana aqui: na validação, dizer que ninguém cancela acerta 72,8%, sem modelo. No corte, o modelo acerta 72,7%.</p>
     <p class="perg"><b>Por que só reservas sem depósito?</b> A ligação só faz sentido para quem ainda não deu garantia. As não reembolsáveis cancelam 99,4% e parecem blocos que agências seguram e devolvem.</p>
@@ -399,7 +399,7 @@ h1 em.destaque { color: var(--destaque); }
   <h1>A prioridade passou na regra escrita antes de medir; a chance de o quarto ficar vazio, <em class="destaque">ainda não</em></h1>
   <table id="t-listas"></table>
   <div class="notas2">
-    <div class="nota"><b>A regra:</b> um critério só entra se ganhar 2 pontos ou mais nos dois períodos de 2015 e 2016. A prioridade ganhou de só pelo valor (+3,8 e +3,8). Nenhuma forma da chance de o quarto ficar vazio ganhou nos dois.</div>
+    <div class="nota"><b>A regra:</b> um critério só entra se ganhar 2 pontos ou mais nos dois períodos de 2015 e 2016. A prioridade ganhou de só pelo valor (+3,8 e +3,8). Nenhuma das três formas da tabela com a chance de o quarto ficar vazio ganhou nos dois.</div>
     <div class="nota"><b>A chance de o quarto ficar vazio:</b> nas canceladas de outro período, que parte do valor ficou em quarto vazio. A estimativa usa o hotel e o mês de chegada, os quartos já reservados para as mesmas noites, ou os dois.</div>
   </div>
   <div class="fonte">10% das reservas novas por semana · em negrito, 2 pontos ou mais · entre parênteses, intervalo de 95% · diferenças antes de arredondar · alcançar não é recuperar</div>
@@ -410,7 +410,7 @@ h1 em.destaque { color: var(--destaque); }
       <li>O valor é o que mais pesa: só pelo valor, a lista já alcança 33,2%. A probabilidade refina a ordem.</li>
       <li>Com a chance de o quarto ficar vazio, a lista alcançaria de 40,7% a 41,9% em 2017. É a primeira candidata a melhorar a lista.</li>
     </ul>
-    <p class="perg"><b>Então o modelo não ajuda em 2017?</b> Ajuda pouco sobre só pelo valor: 1,9 ponto, com intervalo de −1,2 a 4,6, que inclui o zero. Em 2015 e 2016, foram 3,8 pontos nos dois períodos, mas com listas pequenas (230 e 303 ligações), e os intervalos também passam pelo zero em pelo menos um deles.</p>
+    <p class="perg"><b>Então o modelo não ajuda em 2017?</b> Ajuda pouco sobre só pelo valor: 1,9 ponto, com intervalo de −1,2 a 4,6, que inclui o zero. Em 2015 e 2016, foram 3,8 pontos nos dois períodos, mas com listas pequenas (230 e 303 ligações), e os intervalos também passam pelo zero nos dois.</p>
     <p class="perg"><b>Se a chance de o quarto ficar vazio ganhou em 2017, por que não usar já?</b> Porque mudar o critério depois de ver 2017 seria escolher pelo resultado do teste. A forma mais promissora ganhou 7,2 pontos em 2016 e só 0,7 em 2015.</p>
     <p class="perg"><b>O que é o máximo possível?</b> A mesma conta, com a ocupação final de cada noite, que ninguém conhece na hora de ligar. Mesmo assim, a lista alcançaria 47%.</p>
     <p class="perg"><b>E a regra simples?</b> Agência online primeiro, da maior para a menor antecedência. Não precisa de modelo e alcança 11,8% em 2017, pouco mais que ao acaso.</p>
