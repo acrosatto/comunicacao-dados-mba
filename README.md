@@ -12,7 +12,7 @@ Dois hotéis em Portugal perdem receita quando uma reserva cancela e o quarto fi
 
 | Arquivo ou pasta | Conteúdo |
 |---|---|
-| [apresentacao/apresentacao_4_slides.html](apresentacao/apresentacao_4_slides.html) | A apresentação. Baixe, abra no navegador e avance com as setas; a tecla `N` mostra as notas |
+| [**Ver a apresentação**](https://acrosatto.github.io/comunicacao-dados-mba/apresentacao/apresentacao_4_slides.html) | Abre no navegador; avance com as setas. O arquivo é o [apresentacao_4_slides.html](apresentacao/apresentacao_4_slides.html) |
 | [projeto.md](projeto.md) | Enunciado, base escolhida e motivos, roteiro dos slides, cronograma e modelo da apresentação |
 | [CLAUDE.md](CLAUDE.md) | Instruções para agentes de IA que trabalham no repositório |
 | `dados/` | Base original (CSV) e [dicionário de dados](dados/dicionario_hotel_bookings.md) |
